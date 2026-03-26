@@ -4,6 +4,6 @@ import lombok.Data;
 
 @Data
 public class RestaurantDTO {
-	private String contactNumber;
-	private String password;
+    private String contactNumber;
+    private String password;
 }

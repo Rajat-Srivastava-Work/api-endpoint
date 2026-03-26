@@ -1,7 +1,6 @@
 package com.coforge.controllers;
 
 import java.util.List;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -26,13 +25,13 @@ public class RestaurantController {
     }
 
     @DeleteMapping("/delete/{restaurantId}")
-    public String deleteRestaurant(@PathVariable Long id) {
+    public String deleteRestaurant(@PathVariable("restaurantId") Long id) {
         restaurantService.deleteRestaurant(id);
         return "Restaurant deleted with ID: " + id;
     }
 
     @GetMapping("/view/{restaurantId}")
-    public Restaurants viewRestaurant(@PathVariable Long id) {
+    public Restaurants viewRestaurant(@PathVariable("restaurantId") Long id) {
         return restaurantService.viewRestaurant(id);
     }
 
