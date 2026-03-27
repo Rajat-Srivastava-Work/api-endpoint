@@ -17,6 +17,129 @@
       "allPublicConstructors": true
     },
     {
+<<<<<<< HEAD
+=======
+      "type": "com.coforge.entities.Customer",
+      "allDeclaredFields": true,
+      "allDeclaredConstructors": true,
+      "methods": [
+        {
+          "name": "getCustomerEmail",
+          "parameterTypes": [ ]
+        },
+        {
+          "name": "getCustomerName",
+          "parameterTypes": [ ]
+        },
+        {
+          "name": "getId",
+          "parameterTypes": [ ]
+        },
+        {
+          "name": "getPassword",
+          "parameterTypes": [ ]
+        },
+        {
+          "name": "setCustomerEmail",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setCustomerName",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setId",
+          "parameterTypes": [
+            "long"
+          ]
+        },
+        {
+          "name": "setPassword",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "com.coforge.entities.Customer__Accessor_kpy4kr",
+      "allDeclaredConstructors": true
+    },
+    {
+      "type": "com.coforge.entities.Customer__Instantiator_kpy4kr",
+      "allDeclaredConstructors": true
+    },
+    {
+      "type": "com.coforge.entities.RestrauntOwner",
+      "allDeclaredFields": true,
+      "allDeclaredConstructors": true,
+      "methods": [
+        {
+          "name": "getLocation",
+          "parameterTypes": [ ]
+        },
+        {
+          "name": "getPassword",
+          "parameterTypes": [ ]
+        },
+        {
+          "name": "getRestrauntEmail",
+          "parameterTypes": [ ]
+        },
+        {
+          "name": "getRestrauntId",
+          "parameterTypes": [ ]
+        },
+        {
+          "name": "getRestrauntName",
+          "parameterTypes": [ ]
+        },
+        {
+          "name": "setLocation",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setPassword",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setRestrauntEmail",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        },
+        {
+          "name": "setRestrauntId",
+          "parameterTypes": [
+            "long"
+          ]
+        },
+        {
+          "name": "setRestrauntName",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "com.coforge.entities.RestrauntOwner__Accessor_xsbm2g",
+      "allDeclaredConstructors": true
+    },
+    {
+      "type": "com.coforge.entities.RestrauntOwner__Instantiator_xsbm2g",
+      "allDeclaredConstructors": true
+    },
+    {
+>>>>>>> main
       "type": "com.coforge.FoodDeliveryAppApplication"
     },
     {
@@ -32,6 +155,27 @@
       ]
     },
     {
+<<<<<<< HEAD
+=======
+      "type": "com.coforge.repository.CustomerRepository",
+      "allPublicMethods": true
+    },
+    {
+      "type": "com.coforge.repository.CustomerRepositoryImpl__AotRepository",
+      "allDeclaredConstructors": true,
+      "allPublicMethods": true
+    },
+    {
+      "type": "com.coforge.repository.RestrauntOwnerRepository",
+      "allPublicMethods": true
+    },
+    {
+      "type": "com.coforge.repository.RestrauntOwnerRepositoryImpl__AotRepository",
+      "allDeclaredConstructors": true,
+      "allPublicMethods": true
+    },
+    {
+>>>>>>> main
       "type": "com.zaxxer.hikari.HikariConfig",
       "fields": [
         {
@@ -7485,6 +7629,27 @@
       "allDeclaredConstructors": true
     },
     {
+<<<<<<< HEAD
+=======
+      "type": "org.springframework.core.io.support.PropertiesLoaderSupport",
+      "allDeclaredFields": true,
+      "methods": [
+        {
+          "name": "setIgnoreResourceNotFound",
+          "parameterTypes": [
+            "boolean"
+          ]
+        },
+        {
+          "name": "setLocations",
+          "parameterTypes": [
+            "org.springframework.core.io.Resource[]"
+          ]
+        }
+      ]
+    },
+    {
+>>>>>>> main
       "type": "org.springframework.core.Ordered"
     },
     {
@@ -7571,9 +7736,131 @@
       "allDeclaredConstructors": true
     },
     {
+<<<<<<< HEAD
       "type": "org.springframework.data.jpa.repository.support.SimpleJpaRepository",
       "allDeclaredConstructors": true,
       "allPublicMethods": true
+=======
+      "type": "org.springframework.data.jpa.repository.support.JpaRepositoryFactoryBean",
+      "allDeclaredFields": true,
+      "methods": [
+        {
+          "name": "setEntityManager",
+          "parameterTypes": [
+            "jakarta.persistence.EntityManager"
+          ]
+        },
+        {
+          "name": "setEscapeCharacter",
+          "parameterTypes": [
+            "char"
+          ]
+        },
+        {
+          "name": "setMappingContext",
+          "parameterTypes": [
+            "org.springframework.data.mapping.context.MappingContext"
+          ]
+        },
+        {
+          "name": "setQueryEnhancerSelector",
+          "parameterTypes": [
+            "java.lang.Class"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "org.springframework.data.jpa.repository.support.SimpleJpaRepository",
+      "allDeclaredConstructors": true,
+      "allPublicMethods": true,
+      "methods": [
+        {
+          "name": "delete",
+          "parameterTypes": [
+            "java.lang.Object"
+          ]
+        },
+        {
+          "name": "delete",
+          "parameterTypes": [
+            "org.springframework.data.jpa.domain.DeleteSpecification"
+          ]
+        },
+        {
+          "name": "deleteAll",
+          "parameterTypes": [ ]
+        },
+        {
+          "name": "deleteAll",
+          "parameterTypes": [
+            "java.lang.Iterable"
+          ]
+        },
+        {
+          "name": "deleteAllById",
+          "parameterTypes": [
+            "java.lang.Iterable"
+          ]
+        },
+        {
+          "name": "deleteAllByIdInBatch",
+          "parameterTypes": [
+            "java.lang.Iterable"
+          ]
+        },
+        {
+          "name": "deleteAllInBatch",
+          "parameterTypes": [ ]
+        },
+        {
+          "name": "deleteAllInBatch",
+          "parameterTypes": [
+            "java.lang.Iterable"
+          ]
+        },
+        {
+          "name": "deleteById",
+          "parameterTypes": [
+            "java.lang.Object"
+          ]
+        },
+        {
+          "name": "flush",
+          "parameterTypes": [ ]
+        },
+        {
+          "name": "save",
+          "parameterTypes": [
+            "java.lang.Object"
+          ]
+        },
+        {
+          "name": "saveAll",
+          "parameterTypes": [
+            "java.lang.Iterable"
+          ]
+        },
+        {
+          "name": "saveAllAndFlush",
+          "parameterTypes": [
+            "java.lang.Iterable"
+          ]
+        },
+        {
+          "name": "saveAndFlush",
+          "parameterTypes": [
+            "java.lang.Object"
+          ]
+        },
+        {
+          "name": "update",
+          "parameterTypes": [
+            "org.springframework.data.jpa.domain.UpdateSpecification"
+          ]
+        }
+      ]
+>>>>>>> main
     },
     {
       "type": "org.springframework.data.jpa.util.HibernateProxyDetector",
@@ -7593,12 +7880,53 @@
       "allDeclaredMethods": true
     },
     {
+<<<<<<< HEAD
+=======
+      "type": "org.springframework.data.repository.config.PropertiesBasedNamedQueriesFactoryBean",
+      "allDeclaredFields": true
+    },
+    {
+>>>>>>> main
       "type": "org.springframework.data.repository.core.RepositoryMetadata",
       "allPublicMethods": true
     },
     {
       "type": "org.springframework.data.repository.core.support.RepositoryFactoryBeanSupport",
+<<<<<<< HEAD
       "allPublicMethods": true
+=======
+      "allDeclaredFields": true,
+      "allPublicMethods": true,
+      "methods": [
+        {
+          "name": "setLazyInit",
+          "parameterTypes": [
+            "boolean"
+          ]
+        },
+        {
+          "name": "setNamedQueries",
+          "parameterTypes": [
+            "org.springframework.data.repository.core.NamedQueries"
+          ]
+        },
+        {
+          "name": "setQueryLookupStrategyKey",
+          "parameterTypes": [
+            "org.springframework.data.repository.query.QueryLookupStrategy$Key"
+          ]
+        },
+        {
+          "name": "setRepositoryFragments",
+          "parameterTypes": [
+            "org.springframework.data.repository.core.support.RepositoryComposition$RepositoryFragments"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "org.springframework.data.repository.core.support.RepositoryFactoryInformation"
+>>>>>>> main
     },
     {
       "type": "org.springframework.data.repository.core.support.RepositoryFactorySupport",
@@ -7614,7 +7942,29 @@
     },
     {
       "type": "org.springframework.data.repository.core.support.TransactionalRepositoryFactoryBeanSupport",
+<<<<<<< HEAD
       "allPublicMethods": true
+=======
+      "allDeclaredFields": true,
+      "allPublicMethods": true,
+      "methods": [
+        {
+          "name": "setEnableDefaultTransactions",
+          "parameterTypes": [
+            "boolean"
+          ]
+        },
+        {
+          "name": "setTransactionManager",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "org.springframework.data.repository.NoRepositoryBean"
+>>>>>>> main
     },
     {
       "type": "org.springframework.data.repository.query.FluentQuery",
@@ -8479,6 +8829,75 @@
     {
       "type": {
         "proxy": [
+<<<<<<< HEAD
+=======
+          "com.coforge.repository.CustomerRepository",
+          "org.springframework.aop.SpringProxy",
+          "org.springframework.aop.framework.Advised",
+          "org.springframework.core.DecoratingProxy"
+        ]
+      }
+    },
+    {
+      "type": {
+        "proxy": [
+          "com.coforge.repository.CustomerRepository",
+          "org.springframework.data.repository.Repository",
+          "org.springframework.transaction.interceptor.TransactionalProxy",
+          "org.springframework.aop.framework.Advised",
+          "org.springframework.core.DecoratingProxy"
+        ]
+      }
+    },
+    {
+      "type": {
+        "proxy": [
+          "com.coforge.repository.CustomerRepository",
+          "org.springframework.data.repository.Repository",
+          "org.springframework.transaction.interceptor.TransactionalProxy",
+          "org.springframework.aop.framework.Advised",
+          "org.springframework.core.DecoratingProxy",
+          "java.io.Serializable"
+        ]
+      }
+    },
+    {
+      "type": {
+        "proxy": [
+          "com.coforge.repository.RestrauntOwnerRepository",
+          "org.springframework.aop.SpringProxy",
+          "org.springframework.aop.framework.Advised",
+          "org.springframework.core.DecoratingProxy"
+        ]
+      }
+    },
+    {
+      "type": {
+        "proxy": [
+          "com.coforge.repository.RestrauntOwnerRepository",
+          "org.springframework.data.repository.Repository",
+          "org.springframework.transaction.interceptor.TransactionalProxy",
+          "org.springframework.aop.framework.Advised",
+          "org.springframework.core.DecoratingProxy"
+        ]
+      }
+    },
+    {
+      "type": {
+        "proxy": [
+          "com.coforge.repository.RestrauntOwnerRepository",
+          "org.springframework.data.repository.Repository",
+          "org.springframework.transaction.interceptor.TransactionalProxy",
+          "org.springframework.aop.framework.Advised",
+          "org.springframework.core.DecoratingProxy",
+          "java.io.Serializable"
+        ]
+      }
+    },
+    {
+      "type": {
+        "proxy": [
+>>>>>>> main
           "org.hibernate.Session",
           "org.springframework.orm.jpa.EntityManagerProxy"
         ]
