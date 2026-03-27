@@ -25,4 +25,12 @@ public class Item {
     @ManyToOne(cascade = CascadeType.ALL)
     @JoinColumn(name="restaurantId")
     private Restaurants restaurant;
+
+	public Item(String itemName, String category, Integer quantity, Integer cost) {
+		super();
+		this.itemName = itemName;
+		this.category = category;
+		this.quantity = quantity;
+		this.cost = cost;
+	}
 }
