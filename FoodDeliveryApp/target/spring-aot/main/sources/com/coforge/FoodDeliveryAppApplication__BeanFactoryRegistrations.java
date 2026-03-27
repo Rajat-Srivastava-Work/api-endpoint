@@ -1,7 +1,10 @@
 package com.coforge;
 
+<<<<<<< HEAD
+=======
 import com.coforge.repository.CustomerRepository__BeanDefinitions;
 import com.coforge.repository.RestrauntOwnerRepository__BeanDefinitions;
+>>>>>>> main
 import org.springframework.aop.aspectj.annotation.AnnotationAwareAspectJAutoProxyCreator__BeanDefinitions;
 import org.springframework.aop.framework.ProxyConfig__BeanDefinitions;
 import org.springframework.aot.generate.Generated;
@@ -90,8 +93,11 @@ import org.springframework.data.jpa.mapping.JpaMetamodelMappingContext__BeanDefi
 import org.springframework.data.jpa.repository.support.DefaultJpaContext__BeanDefinitions;
 import org.springframework.data.jpa.repository.support.JpaEvaluationContextExtension__BeanDefinitions;
 import org.springframework.data.jpa.util.JpaMetamodelCacheCleanup__BeanDefinitions;
+<<<<<<< HEAD
+=======
 import org.springframework.data.repository.core.support.PropertiesBasedNamedQueries__BeanDefinitions;
 import org.springframework.data.repository.core.support.RepositoryComposition__BeanDefinitions;
+>>>>>>> main
 import org.springframework.data.web.config.ProjectingArgumentResolverRegistrar__BeanDefinitions;
 import org.springframework.data.web.config.SpringDataJackson3Configuration__BeanDefinitions;
 import org.springframework.data.web.config.SpringDataWebConfiguration__BeanDefinitions;
@@ -255,12 +261,15 @@ public class FoodDeliveryAppApplication__BeanFactoryRegistrations {
     beanFactory.registerBeanDefinition("jpaContext", DefaultJpaContext__BeanDefinitions.getJpaContextBeanDefinition());
     beanFactory.registerBeanDefinition("org.springframework.data.jpa.util.JpaMetamodelCacheCleanup", JpaMetamodelCacheCleanup__BeanDefinitions.getJpaMetamodelCacheCleanupBeanDefinition());
     beanFactory.registerBeanDefinition("org.springframework.data.jpa.repository.support.JpaEvaluationContextExtension", JpaEvaluationContextExtension__BeanDefinitions.getJpaEvaluationContextExtensionBeanDefinition());
+<<<<<<< HEAD
+=======
     beanFactory.registerBeanDefinition("jpa.named-queries#0", PropertiesBasedNamedQueries__BeanDefinitions.getNamedqueriesBeanDefinition());
     beanFactory.registerBeanDefinition("jpa.CustomerRepository.fragments#0", RepositoryComposition__BeanDefinitions.RepositoryFragments.getFragmentsBeanDefinition());
     beanFactory.registerBeanDefinition("customerRepository", CustomerRepository__BeanDefinitions.getCustomerRepositoryBeanDefinition());
     beanFactory.registerBeanDefinition("jpa.named-queries#1", PropertiesBasedNamedQueries__BeanDefinitions.getNamedqueriesBeanDefinition1());
     beanFactory.registerBeanDefinition("jpa.RestrauntOwnerRepository.fragments#0", RepositoryComposition__BeanDefinitions.RepositoryFragments.getFragmentsBeanDefinition1());
     beanFactory.registerBeanDefinition("restrauntOwnerRepository", RestrauntOwnerRepository__BeanDefinitions.getRestrauntOwnerRepositoryBeanDefinition());
+>>>>>>> main
     beanFactory.registerBeanDefinition("org.springframework.boot.http.client.autoconfigure.HttpClientAutoConfiguration", HttpClientAutoConfiguration__BeanDefinitions.getHttpClientAutoConfigurationBeanDefinition());
     beanFactory.registerBeanDefinition("httpClientSettings", HttpClientAutoConfiguration__BeanDefinitions.getHttpClientSettingsBeanDefinition());
     beanFactory.registerBeanDefinition("spring.http.clients-org.springframework.boot.http.client.autoconfigure.HttpClientsProperties", HttpClientsProperties__BeanDefinitions.getHttpClientsPropertiesBeanDefinition());

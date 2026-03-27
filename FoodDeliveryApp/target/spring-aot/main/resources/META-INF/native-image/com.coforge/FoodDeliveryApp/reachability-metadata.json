@@ -17,6 +17,8 @@
       "allPublicConstructors": true
     },
     {
+<<<<<<< HEAD
+=======
       "type": "com.coforge.entities.Customer",
       "allDeclaredFields": true,
       "allDeclaredConstructors": true,
@@ -137,6 +139,7 @@
       "allDeclaredConstructors": true
     },
     {
+>>>>>>> main
       "type": "com.coforge.FoodDeliveryAppApplication"
     },
     {
@@ -152,6 +155,8 @@
       ]
     },
     {
+<<<<<<< HEAD
+=======
       "type": "com.coforge.repository.CustomerRepository",
       "allPublicMethods": true
     },
@@ -170,6 +175,7 @@
       "allPublicMethods": true
     },
     {
+>>>>>>> main
       "type": "com.zaxxer.hikari.HikariConfig",
       "fields": [
         {
@@ -7623,6 +7629,8 @@
       "allDeclaredConstructors": true
     },
     {
+<<<<<<< HEAD
+=======
       "type": "org.springframework.core.io.support.PropertiesLoaderSupport",
       "allDeclaredFields": true,
       "methods": [
@@ -7641,6 +7649,7 @@
       ]
     },
     {
+>>>>>>> main
       "type": "org.springframework.core.Ordered"
     },
     {
@@ -7727,6 +7736,11 @@
       "allDeclaredConstructors": true
     },
     {
+<<<<<<< HEAD
+      "type": "org.springframework.data.jpa.repository.support.SimpleJpaRepository",
+      "allDeclaredConstructors": true,
+      "allPublicMethods": true
+=======
       "type": "org.springframework.data.jpa.repository.support.JpaRepositoryFactoryBean",
       "allDeclaredFields": true,
       "methods": [
@@ -7846,6 +7860,7 @@
           ]
         }
       ]
+>>>>>>> main
     },
     {
       "type": "org.springframework.data.jpa.util.HibernateProxyDetector",
@@ -7865,15 +7880,21 @@
       "allDeclaredMethods": true
     },
     {
+<<<<<<< HEAD
+=======
       "type": "org.springframework.data.repository.config.PropertiesBasedNamedQueriesFactoryBean",
       "allDeclaredFields": true
     },
     {
+>>>>>>> main
       "type": "org.springframework.data.repository.core.RepositoryMetadata",
       "allPublicMethods": true
     },
     {
       "type": "org.springframework.data.repository.core.support.RepositoryFactoryBeanSupport",
+<<<<<<< HEAD
+      "allPublicMethods": true
+=======
       "allDeclaredFields": true,
       "allPublicMethods": true,
       "methods": [
@@ -7905,6 +7926,7 @@
     },
     {
       "type": "org.springframework.data.repository.core.support.RepositoryFactoryInformation"
+>>>>>>> main
     },
     {
       "type": "org.springframework.data.repository.core.support.RepositoryFactorySupport",
@@ -7920,6 +7942,9 @@
     },
     {
       "type": "org.springframework.data.repository.core.support.TransactionalRepositoryFactoryBeanSupport",
+<<<<<<< HEAD
+      "allPublicMethods": true
+=======
       "allDeclaredFields": true,
       "allPublicMethods": true,
       "methods": [
@@ -7939,6 +7964,7 @@
     },
     {
       "type": "org.springframework.data.repository.NoRepositoryBean"
+>>>>>>> main
     },
     {
       "type": "org.springframework.data.repository.query.FluentQuery",
@@ -8803,6 +8829,8 @@
     {
       "type": {
         "proxy": [
+<<<<<<< HEAD
+=======
           "com.coforge.repository.CustomerRepository",
           "org.springframework.aop.SpringProxy",
           "org.springframework.aop.framework.Advised",
@@ -8869,6 +8897,7 @@
     {
       "type": {
         "proxy": [
+>>>>>>> main
           "org.hibernate.Session",
           "org.springframework.orm.jpa.EntityManagerProxy"
         ]
