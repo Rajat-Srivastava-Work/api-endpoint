@@ -14,6 +14,8 @@ import com.coforge.dtos.UserDTO;
 import com.coforge.entities.User;
 import com.coforge.services.AuthService;
 
+import jakarta.validation.Valid;
+
 @RestController
 @RequestMapping("/auth")
 @CrossOrigin
@@ -22,7 +24,7 @@ public class AuthController {
 	private AuthService service;
 	
 	@PostMapping("/register")
-	public User register(@RequestBody UserDTO dto) {
+	public User register(@Valid @RequestBody UserDTO dto) {
 		return service.register(dto);
 	}
 	

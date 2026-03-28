@@ -48,6 +48,5 @@ public class FoodController {
 		service.deleteFood(id);
 		return "Food deleted successfully";
 	}
-	
 
 }
