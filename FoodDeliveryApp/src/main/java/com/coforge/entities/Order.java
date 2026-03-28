@@ -3,6 +3,8 @@ package com.coforge.entities;
 import java.util.List;
 
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -24,7 +26,15 @@ public class Order {
 	private double totalAmount;
 	@ManyToMany
 	private List<Food> foods;
-	private String status;
+	@Enumerated(EnumType.STRING)
+	private OrderStatus status;
+	public Order(long customerId, double totalAmount, List<Food> foods, OrderStatus status) {
+		super();
+		this.customerId = customerId;
+		this.totalAmount = totalAmount;
+		this.foods = foods;
+		this.status = status;
+	}
 	
 
 }

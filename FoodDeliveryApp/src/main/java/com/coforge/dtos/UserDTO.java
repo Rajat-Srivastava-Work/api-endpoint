@@ -1,9 +1,17 @@
 package com.coforge.dtos;
 
+
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
+
 public class UserDTO {
 	private String fname;
 	private String lname;
+	@NotBlank
+	@Pattern(regexp = "^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$",
+        message = "Email must be a valid format like user@example.com")	
 	private String email;
+	
 	private String password;
 	private String role;
 	private String location;

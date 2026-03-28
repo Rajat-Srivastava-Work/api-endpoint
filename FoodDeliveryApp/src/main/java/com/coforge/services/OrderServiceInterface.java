@@ -10,5 +10,6 @@ public interface OrderServiceInterface {
 	List<Order> getAllOrder();
 	Order getOrderById(long orderId);
 	void deleteOrder(long orderId);
+	Order updateOrderStatus(long orderId,String status);
 
 }

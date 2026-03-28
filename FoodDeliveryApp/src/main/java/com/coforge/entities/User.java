@@ -1,5 +1,7 @@
 package com.coforge.entities;
 
+import org.hibernate.annotations.processing.Pattern;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
