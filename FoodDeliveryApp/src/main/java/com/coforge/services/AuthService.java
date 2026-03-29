@@ -1,58 +1,72 @@
 package com.coforge.services;
 
-import org.springframework.beans.factory.annotation.Autowired;
-
-
-
-import org.springframework.stereotype.Service;
-
-import com.coforge.dtos.AuthResponse;
 import com.coforge.dtos.LoginDTO;
-import com.coforge.dtos.UserDTO;
-import com.coforge.entities.User;
-import com.coforge.repository.UserRepository;
+import com.coforge.dtos.RestaurantLoginDTO;
+import com.coforge.entities.Customer;
+import com.coforge.entities.Restaurants;
+import com.coforge.repository.CustomerRepository;
+import com.coforge.repository.RestaurantRepo;
 import com.coforge.security.JwtUtil;
 
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
 @Service
-public class AuthService implements AuthServiceInterface {
-	
-	@Autowired
-	private UserRepository userRepo;
-	
-	@Autowired
-	private JwtUtil jwtUtil;
+public class AuthService {
 
-	@Override
-	public User register(UserDTO dto) {
-		// TODO Auto-generated method stub
-		User user=new User();
-		user.setFname(dto.getFname());
-		user.setLname(dto.getLname());
-		user.setEmail(dto.getEmail());
-		user.setPassword(dto.getPassword());
-		user.setRole(dto.getRole());
-		user.setLocation(dto.getLocation());
-		return userRepo.save(user);
-	}
+    @Autowired
+    private CustomerRepository customerRepository;
 
-	@Override
-	public AuthResponse login(LoginDTO dto) {
-		// TODO Auto-generated method stub
-		String email=dto.getEmail();
-		String password=dto.getPassword();
-		
-		User user=userRepo.findByEmail(email);
-		
-		if(user==null || !user.getPassword().equals(password)) {
-			throw new RuntimeException("Invalid Credentials");
-		}
-		
-		String token=jwtUtil.generateToken(user.getEmail(), user.getRole());
-		
-		return new AuthResponse(
-				token,
-				user.getRole(),
-				user.getEmail());
-	}
-	
-}	
+    @Autowired
+    private RestaurantRepo restaurantRepository;
+
+    @Autowired
+    private JwtUtil jwtUtil;
+
+    public String loginCustomer(LoginDTO loginDto) {
+        Customer customer = customerRepository.findByEmail(loginDto.getEmail());
+        if (customer == null) {
+            throw new RuntimeException("Customer not found with email: " + loginDto.getEmail());
+        }
+
+        if (!customer.getPassword().equals(loginDto.getPassword())) {
+            throw new RuntimeException("Invalid email or password");
+        }
+
+        return jwtUtil.generateToken(customer.getEmail(), "CUSTOMER");
+    }
+
+    public void registerCustomer(Customer customer) {
+        if (customerRepository.findByEmail(customer.getEmail()) != null) {
+            throw new RuntimeException("Customer already exists with this email");
+        }
+        customerRepository.save(customer);
+    }
+
+    public String loginRestaurant(RestaurantLoginDTO loginDto) {
+        Restaurants restaurant = restaurantRepository.findByRestaurantEmail(loginDto.getRestaurantEmail());
+        if (restaurant == null) {
+            throw new RuntimeException("Restaurant not found with email: " + loginDto.getRestaurantEmail());
+        }
+
+        if (!restaurant.getPassword().equals(loginDto.getPassword())) {
+            throw new RuntimeException("Invalid restaurant email or password");
+        }
+
+        return jwtUtil.generateToken(restaurant.getRestaurantEmail(), "RESTAURANT");
+    }
+
+    public String loginAdmin(LoginDTO loginDto) {
+        if (!"admin".equals(loginDto.getEmail()) || !"admin123".equals(loginDto.getPassword())) {
+            throw new RuntimeException("Invalid admin credentials");
+        }
+        return jwtUtil.generateToken(loginDto.getEmail(), "ADMIN");
+    }
+
+    public void registerRestaurant(Restaurants restaurant) {
+        if (restaurantRepository.findByRestaurantEmail(restaurant.getRestaurantEmail()) != null) {
+            throw new RuntimeException("Restaurant already exists with this email");
+        }
+        restaurantRepository.save(restaurant);
+    }
+}

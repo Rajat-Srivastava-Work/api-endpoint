@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.RestController;
 import com.coforge.dtos.OrderDTO;
 import com.coforge.entities.Order;
 import com.coforge.services.OrderServiceInterface;
+
 @RestController
 @RequestMapping("/api/orders")
 @CrossOrigin
@@ -40,7 +41,7 @@ public class OrderController {
 		return service.getOrderById(id);
 	}
 	
-	@DeleteMapping("{id}")
+	@DeleteMapping("/{id}")
 	public String deleteOrder(@PathVariable("id") long id) {
 		service.deleteOrder(id);
 		return "Order deleted";
@@ -50,5 +51,4 @@ public class OrderController {
 	public Order updateStatus(@PathVariable("orderId") long orderId, @RequestParam String status) {
 		return service.updateOrderStatus(orderId, status);
 	}
-	
 }

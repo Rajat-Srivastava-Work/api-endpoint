@@ -1,36 +1,57 @@
 package com.coforge.controllers;
 
 import org.springframework.beans.factory.annotation.Autowired;
-
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.coforge.dtos.AuthResponse;
 import com.coforge.dtos.LoginDTO;
-import com.coforge.dtos.UserDTO;
-import com.coforge.entities.User;
+import com.coforge.dtos.RestaurantLoginDTO;
+import com.coforge.entities.Customer;
+import com.coforge.entities.Restaurants;
 import com.coforge.services.AuthService;
 
 import jakarta.validation.Valid;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/auth")
 @CrossOrigin
 public class AuthController {
+	
 	@Autowired
 	private AuthService service;
 	
-	@PostMapping("/register")
-	public User register(@Valid @RequestBody UserDTO dto) {
-		return service.register(dto);
-	}
-	
-	@PostMapping("/login")
-	public AuthResponse login(@RequestBody LoginDTO dto) {
-		return service.login(dto);
+	@PostMapping("/register/customer")
+	public ResponseEntity<Object> registerCustomer(@Valid @RequestBody Customer customer) {
+		service.registerCustomer(customer);
+		return ResponseEntity.ok("Customer registered successfully");
 	}
 
+	@PostMapping("/login/customer")
+	public ResponseEntity<Object> loginCustomer(@RequestBody LoginDTO loginDto) {
+		String token = service.loginCustomer(loginDto);
+		return ResponseEntity.ok(Map.of("token", token, "email", loginDto.getEmail()));
+	}
+
+	@PostMapping("/register/restaurant")
+	public ResponseEntity<Object> registerRestaurant(@Valid @RequestBody Restaurants restaurant) {
+		service.registerRestaurant(restaurant);
+		return ResponseEntity.ok("Restaurant registered successfully");
+	}
+
+	@PostMapping("/login/restaurant")
+	public ResponseEntity<Object> loginRestaurant(@RequestBody RestaurantLoginDTO loginDto) {
+		String token = service.loginRestaurant(loginDto);
+		return ResponseEntity.ok(Map.of("token", token, "restaurantEmail", loginDto.getRestaurantEmail()));
+	}
+
+	@PostMapping("/login/admin")
+	public ResponseEntity<Object> loginAdmin(@RequestBody LoginDTO loginDto) {
+		String token = service.loginAdmin(loginDto);
+		return ResponseEntity.ok(Map.of("token", token, "admin", loginDto.getEmail()));
+	}
 }

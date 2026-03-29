@@ -1,6 +1,7 @@
 package com.coforge.entities;
 
 import jakarta.persistence.CascadeType;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -29,6 +30,7 @@ private String mobileNumber;
 
 private Caddress address;
 private String email;
+private String password;
 public Customer(String firstName, String lastName, int age, String mobileNumber, Caddress address, String email) {
 	super();
 	this.firstName = firstName;

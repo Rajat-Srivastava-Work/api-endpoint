@@ -1,6 +1,7 @@
 package com.coforge.entities;
 
 import jakarta.persistence.Entity;
+
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -15,24 +16,20 @@ import lombok.NoArgsConstructor;
 public class Caddress {
 	@Id
 	@GeneratedValue(strategy = GenerationType.AUTO)
-private long addressId;
-private String buildingName;
-private String streetNo ;
-private String area;
-private String city;
-private String state;
-private String country;
-private String pincode;
-public Caddress(String buildingName, String streetNo, String area, String city, String state, String country,
+	private long addressId;
+	private String area;
+	private String city;
+	private String state;
+	private String country;
+	private String pincode;
+	public Caddress( String area, String city, String state, String country,
 		String pincode) {
-	super();
-	this.buildingName = buildingName;
-	this.streetNo = streetNo;
-	this.area = area;
-	this.city = city;
-	this.state = state;
-	this.country = country;
-	this.pincode = pincode;
-}
+		super();
+		this.area = area;
+		this.city = city;
+		this.state = state;
+		this.country = country;
+		this.pincode = pincode;
+	}
 
 }

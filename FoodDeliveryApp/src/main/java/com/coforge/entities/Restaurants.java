@@ -1,6 +1,7 @@
 package com.coforge.entities;
 
 import java.util.List;
+
 import jakarta.persistence.*;
 
 import lombok.AllArgsConstructor;
@@ -16,19 +17,15 @@ public class Restaurants {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long restaurantId;
-
     private String restaurantName;
     private String managerName;
     private String contactNumber;
+    private String restaurantEmail;
     private String password;
-
-    @OneToOne(cascade = CascadeType.ALL)
-    @JoinColumn(name = "address_id")
+    @Embedded
     private Address address;
-
     @OneToMany(mappedBy="restaurant", cascade = CascadeType.ALL)
     private List<Item> itemList;
-
     public Restaurants(String restaurantName, String managerName, String contactNumber, String password,
                        Address address) {
         this.restaurantName = restaurantName;

@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.coforge.dtos.AddFoodDTO;
 import com.coforge.entities.Food;
 import com.coforge.services.FoodService;
 
@@ -20,12 +21,13 @@ import com.coforge.services.FoodService;
 @RequestMapping("/api/foods")
 @CrossOrigin
 public class FoodController {
+	
 	@Autowired
 	private FoodService service;
 	
 	@PostMapping
-	public Food addFood(@RequestBody Food food) {
-		return service.addFood(food);
+	public Food addFood(@RequestBody AddFoodDTO foodDto) {
+		return service.addFood(foodDto);
 	}
 	
 	@GetMapping
@@ -48,5 +50,4 @@ public class FoodController {
 		service.deleteFood(id);
 		return "Food deleted successfully";
 	}
-
 }

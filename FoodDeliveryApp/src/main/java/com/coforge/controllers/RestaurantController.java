@@ -5,39 +5,67 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import com.coforge.entities.Item;
 import com.coforge.entities.Restaurants;
 import com.coforge.services.RestaurantService;
 
 @RestController
-@RequestMapping("/restaurant")
+@RequestMapping("/api/restaurants")
+@CrossOrigin
 public class RestaurantController {
 
     @Autowired
     private RestaurantService restaurantService;
 
-    @PostMapping("/add")
+    @PostMapping
     public Restaurants addRestaurant(@RequestBody Restaurants restaurant) {
         return restaurantService.addRestaurant(restaurant);
     }
 
-    @PutMapping("/update")
-    public Restaurants updateRestaurant(@RequestBody Restaurants restaurant) {
+    @PutMapping("/{id}")
+    public Restaurants updateRestaurant(@PathVariable long id, @RequestBody Restaurants restaurant) {
+        restaurant.setRestaurantId(id);
         return restaurantService.updateRestaurant(restaurant);
     }
 
-    @DeleteMapping("/delete/{restaurantId}")
-    public String deleteRestaurant(@PathVariable("restaurantId") Long id) {
+    @DeleteMapping("/{id}")
+    public String deleteRestaurant(@PathVariable("id") Long id) {
         restaurantService.deleteRestaurant(id);
         return "Restaurant deleted with ID: " + id;
     }
 
-    @GetMapping("/view/{restaurantId}")
-    public Restaurants viewRestaurant(@PathVariable("restaurantId") Long id) {
+    @GetMapping("/{id}")
+    public Restaurants viewRestaurant(@PathVariable("id") Long id) {
         return restaurantService.viewRestaurant(id);
     }
 
-    @GetMapping("/viewall")
+    @GetMapping
     public List<Restaurants> viewAllRestaurants() {
         return restaurantService.viewAllRestaurants();
+    }
+
+    @PostMapping("/{restaurantId}/items")
+    public Item addItemToRestaurant(@PathVariable Long restaurantId, @RequestBody Item item) {
+        return restaurantService.addItemToRestaurant(restaurantId, item);
+    }
+
+    @GetMapping("/{restaurantId}/items")
+    public List<Item> getRestaurantItems(@PathVariable Long restaurantId) {
+        return restaurantService.getRestaurantItems(restaurantId);
+    }
+
+    @GetMapping("/items/category/{category}")
+    public List<Item> getItemsByCategory(@PathVariable String category) {
+        return restaurantService.viewItemsByCategory(category);
+    }
+
+    @GetMapping("/items/restaurant/{restaurantId}")
+    public List<Item> getItemsByRestaurant(@PathVariable Long restaurantId) {
+        return restaurantService.viewItemsByRestaurant(restaurantId);
+    }
+
+    @GetMapping("/items/name/{itemName}")
+    public List<Item> getItemsByName(@PathVariable String itemName) {
+        return restaurantService.viewItemsByName(itemName);
     }
 }
