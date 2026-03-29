@@ -2,7 +2,6 @@ package com.coforge.controllers;
 
 import java.util.List;
 
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -10,7 +9,8 @@ import com.coforge.entities.Customer;
 import com.coforge.services.CustomerService;
 
 @RestController
-@RequestMapping("/customers")
+@RequestMapping("/api/customers")
+@CrossOrigin
 public class CustomerController {
 
     @Autowired
@@ -21,7 +21,7 @@ public class CustomerController {
         return customerService.getAllCustomers();
     }
 
-    @PostMapping("/")
+    @PostMapping
     public Customer addCustomer(@RequestBody Customer customer) {
         return customerService.addCustomer(customer);
     }
@@ -37,7 +37,8 @@ public class CustomerController {
     }
 
     @DeleteMapping("/{id}")
-    public void deleteCustomer(@PathVariable long id) {
+    public String deleteCustomer(@PathVariable long id) {
         customerService.deleteCustomer(id);
+        return "Customer deleted successfully";
     }
 }

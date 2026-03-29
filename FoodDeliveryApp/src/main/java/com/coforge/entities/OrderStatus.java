@@ -2,9 +2,9 @@ package com.coforge.entities;
 
 public enum OrderStatus {
 	PLACED,
-	ACCEPTED,
+	CONFIRMED,
 	PREPARING,
-	OUT_FOR_DELIVERY,
-	DELIVERED
-
+	READY,
+	DELIVERED,
+	CANCELLED
 }

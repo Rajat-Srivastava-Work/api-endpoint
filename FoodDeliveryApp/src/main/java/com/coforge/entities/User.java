@@ -1,7 +1,6 @@
 package com.coforge.entities;
 
-import org.hibernate.annotations.processing.Pattern;
-
+import jakarta.persistence.Embedded;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -25,9 +24,17 @@ public class User {
 	private String email;
 	private String password;
 	private String role;
-	private String location;
 	
-	//haloo
+	@Embedded
+	private Address address;
 	
+	public User(String fname, String lname, String email, String password, String role, Address address) {
+		this.fname = fname;
+		this.lname = lname;
+		this.email = email;
+		this.password = password;
+		this.role = role;
+		this.address = address;
+	}
 
 }

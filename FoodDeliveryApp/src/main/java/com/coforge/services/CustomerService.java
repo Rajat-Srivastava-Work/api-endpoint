@@ -4,38 +4,48 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import com.coforge.dao.CustomerDao;
 import com.coforge.entities.Customer;
+import com.coforge.repository.CustomerRepository;
  
 @Service
 public class CustomerService implements CustomerServiceInterface {
 
     @Autowired
-    private CustomerDao customerDao;
+    private CustomerRepository customerRepository;
 
     @Override
     public List<Customer> getAllCustomers() {
-        return customerDao.getAllCustomer();
+        return customerRepository.findAll();
     }
 
     @Override
     public Customer addCustomer(Customer customer) {
-        return customerDao.addCustomer(customer);
+        return customerRepository.save(customer);
     }
 
     @Override
     public Customer getCustomerById(long id) {
-        return customerDao.getCustomerById(id).orElse(null);
+        return customerRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Customer not found with id: " + id));
     }
 
     @Override
     public Customer updateCustomer(Customer customer, long id) {
-        customer.setCustomerid(id);
-        return customerDao.updateCustomer(customer);
+        Customer existing = getCustomerById(id);
+        existing.setFirstName(customer.getFirstName());
+        existing.setLastName(customer.getLastName());
+        existing.setAge(customer.getAge());
+        existing.setMobileNumber(customer.getMobileNumber());
+        existing.setEmail(customer.getEmail());
+        existing.setAddress(customer.getAddress());
+        return customerRepository.save(existing);
     }
 
     @Override
     public void deleteCustomer(long id) {
-        customerDao.deleteCustomer(id);
+        if (!customerRepository.existsById(id)) {
+            throw new RuntimeException("Customer not found with id: " + id);
+        }
+        customerRepository.deleteById(id);
     }
 }

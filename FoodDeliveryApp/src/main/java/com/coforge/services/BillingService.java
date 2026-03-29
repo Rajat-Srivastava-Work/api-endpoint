@@ -12,6 +12,7 @@ import com.coforge.repository.OrderRepository;
 
 @Service
 public class BillingService implements BillingServiceInterface {
+	
 	@Autowired
 	private BillRepository billRepo;
 	
@@ -20,13 +21,13 @@ public class BillingService implements BillingServiceInterface {
 
 	@Override
 	public Bill generateBill(long orderId) {
-		// TODO Auto-generated method stub
-		Order order=orderRepo.findById(orderId)
-				.orElseThrow(()-> new RuntimeException("Order not found"));
-		Bill bill=new Bill();
-		double total=order.getTotalAmount();
-		double tax=total*0.10;
-		double finalAmount=total+tax;
+		Order order = orderRepo.findById(orderId)
+				.orElseThrow(() -> new RuntimeException("Order not found with id: " + orderId));
+		
+		Bill bill = new Bill();
+		double total = order.getTotalAmount();
+		double tax = total * 0.10;
+		double finalAmount = total + tax;
 		
 		bill.setOrderId(order.getOrderId());
 		bill.setCustomerId(order.getCustomerId());
@@ -34,30 +35,33 @@ public class BillingService implements BillingServiceInterface {
 		bill.setTax(tax);
 		bill.setFinalAmount(finalAmount);
 		bill.setPaymentStatus("PENDING");
+		
 		return billRepo.save(bill);
 	}
 
 	@Override
 	public Bill getBillByOrder(long orderId) {
-		// TODO Auto-generated method stub
-		return billRepo.findByOrderId(orderId);
+		Bill bill = billRepo.findByOrderId(orderId);
+		if (bill == null) {
+			throw new RuntimeException("Bill not found for order id: " + orderId);
+		}
+		return bill;
 	}
 
 	@Override
 	public List<Bill> getBillByCustomer(long customerId) {
-		// TODO Auto-generated method stub
-		return billRepo.findByCustomerId(customerId);
+		List<Bill> bills = billRepo.findByCustomerId(customerId);
+		if (bills.isEmpty()) {
+			throw new RuntimeException("No bills found for customer id: " + customerId);
+		}
+		return bills;
 	}
 
 	@Override
 	public Bill updatePaymentStatus(long billId, String status) {
-		// TODO Auto-generated method stub
-		Bill bill=billRepo.findById(billId)
-				.orElseThrow(()->new RuntimeException("Bill not found"));
+		Bill bill = billRepo.findById(billId)
+				.orElseThrow(() -> new RuntimeException("Bill not found with id: " + billId));
 		bill.setPaymentStatus(status);
 		return billRepo.save(bill);
 	}
-	
-	
-
 }

@@ -3,12 +3,10 @@ package com.coforge.dtos;
 public class AuthResponse {
 	
 	private String token;
-	private String role;
 	private String email;
 	
-	public AuthResponse(String token, String role, String email) {
+	public AuthResponse(String token, String email) {
 		this.token=token;
-		this.role=role;
 		this.email=email;
 	}
 
@@ -20,13 +18,6 @@ public class AuthResponse {
 		this.token = token;
 	}
 
-	public String getRole() {
-		return role;
-	}
-
-	public void setRole(String role) {
-		this.role = role;
-	}
 
 	public String getEmail() {
 		return email;

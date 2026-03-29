@@ -2,6 +2,7 @@ package com.coforge.controllers;
 
 import java.util.List;
 
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -19,6 +20,7 @@ import com.coforge.services.BillingService;
 @RequestMapping("/api/bills")
 @CrossOrigin
 public class BillingController {
+	
 	@Autowired
 	private BillingService service;
 	
@@ -40,5 +42,6 @@ public class BillingController {
 	@PutMapping("/{billId}/status")
 	public Bill updatePaymentStatus(@PathVariable long billId, @RequestParam String status) {
 		return service.updatePaymentStatus(billId, status);
+
 	}
 }

@@ -12,9 +12,20 @@ import io.jsonwebtoken.SignatureAlgorithm;
 public class JwtUtil {
 	private final String SECRET_KEY="secret123";
 	
+	public String generateToken(String email) {
+		return Jwts.builder()
+				.setSubject(email)
+				.claim("email", email)
+				.setIssuedAt(new Date())
+				.setExpiration(new Date(System.currentTimeMillis()+1000*60*60))
+				.signWith(SignatureAlgorithm.HS256, SECRET_KEY)
+				.compact();
+	}
+	
 	public String generateToken(String email, String role) {
 		return Jwts.builder()
 				.setSubject(email)
+				.claim("email", email)
 				.claim("role", role)
 				.setIssuedAt(new Date())
 				.setExpiration(new Date(System.currentTimeMillis()+1000*60*60))

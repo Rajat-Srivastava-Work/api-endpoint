@@ -1,6 +1,9 @@
 package com.coforge.dtos;
 
 
+import com.coforge.entities.Address;
+
+
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 
@@ -14,7 +17,7 @@ public class UserDTO {
 	
 	private String password;
 	private String role;
-	private String location;
+	private Address address;
 	public String getFname() {
 		return fname;
 	}
@@ -45,11 +48,11 @@ public class UserDTO {
 	public void setRole(String role) {
 		this.role = role;
 	}
-	public String getLocation() {
-		return location;
+	public Address getAddress() {
+		return address;
 	}
-	public void setLocation(String location) {
-		this.location = location;
+	public void setAddress(Address address) {
+		this.address = address;
 	}
 	
 	
