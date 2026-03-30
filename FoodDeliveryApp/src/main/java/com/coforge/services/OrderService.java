@@ -78,6 +78,7 @@ public class OrderService implements OrderServiceInterface {
 		order.setFoods(savedFoods);
 		order.setTotalAmount(total);
 		order.setStatus(OrderStatus.PLACED);
+		order.setOrderDate(java.time.LocalDateTime.now());
 
 		// Clear the cart after placing order
 		cart.getItemList().clear();

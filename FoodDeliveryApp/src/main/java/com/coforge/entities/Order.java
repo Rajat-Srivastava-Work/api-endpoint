@@ -1,5 +1,6 @@
 package com.coforge.entities;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 import jakarta.persistence.Entity;
@@ -28,12 +29,14 @@ public class Order {
 	private List<Food> foods;
 	@Enumerated(EnumType.STRING)
 	private OrderStatus status;
-	public Order(long customerId, double totalAmount, List<Food> foods, OrderStatus status) {
+	private LocalDateTime orderDate;
+	public Order(long customerId, double totalAmount, List<Food> foods, OrderStatus status, LocalDateTime orderDate) {
 		super();
 		this.customerId = customerId;
 		this.totalAmount = totalAmount;
 		this.foods = foods;
 		this.status = status;
+		this.orderDate = orderDate;
 	}
 	
 

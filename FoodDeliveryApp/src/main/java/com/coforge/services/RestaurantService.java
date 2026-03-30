@@ -73,4 +73,8 @@ public class RestaurantService {
     public List<Item> viewItemsByName(String itemName) {
         return itemRepository.findByItemNameContainingIgnoreCase(itemName);
     }
+    
+    public List<Restaurants> getRestaurantByCity(String city) {
+        return restaurantRepository.findByAddressCity(city);
+    }
 }

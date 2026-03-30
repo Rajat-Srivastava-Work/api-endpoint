@@ -11,7 +11,6 @@ import com.coforge.services.RestaurantService;
 
 @RestController
 @RequestMapping("/api/restaurants")
-@CrossOrigin
 public class RestaurantController {
 
     @Autowired
@@ -22,19 +21,19 @@ public class RestaurantController {
         return restaurantService.addRestaurant(restaurant);
     }
 
-    @PutMapping("/{id}")
+    @PutMapping("/update/{id}")
     public Restaurants updateRestaurant(@PathVariable long id, @RequestBody Restaurants restaurant) {
         restaurant.setRestaurantId(id);
         return restaurantService.updateRestaurant(restaurant);
     }
 
-    @DeleteMapping("/{id}")
+    @DeleteMapping("/delete/{id}")
     public String deleteRestaurant(@PathVariable("id") Long id) {
         restaurantService.deleteRestaurant(id);
         return "Restaurant deleted with ID: " + id;
     }
 
-    @GetMapping("/{id}")
+    @GetMapping("/view/{id}")
     public Restaurants viewRestaurant(@PathVariable("id") Long id) {
         return restaurantService.viewRestaurant(id);
     }
@@ -67,5 +66,9 @@ public class RestaurantController {
     @GetMapping("/items/name/{itemName}")
     public List<Item> getItemsByName(@PathVariable String itemName) {
         return restaurantService.viewItemsByName(itemName);
+    }
+    @GetMapping("/city/{city}")
+    public List<Restaurants> getRestaurantsByCity(@PathVariable String city) {
+        return restaurantService.getRestaurantByCity(city);
     }
 }
