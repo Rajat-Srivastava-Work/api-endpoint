@@ -21,6 +21,7 @@ public class Bill {
 	private double totalAmount;
 	private double tax;
 	private double finalAmount;
+	private String paymentMethod;
 	private String paymentStatus;
 
 }

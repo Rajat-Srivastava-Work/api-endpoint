@@ -1,0 +1,5 @@
+com\coforge\repository\CustomerRepositoryTest.class
+com\coforge\services\RestaurantAuthorizationServiceTest.class
+com\coforge\controllers\GlobalExceptionHandlerTest.class
+com\coforge\services\BillingServiceTest.class
+com\coforge\controllers\GlobalExceptionHandlerTest$TestExceptionController.class

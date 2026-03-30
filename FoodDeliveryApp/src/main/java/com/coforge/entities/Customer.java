@@ -18,7 +18,7 @@ import lombok.NoArgsConstructor;
 @Entity
 public class Customer {
  @Id
- @GeneratedValue(strategy = GenerationType.AUTO)
+ @GeneratedValue(strategy = GenerationType.IDENTITY)
 private long customerid;
 private String firstName;
 private String lastName;

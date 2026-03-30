@@ -5,19 +5,22 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import com.coforge.dtos.CustomerViewDto;
 import com.coforge.entities.Customer;
 import com.coforge.services.CustomerService;
 
+import jakarta.validation.Valid;
+@Valid
 @RestController
 @RequestMapping("/api/customers")
-@CrossOrigin
+
 public class CustomerController {
 
     @Autowired
     private CustomerService customerService;
 
     @GetMapping
-    public List<Customer> getAllCustomers() {
+    public List<CustomerViewDto> getAllCustomers() {
         return customerService.getAllCustomers();
     }
 
@@ -27,7 +30,7 @@ public class CustomerController {
     }
 
     @GetMapping("/{id}")
-    public Customer getCustomerById(@PathVariable long id) {
+    public CustomerViewDto getCustomerById(@PathVariable long id) {
         return customerService.getCustomerById(id);
     }
 

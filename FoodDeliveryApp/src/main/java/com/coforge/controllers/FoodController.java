@@ -19,7 +19,7 @@ import com.coforge.services.FoodService;
 
 @RestController
 @RequestMapping("/api/foods")
-@CrossOrigin
+
 public class FoodController {
 	
 	@Autowired

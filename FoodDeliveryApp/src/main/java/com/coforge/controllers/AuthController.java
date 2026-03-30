@@ -39,8 +39,11 @@ public class AuthController {
 
 	@PostMapping("/register/restaurant")
 	public ResponseEntity<Object> registerRestaurant(@Valid @RequestBody Restaurants restaurant) {
-		service.registerRestaurant(restaurant);
-		return ResponseEntity.ok("Restaurant registered successfully");
+		Restaurants savedRestaurant = service.registerRestaurant(restaurant);
+		return ResponseEntity.ok(Map.of(
+				"message", "Restaurant registered successfully",
+				"restaurantId", savedRestaurant.getRestaurantId(),
+				"authorizationStatus", savedRestaurant.getAuthorizationStatus()));
 	}
 
 	@PostMapping("/login/restaurant")

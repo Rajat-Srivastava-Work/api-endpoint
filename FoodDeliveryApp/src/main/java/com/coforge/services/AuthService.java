@@ -63,10 +63,11 @@ public class AuthService {
         return jwtUtil.generateToken(loginDto.getEmail(), "ADMIN");
     }
 
-    public void registerRestaurant(Restaurants restaurant) {
+    public Restaurants registerRestaurant(Restaurants restaurant) {
         if (restaurantRepository.findByRestaurantEmail(restaurant.getRestaurantEmail()) != null) {
             throw new RuntimeException("Restaurant already exists with this email");
         }
-        restaurantRepository.save(restaurant);
+        restaurant.setAuthorizationStatus("PENDING");
+        return restaurantRepository.save(restaurant);
     }
 }

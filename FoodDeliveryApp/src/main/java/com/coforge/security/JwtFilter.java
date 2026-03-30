@@ -12,6 +12,8 @@ import jakarta.servlet.http.HttpServletRequest;
 
 import java.io.IOException;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -25,6 +27,7 @@ public class JwtFilter extends HttpFilter implements Filter {
 	 * 
 	 */
 	private static final long serialVersionUID = 1L;
+	private static final Logger logger = LoggerFactory.getLogger(JwtFilter.class);
 	@Autowired
 	private JwtUtil jwtUtil;
        
@@ -56,11 +59,13 @@ public class JwtFilter extends HttpFilter implements Filter {
 			String token=authHeader.substring(7);
 			
 			if(!jwtUtil.validateToken(token)) {
+				logger.warn("Invalid token received for request {} {}", req.getMethod(), req.getRequestURI());
 				throw new RuntimeException("Invalid Token");
 			}
 			
 			String email=jwtUtil.extractEmail(token);
 			String role=jwtUtil.extractRole(token);
+			logger.debug("Authenticated request for user {} with role {}", email, role);
 			
 			req.setAttribute("email", email);
 			req.setAttribute("role", role);

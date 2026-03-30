@@ -4,6 +4,7 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import com.coforge.dtos.CustomerViewDto;
 import com.coforge.entities.Customer;
 import com.coforge.repository.CustomerRepository;
  
@@ -14,8 +15,18 @@ public class CustomerService implements CustomerServiceInterface {
     private CustomerRepository customerRepository;
 
     @Override
-    public List<Customer> getAllCustomers() {
-        return customerRepository.findAll();
+    public List<CustomerViewDto> getAllCustomers() {
+        List<Customer> customers = customerRepository.findAll();
+        return customers.stream()
+                .map(c -> new CustomerViewDto(
+                    c.getCustomerid(),
+                    c.getFirstName(),
+                    c.getLastName(),
+                    c.getAge(),
+                    c.getMobileNumber(),
+                    c.getAddress()
+                ))
+                .toList();
     }
 
     @Override
@@ -24,14 +35,23 @@ public class CustomerService implements CustomerServiceInterface {
     }
 
     @Override
-    public Customer getCustomerById(long id) {
-        return customerRepository.findById(id)
+    public CustomerViewDto getCustomerById(long id) {
+        Customer customer = customerRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Customer not found with id: " + id));
+        return new CustomerViewDto(
+            customer.getCustomerid(),
+            customer.getFirstName(),
+            customer.getLastName(),
+            customer.getAge(),
+            customer.getMobileNumber(),
+            customer.getAddress()
+        );
     }
 
     @Override
     public Customer updateCustomer(Customer customer, long id) {
-        Customer existing = getCustomerById(id);
+        Customer existing = customerRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Customer not found with id: " + id));
         existing.setFirstName(customer.getFirstName());
         existing.setLastName(customer.getLastName());
         existing.setAge(customer.getAge());

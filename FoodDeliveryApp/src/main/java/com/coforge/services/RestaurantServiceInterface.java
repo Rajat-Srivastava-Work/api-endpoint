@@ -15,4 +15,6 @@ public interface RestaurantServiceInterface {
     Restaurants getRestaurantById(Long restaurantId);
 
     List<Restaurants> getAllRestaurants();
+
+    Restaurants updateAuthorizationStatus(Long restaurantId, String status);
 }
