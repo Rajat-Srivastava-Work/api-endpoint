@@ -16,6 +16,7 @@ import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.coforge.exception.GlobalExceptionHandler;
 import com.coforge.services.FoodService;
 
 @ExtendWith(MockitoExtension.class)

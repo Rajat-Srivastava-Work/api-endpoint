@@ -282,6 +282,36 @@
 **Description:** Get all orders  
 **Response:** Array of Order entities
 
+### GET `/api/orders/customer/{customerId}`
+**Description:** Get all orders placed by a specific customer  
+**Response:** Array of Order entities for the given customer
+```json
+[
+  {
+    "orderId": 1,
+    "customerId": 1,
+    "totalAmount": 850.0,
+    "status": "PLACED",
+    "orderDate": "2026-03-30T22:30:00"
+  }
+]
+```
+
+### GET `/api/orders/restaurant/{restaurantId}`
+**Description:** Get all orders that contain food items from a specific restaurant  
+**Response:** Array of Order entities for the given restaurant
+```json
+[
+  {
+    "orderId": 1,
+    "customerId": 1,
+    "totalAmount": 850.0,
+    "status": "PLACED",
+    "orderDate": "2026-03-30T22:30:00"
+  }
+]
+```
+
 ### GET `/api/orders/{id}`
 **Description:** Get order by ID  
 **Response:** Order entity
@@ -416,17 +446,27 @@
      -d '{"customerId":1}'
    ```
 
-6. **Generate Bill:**
+6. **View Orders by Customer:**
+   ```bash
+   curl -X GET "http://localhost:8080/api/orders/customer/1"
+   ```
+
+7. **View Orders by Restaurant:**
+   ```bash
+   curl -X GET "http://localhost:8080/api/orders/restaurant/1"
+   ```
+
+8. **Generate Bill:**
    ```bash
    curl -X POST "http://localhost:8080/api/bills/1"
    ```
 
-7. **Check Payment Options:**
+9. **Check Payment Options:**
    ```bash
    curl -X GET "http://localhost:8080/api/bills/payment-options"
    ```
 
-8. **Pay Bill:**
+10. **Pay Bill:**
    ```bash
    curl -X PUT "http://localhost:8080/api/bills/1/pay" \
      -H "Content-Type: application/json" \

@@ -8,10 +8,8 @@ com\coforge\repository\OrderRepository.class
 com\coforge\controllers\FoodCartController.class
 com\coforge\controllers\AdminController.class
 com\coforge\dtos\RestaurantDto.class
-com\coforge\config\DatabaseSchemaInitializer.class
 com\coforge\repository\FoodCartRepository.class
 com\coforge\dtos\AddToCartDTO.class
-com\coforge\controllers\GlobalExceptionHandler.class
 com\coforge\security\JwtUtil.class
 com\coforge\entities\Caddress.class
 com\coforge\entities\Item.class
@@ -29,6 +27,7 @@ com\coforge\dtos\FoodDto.class
 com\coforge\entities\FoodCart.class
 com\coforge\services\FoodCartService.class
 com\coforge\dao\RestaurantDao.class
+com\coforge\exception\GlobalExceptionHandler.class
 com\coforge\entities\Category.class
 com\coforge\services\RestaurantServiceInterface.class
 com\coforge\dtos\OrderDTO.class

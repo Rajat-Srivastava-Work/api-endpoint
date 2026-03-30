@@ -35,6 +35,16 @@ public class OrderController {
 	public List<Order> getAllOrders(){
 		return service.getAllOrder();
 	}
+
+	@GetMapping("/customer/{customerId}")
+	public List<Order> getOrdersByCustomerId(@PathVariable long customerId) {
+		return service.getOrdersByCustomerId(customerId);
+	}
+
+	@GetMapping("/restaurant/{restaurantId}")
+	public List<Order> getOrdersByRestaurantId(@PathVariable long restaurantId) {
+		return service.getOrdersByRestaurantId(restaurantId);
+	}
 	
 	@GetMapping("/{id}")
 	public Order getOrder(@PathVariable("id") long id) {

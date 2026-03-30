@@ -93,6 +93,16 @@ public class OrderService implements OrderServiceInterface {
 	}
 
 	@Override
+	public List<Order> getOrdersByCustomerId(long customerId) {
+		return orderRepo.findByCustomerIdOrderByOrderDateDesc(customerId);
+	}
+
+	@Override
+	public List<Order> getOrdersByRestaurantId(long restaurantId) {
+		return orderRepo.findDistinctByFoodsRestaurantIdOrderByOrderDateDesc(restaurantId);
+	}
+
+	@Override
 	public Order getOrderById(long orderId) {
 		return orderRepo.findById(orderId)
 				.orElseThrow(() -> new RuntimeException("Order not found with id: " + orderId));

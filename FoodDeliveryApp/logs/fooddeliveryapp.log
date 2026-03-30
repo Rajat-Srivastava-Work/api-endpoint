@@ -878,3 +878,254 @@ org.springframework.web.HttpRequestMethodNotSupportedException: Request method '
 2026-03-30 20:02:02 INFO  [RMI TCP Connection(19)-127.0.0.1] o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
 2026-03-30 20:02:02 INFO  [RMI TCP Connection(19)-127.0.0.1] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
 2026-03-30 20:02:02 INFO  [RMI TCP Connection(19)-127.0.0.1] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-03-30 22:19:03 INFO  [main] c.c.FoodDeliveryAppApplicationTests - Starting FoodDeliveryAppApplicationTests using Java 22.0.2 with PID 2536 (started by Rajat.Srivastava in C:\Users\Rajat.Srivastava\OneDrive - Coforge Limited\Desktop\Project\Food-Delivery-App\FoodDeliveryApp)
+2026-03-30 22:19:03 INFO  [main] c.c.FoodDeliveryAppApplicationTests - No active profile set, falling back to 1 default profile: "default"
+2026-03-30 22:19:03 INFO  [main] o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-03-30 22:19:03 INFO  [main] o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 72 ms. Found 8 JPA repository interfaces.
+2026-03-30 22:19:04 INFO  [main] org.hibernate.orm.jpa - HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-03-30 22:19:04 INFO  [main] org.hibernate.orm.core - HHH000001: Hibernate ORM core version 7.2.7.Final
+2026-03-30 22:19:05 INFO  [main] o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-03-30 22:19:05 INFO  [main] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-03-30 22:19:06 INFO  [main] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@781ecbac
+2026-03-30 22:19:06 INFO  [main] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-03-30 22:19:06 WARN  [main] org.hibernate.orm.deprecation - HHH90000025: MySQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-03-30 22:19:06 INFO  [main] o.hibernate.orm.connections.pooling - HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:3306/fooddb]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 8.0.45
+	Default catalog/schema: fooddb/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-03-30 22:19:07 INFO  [main] org.hibernate.orm.core - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-03-30 22:19:08 INFO  [main] o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-03-30 22:19:08 INFO  [main] o.s.d.j.r.q.QueryEnhancerFactories - Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-03-30 22:19:08 WARN  [main] o.s.b.j.a.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-03-30 22:19:09 INFO  [main] c.c.FoodDeliveryAppApplicationTests - Started FoodDeliveryAppApplicationTests in 7.078 seconds (process running for 11.526)
+2026-03-30 22:19:09 INFO  [main] c.c.config.DatabaseSchemaInitializer - Verifying AUTO_INCREMENT configuration for customer.customerid
+2026-03-30 22:19:09 INFO  [main] c.c.config.DatabaseSchemaInitializer - customer.customerid is already configured with AUTO_INCREMENT
+2026-03-30 22:19:09 INFO  [main] o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.coforge.repository.CustomerRepositoryTest]: CustomerRepositoryTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-03-30 22:19:09 INFO  [main] o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.coforge.FoodDeliveryAppApplication for test class com.coforge.repository.CustomerRepositoryTest
+2026-03-30 22:19:09 INFO  [main] o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.coforge.repository.CustomerRepositoryTest]: CustomerRepositoryTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-03-30 22:19:09 INFO  [main] o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.coforge.FoodDeliveryAppApplication for test class com.coforge.repository.CustomerRepositoryTest
+2026-03-30 22:19:10 INFO  [SpringApplicationShutdownHook] o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-03-30 22:19:10 INFO  [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-03-30 22:19:10 INFO  [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-03-30 22:19:48 INFO  [main] c.c.FoodDeliveryAppApplicationTests - Starting FoodDeliveryAppApplicationTests using Java 22.0.2 with PID 23856 (started by Rajat.Srivastava in C:\Users\Rajat.Srivastava\OneDrive - Coforge Limited\Desktop\Project\Food-Delivery-App\FoodDeliveryApp)
+2026-03-30 22:19:48 INFO  [main] c.c.FoodDeliveryAppApplicationTests - No active profile set, falling back to 1 default profile: "default"
+2026-03-30 22:19:48 INFO  [main] o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-03-30 22:19:48 INFO  [main] o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 54 ms. Found 8 JPA repository interfaces.
+2026-03-30 22:19:49 INFO  [main] org.hibernate.orm.jpa - HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-03-30 22:19:49 INFO  [main] org.hibernate.orm.core - HHH000001: Hibernate ORM core version 7.2.7.Final
+2026-03-30 22:19:50 INFO  [main] o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-03-30 22:19:50 INFO  [main] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-03-30 22:19:50 INFO  [main] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@781ecbac
+2026-03-30 22:19:50 INFO  [main] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-03-30 22:19:51 WARN  [main] org.hibernate.orm.deprecation - HHH90000025: MySQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-03-30 22:19:51 INFO  [main] o.hibernate.orm.connections.pooling - HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:3306/fooddb]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 8.0.45
+	Default catalog/schema: fooddb/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-03-30 22:19:52 INFO  [main] org.hibernate.orm.core - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-03-30 22:19:52 INFO  [main] o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-03-30 22:19:52 INFO  [main] o.s.d.j.r.q.QueryEnhancerFactories - Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-03-30 22:19:53 WARN  [main] o.s.b.j.a.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-03-30 22:19:53 INFO  [main] c.c.FoodDeliveryAppApplicationTests - Started FoodDeliveryAppApplicationTests in 5.706 seconds (process running for 10.131)
+2026-03-30 22:19:53 INFO  [main] c.c.config.DatabaseSchemaInitializer - Verifying AUTO_INCREMENT configuration for customer.customerid
+2026-03-30 22:19:53 INFO  [main] c.c.config.DatabaseSchemaInitializer - customer.customerid is already configured with AUTO_INCREMENT
+2026-03-30 22:19:53 INFO  [main] o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.coforge.repository.CustomerRepositoryTest]: CustomerRepositoryTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-03-30 22:19:53 INFO  [main] o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.coforge.FoodDeliveryAppApplication for test class com.coforge.repository.CustomerRepositoryTest
+2026-03-30 22:19:53 INFO  [main] o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.coforge.repository.CustomerRepositoryTest]: CustomerRepositoryTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-03-30 22:19:53 INFO  [main] o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.coforge.FoodDeliveryAppApplication for test class com.coforge.repository.CustomerRepositoryTest
+2026-03-30 22:19:54 INFO  [SpringApplicationShutdownHook] o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-03-30 22:19:54 INFO  [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-03-30 22:19:54 INFO  [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-03-30 22:20:32 INFO  [main] c.c.FoodDeliveryAppApplicationTests - Starting FoodDeliveryAppApplicationTests using Java 22.0.2 with PID 23604 (started by Rajat.Srivastava in C:\Users\Rajat.Srivastava\OneDrive - Coforge Limited\Desktop\Project\Food-Delivery-App\FoodDeliveryApp)
+2026-03-30 22:20:32 INFO  [main] c.c.FoodDeliveryAppApplicationTests - No active profile set, falling back to 1 default profile: "default"
+2026-03-30 22:20:33 INFO  [main] o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-03-30 22:20:33 INFO  [main] o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 61 ms. Found 8 JPA repository interfaces.
+2026-03-30 22:20:34 INFO  [main] org.hibernate.orm.jpa - HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-03-30 22:20:34 INFO  [main] org.hibernate.orm.core - HHH000001: Hibernate ORM core version 7.2.7.Final
+2026-03-30 22:20:34 INFO  [main] o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-03-30 22:20:35 INFO  [main] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-03-30 22:20:35 INFO  [main] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@781ecbac
+2026-03-30 22:20:35 INFO  [main] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-03-30 22:20:35 WARN  [main] org.hibernate.orm.deprecation - HHH90000025: MySQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-03-30 22:20:35 INFO  [main] o.hibernate.orm.connections.pooling - HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:3306/fooddb]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 8.0.45
+	Default catalog/schema: fooddb/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-03-30 22:20:37 INFO  [main] org.hibernate.orm.core - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-03-30 22:20:37 INFO  [main] o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-03-30 22:20:37 INFO  [main] o.s.d.j.r.q.QueryEnhancerFactories - Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-03-30 22:20:37 WARN  [main] o.s.b.j.a.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-03-30 22:20:38 INFO  [main] c.c.FoodDeliveryAppApplicationTests - Started FoodDeliveryAppApplicationTests in 5.597 seconds (process running for 9.761)
+2026-03-30 22:20:38 INFO  [main] c.c.config.DatabaseSchemaInitializer - Verifying AUTO_INCREMENT configuration for customer.customerid
+2026-03-30 22:20:38 INFO  [main] c.c.config.DatabaseSchemaInitializer - customer.customerid is already configured with AUTO_INCREMENT
+2026-03-30 22:20:38 INFO  [main] o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.coforge.repository.CustomerRepositoryTest]: CustomerRepositoryTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-03-30 22:20:38 INFO  [main] o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.coforge.FoodDeliveryAppApplication for test class com.coforge.repository.CustomerRepositoryTest
+2026-03-30 22:20:38 INFO  [main] o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.coforge.repository.CustomerRepositoryTest]: CustomerRepositoryTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-03-30 22:20:38 INFO  [main] o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.coforge.FoodDeliveryAppApplication for test class com.coforge.repository.CustomerRepositoryTest
+2026-03-30 22:20:38 INFO  [SpringApplicationShutdownHook] o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-03-30 22:20:38 INFO  [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-03-30 22:20:38 INFO  [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-03-30T22:26:56.029+05:30  INFO 18040 --- [FoodDeliveryApp] [main] c.c.FoodDeliveryAppApplicationTests      : Starting FoodDeliveryAppApplicationTests using Java 22.0.2 with PID 18040 (started by Rajat.Srivastava in C:\Users\Rajat.Srivastava\OneDrive - Coforge Limited\Desktop\Project\Food-Delivery-App\FoodDeliveryApp)
+2026-03-30T22:26:56.032+05:30  INFO 18040 --- [FoodDeliveryApp] [main] c.c.FoodDeliveryAppApplicationTests      : No active profile set, falling back to 1 default profile: "default"
+2026-03-30T22:26:56.583+05:30  INFO 18040 --- [FoodDeliveryApp] [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-03-30T22:26:56.664+05:30  INFO 18040 --- [FoodDeliveryApp] [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 65 ms. Found 8 JPA repository interfaces.
+2026-03-30T22:26:57.616+05:30  INFO 18040 --- [FoodDeliveryApp] [main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-03-30T22:26:57.701+05:30  INFO 18040 --- [FoodDeliveryApp] [main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.2.7.Final
+2026-03-30T22:26:58.183+05:30  INFO 18040 --- [FoodDeliveryApp] [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-03-30T22:26:58.228+05:30  INFO 18040 --- [FoodDeliveryApp] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-03-30T22:26:58.723+05:30  INFO 18040 --- [FoodDeliveryApp] [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@d140627
+2026-03-30T22:26:58.728+05:30  INFO 18040 --- [FoodDeliveryApp] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-03-30T22:26:58.810+05:30  WARN 18040 --- [FoodDeliveryApp] [main] org.hibernate.orm.deprecation            : HHH90000025: MySQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-03-30T22:26:58.838+05:30  INFO 18040 --- [FoodDeliveryApp] [main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:3306/fooddb]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 8.0.45
+	Default catalog/schema: fooddb/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-03-30T22:27:00.382+05:30  INFO 18040 --- [FoodDeliveryApp] [main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-03-30T22:27:00.493+05:30  INFO 18040 --- [FoodDeliveryApp] [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-03-30T22:27:00.584+05:30  INFO 18040 --- [FoodDeliveryApp] [main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-03-30T22:27:00.994+05:30  WARN 18040 --- [FoodDeliveryApp] [main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-03-30T22:27:01.380+05:30  INFO 18040 --- [FoodDeliveryApp] [main] c.c.FoodDeliveryAppApplicationTests      : Started FoodDeliveryAppApplicationTests in 5.817 seconds (process running for 9.698)
+2026-03-30T22:27:01.401+05:30  INFO 18040 --- [FoodDeliveryApp] [main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.coforge.repository.CustomerRepositoryTest]: CustomerRepositoryTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-03-30T22:27:01.437+05:30  INFO 18040 --- [FoodDeliveryApp] [main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.coforge.FoodDeliveryAppApplication for test class com.coforge.repository.CustomerRepositoryTest
+2026-03-30T22:27:01.441+05:30  INFO 18040 --- [FoodDeliveryApp] [main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.coforge.repository.CustomerRepositoryTest]: CustomerRepositoryTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-03-30T22:27:01.441+05:30  INFO 18040 --- [FoodDeliveryApp] [main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.coforge.FoodDeliveryAppApplication for test class com.coforge.repository.CustomerRepositoryTest
+2026-03-30T22:27:02.078+05:30  INFO 18040 --- [FoodDeliveryApp] [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-03-30T22:27:02.083+05:30  INFO 18040 --- [FoodDeliveryApp] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-03-30T22:27:02.102+05:30  INFO 18040 --- [FoodDeliveryApp] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-03-30T22:35:04.213+05:30  INFO 3512 --- [FoodDeliveryApp] [main] c.c.FoodDeliveryAppApplicationTests      : Starting FoodDeliveryAppApplicationTests using Java 22.0.2 with PID 3512 (started by Rajat.Srivastava in C:\Users\Rajat.Srivastava\OneDrive - Coforge Limited\Desktop\Project\Food-Delivery-App\FoodDeliveryApp)
+2026-03-30T22:35:04.216+05:30  INFO 3512 --- [FoodDeliveryApp] [main] c.c.FoodDeliveryAppApplicationTests      : No active profile set, falling back to 1 default profile: "default"
+2026-03-30T22:35:04.750+05:30  INFO 3512 --- [FoodDeliveryApp] [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-03-30T22:35:04.821+05:30  INFO 3512 --- [FoodDeliveryApp] [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 59 ms. Found 8 JPA repository interfaces.
+2026-03-30T22:35:05.654+05:30  INFO 3512 --- [FoodDeliveryApp] [main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-03-30T22:35:05.729+05:30  INFO 3512 --- [FoodDeliveryApp] [main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.2.7.Final
+2026-03-30T22:35:06.106+05:30  INFO 3512 --- [FoodDeliveryApp] [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-03-30T22:35:06.168+05:30  INFO 3512 --- [FoodDeliveryApp] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-03-30T22:35:06.603+05:30  INFO 3512 --- [FoodDeliveryApp] [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@297da2c3
+2026-03-30T22:35:06.607+05:30  INFO 3512 --- [FoodDeliveryApp] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-03-30T22:35:06.668+05:30  WARN 3512 --- [FoodDeliveryApp] [main] org.hibernate.orm.deprecation            : HHH90000025: MySQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-03-30T22:35:06.692+05:30  INFO 3512 --- [FoodDeliveryApp] [main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:3306/fooddb]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 8.0.45
+	Default catalog/schema: fooddb/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-03-30T22:35:08.210+05:30  INFO 3512 --- [FoodDeliveryApp] [main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-03-30T22:35:08.346+05:30  INFO 3512 --- [FoodDeliveryApp] [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-03-30T22:35:08.463+05:30  INFO 3512 --- [FoodDeliveryApp] [main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-03-30T22:35:09.079+05:30  WARN 3512 --- [FoodDeliveryApp] [main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-03-30T22:35:09.521+05:30  INFO 3512 --- [FoodDeliveryApp] [main] c.c.FoodDeliveryAppApplicationTests      : Started FoodDeliveryAppApplicationTests in 5.756 seconds (process running for 9.805)
+2026-03-30T22:35:09.559+05:30  INFO 3512 --- [FoodDeliveryApp] [main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.coforge.repository.CustomerRepositoryTest]: CustomerRepositoryTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-03-30T22:35:09.590+05:30  INFO 3512 --- [FoodDeliveryApp] [main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.coforge.FoodDeliveryAppApplication for test class com.coforge.repository.CustomerRepositoryTest
+2026-03-30T22:35:09.592+05:30  INFO 3512 --- [FoodDeliveryApp] [main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.coforge.repository.CustomerRepositoryTest]: CustomerRepositoryTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-03-30T22:35:09.594+05:30  INFO 3512 --- [FoodDeliveryApp] [main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.coforge.FoodDeliveryAppApplication for test class com.coforge.repository.CustomerRepositoryTest
+2026-03-30T22:35:10.244+05:30  INFO 3512 --- [FoodDeliveryApp] [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-03-30T22:35:10.247+05:30  INFO 3512 --- [FoodDeliveryApp] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-03-30T22:35:10.260+05:30  INFO 3512 --- [FoodDeliveryApp] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-03-30T22:35:28.573+05:30  INFO 17224 --- [FoodDeliveryApp] [main] c.c.FoodDeliveryAppApplicationTests      : Starting FoodDeliveryAppApplicationTests using Java 22.0.2 with PID 17224 (started by Rajat.Srivastava in C:\Users\Rajat.Srivastava\OneDrive - Coforge Limited\Desktop\Project\Food-Delivery-App\FoodDeliveryApp)
+2026-03-30T22:35:28.573+05:30  INFO 17224 --- [FoodDeliveryApp] [main] c.c.FoodDeliveryAppApplicationTests      : No active profile set, falling back to 1 default profile: "default"
+2026-03-30T22:35:29.120+05:30  INFO 17224 --- [FoodDeliveryApp] [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-03-30T22:35:29.202+05:30  INFO 17224 --- [FoodDeliveryApp] [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 70 ms. Found 8 JPA repository interfaces.
+2026-03-30T22:35:30.129+05:30  INFO 17224 --- [FoodDeliveryApp] [main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-03-30T22:35:30.191+05:30  INFO 17224 --- [FoodDeliveryApp] [main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.2.7.Final
+2026-03-30T22:35:30.564+05:30  INFO 17224 --- [FoodDeliveryApp] [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-03-30T22:35:30.601+05:30  INFO 17224 --- [FoodDeliveryApp] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-03-30T22:35:31.056+05:30  INFO 17224 --- [FoodDeliveryApp] [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@1b3a1e42
+2026-03-30T22:35:31.059+05:30  INFO 17224 --- [FoodDeliveryApp] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-03-30T22:35:31.115+05:30  WARN 17224 --- [FoodDeliveryApp] [main] org.hibernate.orm.deprecation            : HHH90000025: MySQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-03-30T22:35:31.139+05:30  INFO 17224 --- [FoodDeliveryApp] [main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:3306/fooddb]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 8.0.45
+	Default catalog/schema: fooddb/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-03-30T22:35:32.538+05:30  INFO 17224 --- [FoodDeliveryApp] [main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-03-30T22:35:32.652+05:30  INFO 17224 --- [FoodDeliveryApp] [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-03-30T22:35:32.775+05:30  INFO 17224 --- [FoodDeliveryApp] [main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-03-30T22:35:33.225+05:30  WARN 17224 --- [FoodDeliveryApp] [main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-03-30T22:35:33.672+05:30  INFO 17224 --- [FoodDeliveryApp] [main] c.c.FoodDeliveryAppApplicationTests      : Started FoodDeliveryAppApplicationTests in 5.556 seconds (process running for 9.648)
+2026-03-30T22:35:33.699+05:30  INFO 17224 --- [FoodDeliveryApp] [main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.coforge.repository.CustomerRepositoryTest]: CustomerRepositoryTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-03-30T22:35:33.729+05:30  INFO 17224 --- [FoodDeliveryApp] [main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.coforge.FoodDeliveryAppApplication for test class com.coforge.repository.CustomerRepositoryTest
+2026-03-30T22:35:33.734+05:30  INFO 17224 --- [FoodDeliveryApp] [main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.coforge.repository.CustomerRepositoryTest]: CustomerRepositoryTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-03-30T22:35:33.736+05:30  INFO 17224 --- [FoodDeliveryApp] [main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.coforge.FoodDeliveryAppApplication for test class com.coforge.repository.CustomerRepositoryTest
+2026-03-30T22:35:34.368+05:30  INFO 17224 --- [FoodDeliveryApp] [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-03-30T22:35:34.368+05:30  INFO 17224 --- [FoodDeliveryApp] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-03-30T22:35:34.385+05:30  INFO 17224 --- [FoodDeliveryApp] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-03-30T22:35:59.109+05:30  INFO 16428 --- [FoodDeliveryApp] [main] c.c.FoodDeliveryAppApplicationTests      : Starting FoodDeliveryAppApplicationTests using Java 22.0.2 with PID 16428 (started by Rajat.Srivastava in C:\Users\Rajat.Srivastava\OneDrive - Coforge Limited\Desktop\Project\Food-Delivery-App\FoodDeliveryApp)
+2026-03-30T22:35:59.114+05:30  INFO 16428 --- [FoodDeliveryApp] [main] c.c.FoodDeliveryAppApplicationTests      : No active profile set, falling back to 1 default profile: "default"
+2026-03-30T22:35:59.623+05:30  INFO 16428 --- [FoodDeliveryApp] [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-03-30T22:35:59.697+05:30  INFO 16428 --- [FoodDeliveryApp] [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 63 ms. Found 8 JPA repository interfaces.
+2026-03-30T22:36:00.551+05:30  INFO 16428 --- [FoodDeliveryApp] [main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-03-30T22:36:00.643+05:30  INFO 16428 --- [FoodDeliveryApp] [main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.2.7.Final
+2026-03-30T22:36:01.064+05:30  INFO 16428 --- [FoodDeliveryApp] [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-03-30T22:36:01.102+05:30  INFO 16428 --- [FoodDeliveryApp] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-03-30T22:36:01.585+05:30  INFO 16428 --- [FoodDeliveryApp] [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@6237927a
+2026-03-30T22:36:01.585+05:30  INFO 16428 --- [FoodDeliveryApp] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-03-30T22:36:01.657+05:30  WARN 16428 --- [FoodDeliveryApp] [main] org.hibernate.orm.deprecation            : HHH90000025: MySQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-03-30T22:36:01.683+05:30  INFO 16428 --- [FoodDeliveryApp] [main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:3306/fooddb]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 8.0.45
+	Default catalog/schema: fooddb/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-03-30T22:36:03.206+05:30  INFO 16428 --- [FoodDeliveryApp] [main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-03-30T22:36:03.301+05:30  INFO 16428 --- [FoodDeliveryApp] [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-03-30T22:36:03.395+05:30  INFO 16428 --- [FoodDeliveryApp] [main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-03-30T22:36:03.921+05:30  WARN 16428 --- [FoodDeliveryApp] [main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-03-30T22:36:04.346+05:30  INFO 16428 --- [FoodDeliveryApp] [main] c.c.FoodDeliveryAppApplicationTests      : Started FoodDeliveryAppApplicationTests in 5.745 seconds (process running for 10.021)
+2026-03-30T22:36:04.377+05:30  INFO 16428 --- [FoodDeliveryApp] [main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.coforge.repository.CustomerRepositoryTest]: CustomerRepositoryTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-03-30T22:36:04.419+05:30  INFO 16428 --- [FoodDeliveryApp] [main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.coforge.FoodDeliveryAppApplication for test class com.coforge.repository.CustomerRepositoryTest
+2026-03-30T22:36:04.421+05:30  INFO 16428 --- [FoodDeliveryApp] [main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.coforge.repository.CustomerRepositoryTest]: CustomerRepositoryTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-03-30T22:36:04.424+05:30  INFO 16428 --- [FoodDeliveryApp] [main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.coforge.FoodDeliveryAppApplication for test class com.coforge.repository.CustomerRepositoryTest
+2026-03-30T22:36:05.033+05:30  INFO 16428 --- [FoodDeliveryApp] [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-03-30T22:36:05.033+05:30  INFO 16428 --- [FoodDeliveryApp] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-03-30T22:36:05.057+05:30  INFO 16428 --- [FoodDeliveryApp] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.

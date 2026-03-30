@@ -1,4 +1,4 @@
-package com.coforge.controllers;
+package com.coforge.exception;
 
 import java.time.LocalDateTime;
 import java.util.stream.Collectors;
@@ -22,7 +22,7 @@ import jakarta.validation.ConstraintViolationException;
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
-    private static final Logger logger = LoggerFactory.getLogger(GlobalExceptionHandler.class);
+    private static final Logger LOGGER = LoggerFactory.getLogger(GlobalExceptionHandler.class);
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<ApiErrorResponse> handleValidationException(MethodArgumentNotValidException ex,
@@ -35,7 +35,7 @@ public class GlobalExceptionHandler {
             message = "Validation failed";
         }
 
-        logger.warn("Validation failed for {} {}: {}", request.getMethod(), request.getRequestURI(), message);
+        LOGGER.warn("Validation failed for {} {}: {}", request.getMethod(), request.getRequestURI(), message);
         return buildResponse(HttpStatus.BAD_REQUEST, message, request);
     }
 
@@ -43,7 +43,7 @@ public class GlobalExceptionHandler {
             MissingServletRequestParameterException.class, MethodArgumentTypeMismatchException.class })
     public ResponseEntity<ApiErrorResponse> handleBadRequestExceptions(Exception ex,
             HttpServletRequest request) {
-        logger.warn("Bad request on {} {}: {}", request.getMethod(), request.getRequestURI(), ex.getMessage());
+        LOGGER.warn("Bad request on {} {}: {}", request.getMethod(), request.getRequestURI(), ex.getMessage());
         return buildResponse(HttpStatus.BAD_REQUEST, ex.getMessage(), request);
     }
 
@@ -51,16 +51,16 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ApiErrorResponse> handleRuntimeException(RuntimeException ex, HttpServletRequest request) {
         HttpStatus status = resolveStatus(ex.getMessage());
         if (status.is5xxServerError()) {
-            logger.error("Runtime exception on {} {}", request.getMethod(), request.getRequestURI(), ex);
+            LOGGER.error("Runtime exception on {} {}", request.getMethod(), request.getRequestURI(), ex);
         } else {
-            logger.warn("Runtime exception on {} {}: {}", request.getMethod(), request.getRequestURI(), ex.getMessage());
+            LOGGER.warn("Runtime exception on {} {}: {}", request.getMethod(), request.getRequestURI(), ex.getMessage());
         }
         return buildResponse(status, ex.getMessage(), request);
     }
 
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ApiErrorResponse> handleGenericException(Exception ex, HttpServletRequest request) {
-        logger.error("Unhandled exception on {} {}", request.getMethod(), request.getRequestURI(), ex);
+        LOGGER.error("Unhandled exception on {} {}", request.getMethod(), request.getRequestURI(), ex);
         return buildResponse(HttpStatus.INTERNAL_SERVER_ERROR, "An unexpected error occurred", request);
     }
 
