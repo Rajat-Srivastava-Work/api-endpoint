@@ -16,6 +16,7 @@ import jakarta.validation.Valid;
 @Valid
 @RestController
 @RequestMapping("/api/restaurants")
+@CrossOrigin
 public class RestaurantController {
 
     @Autowired

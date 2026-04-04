@@ -1,0 +1,31 @@
+import { Routes } from '@angular/router';
+import { RestaurantListComponent } from './components/restaurant-list/restaurant-list.component';
+import { CustomerRegistrationComponent } from './components/customer-registration/customer-registration.component';
+import { CustomerLoginComponent } from './components/customer-login/customer-login.component';
+import { ItemsListComponent } from './components/items-list/items-list.component';
+import { CartComponent } from './components/cart/cart.component';
+import { OrderHistoryComponent } from './components/order-history/order-history.component';
+import { LandingComponent } from './components/landing/landing.component';
+import { CustomerSelectionComponent } from './components/customer-selection/customer-selection.component';
+import { RestaurantSelectionComponent } from './components/restaurant-selection/restaurant-selection.component';
+import { RestaurantRegistrationComponent } from './components/restaurant-registration/restaurant-registration.component';
+import { RestaurantLoginComponent } from './components/restaurant-login/restaurant-login.component';
+import { CustomerDashboardComponent } from './components/customer-dashboard/customer-dashboard.component';
+import { RestaurantDashboardComponent } from './components/restaurant-dashboard/restaurant-dashboard.component';
+
+export const routes: Routes = [
+  { path: '', component: LandingComponent },
+  { path: 'customer', component: CustomerSelectionComponent },
+  { path: 'customer/register', component: CustomerRegistrationComponent },
+  { path: 'customer/login', component: CustomerLoginComponent },
+  { path: 'customer/dashboard', component: CustomerDashboardComponent },
+  { path: 'restaurant', component: RestaurantSelectionComponent },
+  { path: 'restaurant/register', component: RestaurantRegistrationComponent },
+  { path: 'restaurant/login', component: RestaurantLoginComponent },
+  { path: 'restaurant/dashboard', component: RestaurantDashboardComponent },
+  { path: 'restaurants', component: RestaurantListComponent },
+  { path: 'items', component: ItemsListComponent },
+  { path: 'cart', component: CartComponent },
+  { path: 'orders', component: OrderHistoryComponent },
+  { path: '**', redirectTo: '' }
+];

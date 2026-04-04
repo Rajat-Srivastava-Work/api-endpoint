@@ -13,7 +13,7 @@ import jakarta.validation.Valid;
 @Valid
 @RestController
 @RequestMapping("/api/customers")
-
+@CrossOrigin
 public class CustomerController {
 
     @Autowired

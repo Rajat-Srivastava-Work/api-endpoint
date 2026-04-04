@@ -1129,3 +1129,287 @@ org.springframework.web.HttpRequestMethodNotSupportedException: Request method '
 2026-03-30T22:36:05.033+05:30  INFO 16428 --- [FoodDeliveryApp] [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
 2026-03-30T22:36:05.033+05:30  INFO 16428 --- [FoodDeliveryApp] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
 2026-03-30T22:36:05.057+05:30  INFO 16428 --- [FoodDeliveryApp] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-04-04T16:36:27.204+05:30  INFO 26828 --- [FoodDeliveryApp] [restartedMain] com.coforge.FoodDeliveryAppApplication   : Starting FoodDeliveryAppApplication using Java 22.0.2 with PID 26828 (C:\Users\Khushboo.Pandey\OneDrive - Coforge Limited\Desktop\clone 8\Food-Delivery-App\FoodDeliveryApp\target\classes started by Khushboo.Pandey in C:\Users\Khushboo.Pandey\OneDrive - Coforge Limited\Desktop\clone 8\Food-Delivery-App\FoodDeliveryApp)
+2026-04-04T16:36:27.205+05:30  INFO 26828 --- [FoodDeliveryApp] [restartedMain] com.coforge.FoodDeliveryAppApplication   : No active profile set, falling back to 1 default profile: "default"
+2026-04-04T16:36:27.271+05:30  INFO 26828 --- [FoodDeliveryApp] [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2026-04-04T16:36:27.271+05:30  INFO 26828 --- [FoodDeliveryApp] [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2026-04-04T16:36:27.804+05:30  INFO 26828 --- [FoodDeliveryApp] [restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-04-04T16:36:27.912+05:30  INFO 26828 --- [FoodDeliveryApp] [restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 82 ms. Found 8 JPA repository interfaces.
+2026-04-04T16:36:28.902+05:30  INFO 26828 --- [FoodDeliveryApp] [restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2026-04-04T16:36:28.916+05:30  INFO 26828 --- [FoodDeliveryApp] [restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-04-04T16:36:28.916+05:30  INFO 26828 --- [FoodDeliveryApp] [restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.20]
+2026-04-04T16:36:28.985+05:30  INFO 26828 --- [FoodDeliveryApp] [restartedMain] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 1714 ms
+2026-04-04T16:36:29.204+05:30  INFO 26828 --- [FoodDeliveryApp] [restartedMain] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-04-04T16:36:29.298+05:30  INFO 26828 --- [FoodDeliveryApp] [restartedMain] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.2.7.Final
+2026-04-04T16:36:29.805+05:30  INFO 26828 --- [FoodDeliveryApp] [restartedMain] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-04-04T16:36:29.849+05:30  INFO 26828 --- [FoodDeliveryApp] [restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-04-04T16:36:30.416+05:30  INFO 26828 --- [FoodDeliveryApp] [restartedMain] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@4aa2dc20
+2026-04-04T16:36:30.419+05:30  INFO 26828 --- [FoodDeliveryApp] [restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-04-04T16:36:30.642+05:30  WARN 26828 --- [FoodDeliveryApp] [restartedMain] org.hibernate.orm.deprecation            : HHH90000025: MySQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-04-04T16:36:30.684+05:30  INFO 26828 --- [FoodDeliveryApp] [restartedMain] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:3306/fooddb]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 8.0.45
+	Default catalog/schema: fooddb/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-04-04T16:36:32.457+05:30  INFO 26828 --- [FoodDeliveryApp] [restartedMain] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-04-04T16:36:34.081+05:30  WARN 26828 --- [FoodDeliveryApp] [restartedMain] o.h.t.s.i.ExceptionHandlerLoggedImpl     : GenerationTarget encountered exception accepting command : Error executing DDL "
+    alter table item 
+       add constraint FKgv8uhlvkj8u3f9sye9wuj0bnd 
+       foreign key (cart_id) 
+       references food_cart (cart_id)" via JDBC [Cannot add or update a child row: a foreign key constraint fails (`fooddb`.`#sql-18ac_1509`, CONSTRAINT `FKgv8uhlvkj8u3f9sye9wuj0bnd` FOREIGN KEY (`cart_id`) REFERENCES `food_cart` (`cart_id`))]
+
+org.hibernate.tool.schema.spi.CommandAcceptanceException: Error executing DDL "
+    alter table item 
+       add constraint FKgv8uhlvkj8u3f9sye9wuj0bnd 
+       foreign key (cart_id) 
+       references food_cart (cart_id)" via JDBC [Cannot add or update a child row: a foreign key constraint fails (`fooddb`.`#sql-18ac_1509`, CONSTRAINT `FKgv8uhlvkj8u3f9sye9wuj0bnd` FOREIGN KEY (`cart_id`) REFERENCES `food_cart` (`cart_id`))]
+	at org.hibernate.tool.schema.internal.exec.GenerationTargetToDatabase.accept(GenerationTargetToDatabase.java:81) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.tool.schema.internal.AbstractSchemaMigrator.applySqlString(AbstractSchemaMigrator.java:566) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.tool.schema.internal.AbstractSchemaMigrator.applySqlStrings(AbstractSchemaMigrator.java:506) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.tool.schema.internal.AbstractSchemaMigrator.applyForeignKeys(AbstractSchemaMigrator.java:438) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.tool.schema.internal.AbstractSchemaMigrator.performMigration(AbstractSchemaMigrator.java:256) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.tool.schema.internal.AbstractSchemaMigrator.doMigration(AbstractSchemaMigrator.java:96) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.performDatabaseAction(SchemaManagementToolCoordinator.java:269) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.lambda$process$1(SchemaManagementToolCoordinator.java:101) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at java.base/java.util.HashMap.forEach(HashMap.java:1429) ~[na:na]
+	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.process(SchemaManagementToolCoordinator.java:100) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.boot.internal.SessionFactoryObserverForSchemaExport.sessionFactoryCreated(SessionFactoryObserverForSchemaExport.java:35) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.internal.SessionFactoryObserverChain.sessionFactoryCreated(SessionFactoryObserverChain.java:33) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.internal.SessionFactoryImpl.<init>(SessionFactoryImpl.java:323) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.internal.SessionFactoryRegistry.instantiateSessionFactory(SessionFactoryRegistry.java:64) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.boot.internal.SessionFactoryBuilderImpl.build(SessionFactoryBuilderImpl.java:437) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl.build(EntityManagerFactoryBuilderImpl.java:1456) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.springframework.orm.jpa.vendor.SpringHibernateJpaPersistenceProvider.createContainerEntityManagerFactory(SpringHibernateJpaPersistenceProvider.java:93) ~[spring-orm-7.0.6.jar:7.0.6]
+	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.createNativeEntityManagerFactory(LocalContainerEntityManagerFactoryBean.java:443) ~[spring-orm-7.0.6.jar:7.0.6]
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.buildNativeEntityManagerFactory(AbstractEntityManagerFactoryBean.java:436) ~[spring-orm-7.0.6.jar:7.0.6]
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.afterPropertiesSet(AbstractEntityManagerFactoryBean.java:411) ~[spring-orm-7.0.6.jar:7.0.6]
+	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.afterPropertiesSet(LocalContainerEntityManagerFactoryBean.java:419) ~[spring-orm-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.invokeInitMethods(AbstractAutowireCapableBeanFactory.java:1864) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1813) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:603) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:525) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:333) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:371) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:331) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:201) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:977) ~[spring-context-7.0.6.jar:7.0.6]
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:621) ~[spring-context-7.0.6.jar:7.0.6]
+	at org.springframework.boot.web.server.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:143) ~[spring-boot-web-server-4.0.5.jar:4.0.5]
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:756) ~[spring-boot-4.0.5.jar:4.0.5]
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:445) ~[spring-boot-4.0.5.jar:4.0.5]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:321) ~[spring-boot-4.0.5.jar:4.0.5]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1365) ~[spring-boot-4.0.5.jar:4.0.5]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1354) ~[spring-boot-4.0.5.jar:4.0.5]
+	at com.coforge.FoodDeliveryAppApplication.main(FoodDeliveryAppApplication.java:19) ~[classes/:na]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
+	at org.springframework.boot.devtools.restart.RestartLauncher.run(RestartLauncher.java:52) ~[spring-boot-devtools-4.0.5.jar:4.0.5]
+Caused by: java.sql.SQLIntegrityConstraintViolationException: Cannot add or update a child row: a foreign key constraint fails (`fooddb`.`#sql-18ac_1509`, CONSTRAINT `FKgv8uhlvkj8u3f9sye9wuj0bnd` FOREIGN KEY (`cart_id`) REFERENCES `food_cart` (`cart_id`))
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:109) ~[mysql-connector-j-9.6.0.jar:9.6.0]
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:114) ~[mysql-connector-j-9.6.0.jar:9.6.0]
+	at com.mysql.cj.jdbc.StatementImpl.executeInternal(StatementImpl.java:839) ~[mysql-connector-j-9.6.0.jar:9.6.0]
+	at com.mysql.cj.jdbc.StatementImpl.execute(StatementImpl.java:687) ~[mysql-connector-j-9.6.0.jar:9.6.0]
+	at com.zaxxer.hikari.pool.ProxyStatement.execute(ProxyStatement.java:95) ~[HikariCP-7.0.2.jar:na]
+	at com.zaxxer.hikari.pool.HikariProxyStatement.execute(HikariProxyStatement.java) ~[HikariCP-7.0.2.jar:na]
+	at org.hibernate.tool.schema.internal.exec.GenerationTargetToDatabase.accept(GenerationTargetToDatabase.java:76) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	... 40 common frames omitted
+
+2026-04-04T16:36:34.088+05:30  INFO 26828 --- [FoodDeliveryApp] [restartedMain] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-04-04T16:36:34.172+05:30  INFO 26828 --- [FoodDeliveryApp] [restartedMain] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-04-04T16:36:34.498+05:30  WARN 26828 --- [FoodDeliveryApp] [restartedMain] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-04-04T16:36:34.941+05:30  INFO 26828 --- [FoodDeliveryApp] [restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'
+2026-04-04T16:36:34.950+05:30  INFO 26828 --- [FoodDeliveryApp] [restartedMain] com.coforge.FoodDeliveryAppApplication   : Started FoodDeliveryAppApplication in 8.283 seconds (process running for 8.976)
+2026-04-04T16:36:34.950+05:30  INFO 26828 --- [FoodDeliveryApp] [restartedMain] com.coforge.FoodDeliveryAppApplication   : FoodDeliveryApp started successfully
+2026-04-04T16:37:28.481+05:30  INFO 18392 --- [FoodDeliveryApp] [restartedMain] com.coforge.FoodDeliveryAppApplication   : Starting FoodDeliveryAppApplication using Java 22.0.2 with PID 18392 (C:\Users\Khushboo.Pandey\OneDrive - Coforge Limited\Desktop\clone 8\Food-Delivery-App\FoodDeliveryApp\target\classes started by Khushboo.Pandey in C:\Users\Khushboo.Pandey\OneDrive - Coforge Limited\Desktop\clone 8\Food-Delivery-App\FoodDeliveryApp)
+2026-04-04T16:37:28.481+05:30  INFO 18392 --- [FoodDeliveryApp] [restartedMain] com.coforge.FoodDeliveryAppApplication   : No active profile set, falling back to 1 default profile: "default"
+2026-04-04T16:37:28.535+05:30  INFO 18392 --- [FoodDeliveryApp] [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2026-04-04T16:37:28.535+05:30  INFO 18392 --- [FoodDeliveryApp] [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2026-04-04T16:37:28.992+05:30  INFO 18392 --- [FoodDeliveryApp] [restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-04-04T16:37:29.062+05:30  INFO 18392 --- [FoodDeliveryApp] [restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 55 ms. Found 8 JPA repository interfaces.
+2026-04-04T16:37:29.812+05:30  INFO 18392 --- [FoodDeliveryApp] [restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2026-04-04T16:37:29.833+05:30  INFO 18392 --- [FoodDeliveryApp] [restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-04-04T16:37:29.833+05:30  INFO 18392 --- [FoodDeliveryApp] [restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.20]
+2026-04-04T16:37:29.892+05:30  INFO 18392 --- [FoodDeliveryApp] [restartedMain] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 1357 ms
+2026-04-04T16:37:30.045+05:30  INFO 18392 --- [FoodDeliveryApp] [restartedMain] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-04-04T16:37:30.095+05:30  INFO 18392 --- [FoodDeliveryApp] [restartedMain] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.2.7.Final
+2026-04-04T16:37:30.589+05:30  INFO 18392 --- [FoodDeliveryApp] [restartedMain] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-04-04T16:37:30.625+05:30  INFO 18392 --- [FoodDeliveryApp] [restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-04-04T16:37:32.495+05:30  INFO 18392 --- [FoodDeliveryApp] [restartedMain] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:fooddb user=SA
+2026-04-04T16:37:32.495+05:30  INFO 18392 --- [FoodDeliveryApp] [restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-04-04T16:37:32.510+05:30  WARN 18392 --- [FoodDeliveryApp] [restartedMain] org.hibernate.orm.deprecation            : HHH90000025: H2Dialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-04-04T16:37:32.536+05:30  INFO 18392 --- [FoodDeliveryApp] [restartedMain] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:fooddb]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.4.240
+	Default catalog/schema: FOODDB/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-04-04T16:37:33.741+05:30  INFO 18392 --- [FoodDeliveryApp] [restartedMain] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-04-04T16:37:33.839+05:30  INFO 18392 --- [FoodDeliveryApp] [restartedMain] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-04-04T16:37:33.911+05:30  INFO 18392 --- [FoodDeliveryApp] [restartedMain] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-04-04T16:37:34.311+05:30  WARN 18392 --- [FoodDeliveryApp] [restartedMain] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-04-04T16:37:34.723+05:30  INFO 18392 --- [FoodDeliveryApp] [restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'
+2026-04-04T16:37:34.727+05:30  INFO 18392 --- [FoodDeliveryApp] [restartedMain] com.coforge.FoodDeliveryAppApplication   : Started FoodDeliveryAppApplication in 6.739 seconds (process running for 7.367)
+2026-04-04T16:37:34.727+05:30  INFO 18392 --- [FoodDeliveryApp] [restartedMain] com.coforge.FoodDeliveryAppApplication   : FoodDeliveryApp started successfully
+2026-04-04T16:39:28.969+05:30  INFO 18392 --- [FoodDeliveryApp] [http-nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-04-04T16:39:28.970+05:30  INFO 18392 --- [FoodDeliveryApp] [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-04-04T16:39:28.973+05:30  INFO 18392 --- [FoodDeliveryApp] [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms
+2026-04-04T16:39:28.973+05:30  INFO 18392 --- [FoodDeliveryApp] [http-nio-8080-exec-1] c.coforge.security.RequestLoggingFilter  : Incoming request: GET /api/restaurants
+2026-04-04T16:39:29.630+05:30  INFO 18392 --- [FoodDeliveryApp] [http-nio-8080-exec-1] c.coforge.security.RequestLoggingFilter  : Completed request: GET /api/restaurants -> 200 (657 ms)
+2026-04-04T16:40:50.718+05:30  INFO 18392 --- [FoodDeliveryApp] [http-nio-8080-exec-3] c.coforge.security.RequestLoggingFilter  : Incoming request: OPTIONS /api/customers
+2026-04-04T16:40:50.729+05:30  INFO 18392 --- [FoodDeliveryApp] [http-nio-8080-exec-3] c.coforge.security.RequestLoggingFilter  : Completed request: OPTIONS /api/customers -> 200 (11 ms)
+2026-04-04T16:40:53.566+05:30  INFO 18392 --- [FoodDeliveryApp] [http-nio-8080-exec-4] c.coforge.security.RequestLoggingFilter  : Incoming request: OPTIONS /api/customers
+2026-04-04T16:40:53.573+05:30  INFO 18392 --- [FoodDeliveryApp] [http-nio-8080-exec-4] c.coforge.security.RequestLoggingFilter  : Completed request: OPTIONS /api/customers -> 200 (7 ms)
+2026-04-04T16:41:30.137+05:30  INFO 18392 --- [FoodDeliveryApp] [http-nio-8080-exec-5] c.coforge.security.RequestLoggingFilter  : Incoming request: GET /api/restaurants
+2026-04-04T16:41:30.152+05:30  INFO 18392 --- [FoodDeliveryApp] [http-nio-8080-exec-5] c.coforge.security.RequestLoggingFilter  : Completed request: GET /api/restaurants -> 200 (15 ms)
+2026-04-04T16:41:31.552+05:30  INFO 18392 --- [FoodDeliveryApp] [http-nio-8080-exec-6] c.coforge.security.RequestLoggingFilter  : Incoming request: GET /api/items
+2026-04-04T16:41:31.634+05:30  INFO 18392 --- [FoodDeliveryApp] [http-nio-8080-exec-6] c.coforge.security.RequestLoggingFilter  : Completed request: GET /api/items -> 200 (82 ms)
+2026-04-04T16:41:33.496+05:30  INFO 18392 --- [FoodDeliveryApp] [http-nio-8080-exec-7] c.coforge.security.RequestLoggingFilter  : Incoming request: GET /api/cart/items/1
+2026-04-04T16:41:34.789+05:30  WARN 18392 --- [FoodDeliveryApp] [http-nio-8080-exec-7] .m.m.a.ExceptionHandlerExceptionResolver : Resolved [java.lang.RuntimeException: Customer not found with id: 1]
+2026-04-04T16:41:34.789+05:30  INFO 18392 --- [FoodDeliveryApp] [http-nio-8080-exec-7] c.coforge.security.RequestLoggingFilter  : Completed request: GET /api/cart/items/1 -> 400 (1293 ms)
+2026-04-04T16:41:34.892+05:30  INFO 18392 --- [FoodDeliveryApp] [http-nio-8080-exec-8] c.coforge.security.RequestLoggingFilter  : Incoming request: GET /api/orders/customer/1
+2026-04-04T16:41:34.948+05:30  INFO 18392 --- [FoodDeliveryApp] [http-nio-8080-exec-8] c.coforge.security.RequestLoggingFilter  : Completed request: GET /api/orders/customer/1 -> 200 (56 ms)
+2026-04-04T16:45:16.837+05:30  INFO 20568 --- [FoodDeliveryApp] [restartedMain] com.coforge.FoodDeliveryAppApplication   : Starting FoodDeliveryAppApplication using Java 22.0.2 with PID 20568 (C:\Users\Khushboo.Pandey\OneDrive - Coforge Limited\Desktop\clone 8\Food-Delivery-App\FoodDeliveryApp\target\classes started by Khushboo.Pandey in C:\Users\Khushboo.Pandey\OneDrive - Coforge Limited\Desktop\clone 8\Food-Delivery-App\FoodDeliveryApp)
+2026-04-04T16:45:16.837+05:30  INFO 20568 --- [FoodDeliveryApp] [restartedMain] com.coforge.FoodDeliveryAppApplication   : No active profile set, falling back to 1 default profile: "default"
+2026-04-04T16:45:16.911+05:30  INFO 20568 --- [FoodDeliveryApp] [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2026-04-04T16:45:16.911+05:30  INFO 20568 --- [FoodDeliveryApp] [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2026-04-04T16:45:17.570+05:30  INFO 20568 --- [FoodDeliveryApp] [restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-04-04T16:45:17.662+05:30  INFO 20568 --- [FoodDeliveryApp] [restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 78 ms. Found 8 JPA repository interfaces.
+2026-04-04T16:45:18.857+05:30  INFO 20568 --- [FoodDeliveryApp] [restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2026-04-04T16:45:18.878+05:30  INFO 20568 --- [FoodDeliveryApp] [restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-04-04T16:45:18.880+05:30  INFO 20568 --- [FoodDeliveryApp] [restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.20]
+2026-04-04T16:45:18.953+05:30  INFO 20568 --- [FoodDeliveryApp] [restartedMain] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 2042 ms
+2026-04-04T16:45:19.195+05:30  INFO 20568 --- [FoodDeliveryApp] [restartedMain] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-04-04T16:45:19.290+05:30  INFO 20568 --- [FoodDeliveryApp] [restartedMain] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.2.7.Final
+2026-04-04T16:45:19.868+05:30  INFO 20568 --- [FoodDeliveryApp] [restartedMain] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-04-04T16:45:19.926+05:30  INFO 20568 --- [FoodDeliveryApp] [restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-04-04T16:45:20.164+05:30  INFO 20568 --- [FoodDeliveryApp] [restartedMain] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:fooddb user=SA
+2026-04-04T16:45:20.167+05:30  INFO 20568 --- [FoodDeliveryApp] [restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-04-04T16:45:20.191+05:30  WARN 20568 --- [FoodDeliveryApp] [restartedMain] org.hibernate.orm.deprecation            : HHH90000025: H2Dialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-04-04T16:45:20.226+05:30  INFO 20568 --- [FoodDeliveryApp] [restartedMain] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:fooddb]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.4.240
+	Default catalog/schema: FOODDB/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-04-04T16:45:22.589+05:30  INFO 20568 --- [FoodDeliveryApp] [restartedMain] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-04-04T16:45:22.702+05:30  INFO 20568 --- [FoodDeliveryApp] [restartedMain] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-04-04T16:45:22.826+05:30  INFO 20568 --- [FoodDeliveryApp] [restartedMain] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-04-04T16:45:23.538+05:30  WARN 20568 --- [FoodDeliveryApp] [restartedMain] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-04-04T16:45:24.224+05:30  INFO 20568 --- [FoodDeliveryApp] [restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'
+2026-04-04T16:45:24.234+05:30  INFO 20568 --- [FoodDeliveryApp] [restartedMain] com.coforge.FoodDeliveryAppApplication   : Started FoodDeliveryAppApplication in 8.03 seconds (process running for 8.832)
+2026-04-04T16:45:24.241+05:30  INFO 20568 --- [FoodDeliveryApp] [restartedMain] com.coforge.FoodDeliveryAppApplication   : FoodDeliveryApp started successfully
+2026-04-04T16:46:06.347+05:30  INFO 20568 --- [FoodDeliveryApp] [http-nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-04-04T16:46:06.352+05:30  INFO 20568 --- [FoodDeliveryApp] [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-04-04T16:46:06.353+05:30  INFO 20568 --- [FoodDeliveryApp] [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 0 ms
+2026-04-04T16:46:06.359+05:30  INFO 20568 --- [FoodDeliveryApp] [http-nio-8080-exec-1] c.coforge.security.RequestLoggingFilter  : Incoming request: GET /actuator/health
+2026-04-04T16:46:06.440+05:30  WARN 20568 --- [FoodDeliveryApp] [http-nio-8080-exec-1] .m.m.a.ExceptionHandlerExceptionResolver : Resolved [org.springframework.web.servlet.resource.NoResourceFoundException: No static resource actuator/health for request '/actuator/health'.]
+2026-04-04T16:46:06.442+05:30  INFO 20568 --- [FoodDeliveryApp] [http-nio-8080-exec-1] c.coforge.security.RequestLoggingFilter  : Completed request: GET /actuator/health -> 500 (83 ms)
+2026-04-04T16:47:24.701+05:30  INFO 20568 --- [FoodDeliveryApp] [File Watcher] rtingClassPathChangeChangedEventListener : Restarting due to 1 class path change (0 additions, 0 deletions, 1 modification)
+2026-04-04T16:47:24.794+05:30  INFO 20568 --- [FoodDeliveryApp] [Thread-1] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-04-04T16:47:25.437+05:30  INFO 20568 --- [FoodDeliveryApp] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-04-04T16:47:25.444+05:30  INFO 20568 --- [FoodDeliveryApp] [Thread-1] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-04-04T16:47:25.608+05:30  WARN 20568 --- [FoodDeliveryApp] [Thread-1] o.s.b.f.support.DisposableBeanAdapter    : Invocation of destroy method failed on bean with name 'inMemoryDatabaseShutdownExecutor': org.h2.jdbc.JdbcSQLNonTransientConnectionException: Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-240]
+2026-04-04T16:47:25.610+05:30  INFO 20568 --- [FoodDeliveryApp] [Thread-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-04-04T16:47:25.634+05:30  INFO 20568 --- [FoodDeliveryApp] [Thread-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-04-04T16:47:25.735+05:30  INFO 20568 --- [FoodDeliveryApp] [restartedMain] com.coforge.FoodDeliveryAppApplication   : Starting FoodDeliveryApp
+2026-04-04T16:47:25.876+05:30  INFO 20568 --- [FoodDeliveryApp] [restartedMain] com.coforge.FoodDeliveryAppApplication   : Starting FoodDeliveryAppApplication using Java 22.0.2 with PID 20568 (C:\Users\Khushboo.Pandey\OneDrive - Coforge Limited\Desktop\clone 8\Food-Delivery-App\FoodDeliveryApp\target\classes started by Khushboo.Pandey in C:\Users\Khushboo.Pandey\OneDrive - Coforge Limited\Desktop\clone 8\Food-Delivery-App\FoodDeliveryApp)
+2026-04-04T16:47:25.880+05:30  INFO 20568 --- [FoodDeliveryApp] [restartedMain] com.coforge.FoodDeliveryAppApplication   : No active profile set, falling back to 1 default profile: "default"
+2026-04-04T16:47:26.196+05:30  INFO 20568 --- [FoodDeliveryApp] [restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-04-04T16:47:26.267+05:30  INFO 20568 --- [FoodDeliveryApp] [restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 61 ms. Found 8 JPA repository interfaces.
+2026-04-04T16:47:26.660+05:30  INFO 20568 --- [FoodDeliveryApp] [restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2026-04-04T16:47:26.669+05:30  INFO 20568 --- [FoodDeliveryApp] [restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-04-04T16:47:26.676+05:30  INFO 20568 --- [FoodDeliveryApp] [restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.20]
+2026-04-04T16:47:26.775+05:30  INFO 20568 --- [FoodDeliveryApp] [restartedMain] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 887 ms
+2026-04-04T16:47:26.884+05:30  INFO 20568 --- [FoodDeliveryApp] [restartedMain] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-04-04T16:47:27.040+05:30  INFO 20568 --- [FoodDeliveryApp] [restartedMain] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-04-04T16:47:27.044+05:30  INFO 20568 --- [FoodDeliveryApp] [restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Starting...
+2026-04-04T16:47:27.048+05:30  INFO 20568 --- [FoodDeliveryApp] [restartedMain] com.zaxxer.hikari.pool.HikariPool        : HikariPool-2 - Added connection conn10: url=jdbc:h2:mem:fooddb user=SA
+2026-04-04T16:47:27.052+05:30  INFO 20568 --- [FoodDeliveryApp] [restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Start completed.
+2026-04-04T16:47:27.052+05:30  WARN 20568 --- [FoodDeliveryApp] [restartedMain] org.hibernate.orm.deprecation            : HHH90000025: H2Dialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-04-04T16:47:27.054+05:30  INFO 20568 --- [FoodDeliveryApp] [restartedMain] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:fooddb]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.4.240
+	Default catalog/schema: FOODDB/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-04-04T16:47:27.376+05:30  INFO 20568 --- [FoodDeliveryApp] [restartedMain] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-04-04T16:47:27.424+05:30  INFO 20568 --- [FoodDeliveryApp] [restartedMain] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-04-04T16:47:27.670+05:30  WARN 20568 --- [FoodDeliveryApp] [restartedMain] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-04-04T16:47:27.812+05:30  INFO 20568 --- [FoodDeliveryApp] [restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'
+2026-04-04T16:47:27.817+05:30  INFO 20568 --- [FoodDeliveryApp] [restartedMain] com.coforge.FoodDeliveryAppApplication   : Started FoodDeliveryAppApplication in 2.06 seconds (process running for 132.415)
+2026-04-04T16:47:27.817+05:30  INFO 20568 --- [FoodDeliveryApp] [restartedMain] .ConditionEvaluationDeltaLoggingListener : Condition evaluation unchanged
+2026-04-04T16:47:27.817+05:30  INFO 20568 --- [FoodDeliveryApp] [restartedMain] com.coforge.FoodDeliveryAppApplication   : FoodDeliveryApp started successfully
+2026-04-04T16:47:29.343+05:30  INFO 20568 --- [FoodDeliveryApp] [File Watcher] rtingClassPathChangeChangedEventListener : Restarting due to 2 class path changes (0 additions, 0 deletions, 2 modifications)
+2026-04-04T16:47:29.350+05:30  INFO 20568 --- [FoodDeliveryApp] [Thread-5] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-04-04T16:47:29.359+05:30  INFO 20568 --- [FoodDeliveryApp] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-04-04T16:47:29.367+05:30  INFO 20568 --- [FoodDeliveryApp] [Thread-5] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-04-04T16:47:29.380+05:30  WARN 20568 --- [FoodDeliveryApp] [Thread-5] o.s.b.f.support.DisposableBeanAdapter    : Invocation of destroy method failed on bean with name 'inMemoryDatabaseShutdownExecutor': org.h2.jdbc.JdbcSQLNonTransientConnectionException: Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-240]
+2026-04-04T16:47:29.380+05:30  INFO 20568 --- [FoodDeliveryApp] [Thread-5] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Shutdown initiated...
+2026-04-04T16:47:29.382+05:30  INFO 20568 --- [FoodDeliveryApp] [Thread-5] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Shutdown completed.
+2026-04-04T16:47:29.431+05:30  INFO 20568 --- [FoodDeliveryApp] [restartedMain] com.coforge.FoodDeliveryAppApplication   : Starting FoodDeliveryApp
+2026-04-04T16:47:29.469+05:30  INFO 20568 --- [FoodDeliveryApp] [restartedMain] com.coforge.FoodDeliveryAppApplication   : Starting FoodDeliveryAppApplication using Java 22.0.2 with PID 20568 (C:\Users\Khushboo.Pandey\OneDrive - Coforge Limited\Desktop\clone 8\Food-Delivery-App\FoodDeliveryApp\target\classes started by Khushboo.Pandey in C:\Users\Khushboo.Pandey\OneDrive - Coforge Limited\Desktop\clone 8\Food-Delivery-App\FoodDeliveryApp)
+2026-04-04T16:47:29.473+05:30  INFO 20568 --- [FoodDeliveryApp] [restartedMain] com.coforge.FoodDeliveryAppApplication   : No active profile set, falling back to 1 default profile: "default"
+2026-04-04T16:47:29.665+05:30  INFO 20568 --- [FoodDeliveryApp] [restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-04-04T16:47:29.693+05:30  INFO 20568 --- [FoodDeliveryApp] [restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 30 ms. Found 8 JPA repository interfaces.
+2026-04-04T16:47:29.845+05:30  INFO 20568 --- [FoodDeliveryApp] [restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2026-04-04T16:47:29.850+05:30  INFO 20568 --- [FoodDeliveryApp] [restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-04-04T16:47:29.850+05:30  INFO 20568 --- [FoodDeliveryApp] [restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.20]
+2026-04-04T16:47:29.900+05:30  INFO 20568 --- [FoodDeliveryApp] [restartedMain] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 423 ms
+2026-04-04T16:47:29.964+05:30  INFO 20568 --- [FoodDeliveryApp] [restartedMain] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-04-04T16:47:30.017+05:30  INFO 20568 --- [FoodDeliveryApp] [restartedMain] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-04-04T16:47:30.019+05:30  INFO 20568 --- [FoodDeliveryApp] [restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Starting...
+2026-04-04T16:47:30.023+05:30  INFO 20568 --- [FoodDeliveryApp] [restartedMain] com.zaxxer.hikari.pool.HikariPool        : HikariPool-3 - Added connection conn20: url=jdbc:h2:mem:fooddb user=SA
+2026-04-04T16:47:30.025+05:30  INFO 20568 --- [FoodDeliveryApp] [restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Start completed.
+2026-04-04T16:47:30.025+05:30  WARN 20568 --- [FoodDeliveryApp] [restartedMain] org.hibernate.orm.deprecation            : HHH90000025: H2Dialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-04-04T16:47:30.027+05:30  INFO 20568 --- [FoodDeliveryApp] [restartedMain] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:fooddb]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.4.240
+	Default catalog/schema: FOODDB/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-04-04T16:47:30.268+05:30  INFO 20568 --- [FoodDeliveryApp] [restartedMain] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-04-04T16:47:30.366+05:30  INFO 20568 --- [FoodDeliveryApp] [restartedMain] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-04-04T16:47:30.612+05:30  WARN 20568 --- [FoodDeliveryApp] [restartedMain] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-04-04T16:47:30.763+05:30  INFO 20568 --- [FoodDeliveryApp] [restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'
+2026-04-04T16:47:30.766+05:30  INFO 20568 --- [FoodDeliveryApp] [restartedMain] com.coforge.FoodDeliveryAppApplication   : Started FoodDeliveryAppApplication in 1.325 seconds (process running for 135.363)
+2026-04-04T16:47:30.767+05:30  INFO 20568 --- [FoodDeliveryApp] [restartedMain] .ConditionEvaluationDeltaLoggingListener : Condition evaluation unchanged
+2026-04-04T16:47:30.767+05:30  INFO 20568 --- [FoodDeliveryApp] [restartedMain] com.coforge.FoodDeliveryAppApplication   : FoodDeliveryApp started successfully
+2026-04-04T16:47:39.969+05:30  INFO 20568 --- [FoodDeliveryApp] [File Watcher] rtingClassPathChangeChangedEventListener : Restarting due to 74 class path changes (0 additions, 74 deletions, 0 modifications)
+2026-04-04T16:47:40.010+05:30  INFO 20568 --- [FoodDeliveryApp] [Thread-10] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-04-04T16:47:40.548+05:30  INFO 20568 --- [FoodDeliveryApp] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-04-04T16:47:40.567+05:30  INFO 20568 --- [FoodDeliveryApp] [Thread-10] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-04-04T16:47:40.583+05:30  WARN 20568 --- [FoodDeliveryApp] [Thread-10] o.s.b.f.support.DisposableBeanAdapter    : Invocation of destroy method failed on bean with name 'inMemoryDatabaseShutdownExecutor': org.h2.jdbc.JdbcSQLNonTransientConnectionException: Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-240]
+2026-04-04T16:47:40.584+05:30  INFO 20568 --- [FoodDeliveryApp] [Thread-10] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Shutdown initiated...
+2026-04-04T16:47:40.589+05:30  INFO 20568 --- [FoodDeliveryApp] [Thread-10] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Shutdown completed.
+2026-04-04T16:47:40.694+05:30  INFO 20568 --- [FoodDeliveryApp] [restartedMain] com.coforge.FoodDeliveryAppApplication   : Starting FoodDeliveryApp

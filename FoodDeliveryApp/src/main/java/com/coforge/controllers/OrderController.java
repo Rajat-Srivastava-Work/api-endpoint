@@ -20,7 +20,7 @@ import com.coforge.services.OrderServiceInterface;
 
 @RestController
 @RequestMapping("/api/orders")
-
+@CrossOrigin
 public class OrderController {
 	
 	@Autowired

@@ -1,0 +1,33 @@
+<div class="container mt-4">
+  <h2 class="mb-4">Order History</h2>
+  <div *ngIf="orders.length > 0">
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th>Order ID</th>
+          <th>Total Amount</th>
+          <th>Status</th>
+          <th>Order Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let order of orders">
+          <td>{{ order.orderId }}</td>
+          <td>${{ order.totalAmount }}</td>
+          <td>
+            <span [ngClass]="{
+              'badge bg-success': order.status === 'DELIVERED',
+              'badge bg-warning': order.status === 'PENDING',
+              'badge bg-info': order.status === 'CONFIRMED',
+              'badge bg-danger': order.status === 'CANCELLED'
+            }">
+              {{ order.status }}
+            </span>
+          </td>
+          <td>{{ order.orderDate | date: 'short' }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div *ngIf="orders.length === 0" class="alert alert-info">No orders found</div>
+</div>

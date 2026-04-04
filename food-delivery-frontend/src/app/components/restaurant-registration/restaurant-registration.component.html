@@ -1,0 +1,57 @@
+<div class="container mt-4">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+          <h3>Restaurant Registration</h3>
+        </div>
+        <div class="card-body">
+          <form (ngSubmit)="onSubmit()">
+            <div class="mb-3">
+              <label for="restaurantName" class="form-label">Restaurant Name</label>
+              <input id="restaurantName" class="form-control" type="text" [(ngModel)]="restaurant.restaurantName" name="restaurantName" required>
+            </div>
+            <div class="mb-3">
+              <label for="managerName" class="form-label">Manager Name</label>
+              <input id="managerName" class="form-control" type="text" [(ngModel)]="restaurant.managerName" name="managerName" required>
+            </div>
+            <div class="mb-3">
+              <label for="contactNumber" class="form-label">Contact Number</label>
+              <input id="contactNumber" class="form-control" type="text" [(ngModel)]="restaurant.contactNumber" name="contactNumber" required>
+            </div>
+            <div class="mb-3">
+              <label for="restaurantEmail" class="form-label">Email</label>
+              <input id="restaurantEmail" class="form-control" type="email" [(ngModel)]="restaurant.restaurantEmail" name="restaurantEmail" required>
+            </div>
+            <div class="mb-3">
+              <label for="password" class="form-label">Password</label>
+              <input id="password" class="form-control" type="password" [(ngModel)]="restaurant.password" name="password" required>
+            </div>
+            <h5>Address</h5>
+            <div class="mb-3">
+              <label for="area" class="form-label">Area</label>
+              <input id="area" class="form-control" type="text" [(ngModel)]="restaurant.address.area" name="area">
+            </div>
+            <div class="mb-3">
+              <label for="city" class="form-label">City</label>
+              <input id="city" class="form-control" type="text" [(ngModel)]="restaurant.address.city" name="city" required>
+            </div>
+            <div class="mb-3">
+              <label for="state" class="form-label">State</label>
+              <input id="state" class="form-control" type="text" [(ngModel)]="restaurant.address.state" name="state">
+            </div>
+            <div class="mb-3">
+              <label for="country" class="form-label">Country</label>
+              <input id="country" class="form-control" type="text" [(ngModel)]="restaurant.address.country" name="country">
+            </div>
+            <div class="mb-3">
+              <label for="pincode" class="form-label">Pincode</label>
+              <input id="pincode" class="form-control" type="text" [(ngModel)]="restaurant.address.pincode" name="pincode">
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Register</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

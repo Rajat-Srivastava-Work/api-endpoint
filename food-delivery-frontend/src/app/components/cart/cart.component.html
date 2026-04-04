@@ -1,0 +1,31 @@
+<div class="container mt-4">
+  <h2 class="mb-4">Shopping Cart</h2>
+  <div *ngIf="cartItems.length > 0">
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th>Item Name</th>
+          <th>Category</th>
+          <th>Price</th>
+          <th>Quantity</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of cartItems">
+          <td>{{ item.itemName }}</td>
+          <td>{{ item.category }}</td>
+          <td>${{ item.cost }}</td>
+          <td>{{ item.quantity }}</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="row justify-content-end">
+      <div class="col-md-4">
+        <h5>Total: ${{ getTotalPrice() }}</h5>
+        <button class="btn btn-success">Proceed to Checkout</button>
+        <button class="btn btn-danger" (click)="clearCart()">Clear Cart</button>
+      </div>
+    </div>
+  </div>
+  <div *ngIf="cartItems.length === 0" class="alert alert-info">Your cart is empty</div>
+</div>

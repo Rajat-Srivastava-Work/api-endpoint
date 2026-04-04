@@ -1,0 +1,23 @@
+<div class="container mt-4">
+  <h2 class="mb-4">Menu Items</h2>
+  <div class="mb-3">
+    <label for="categoryFilter" class="form-label">Filter by Category:</label>
+    <input type="text" class="form-control" id="categoryFilter" placeholder="Enter category" #categoryInput (input)="filterByCategory(categoryInput.value)">
+  </div>
+  <div class="row">
+    <div class="col-md-4 mb-4" *ngFor="let item of items">
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title">{{ item.itemName }}</h5>
+          <p class="card-text">
+            <strong>Category:</strong> {{ item.category }}<br>
+            <strong>Price:</strong> ${{ item.cost }}<br>
+            <strong>Quantity:</strong> {{ item.quantity }}
+          </p>
+          <button class="btn btn-primary">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div *ngIf="items.length === 0" class="alert alert-info">No items found</div>
+</div>
