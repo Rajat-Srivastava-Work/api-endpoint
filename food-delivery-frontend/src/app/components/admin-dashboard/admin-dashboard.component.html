@@ -1,0 +1,153 @@
+<div class="container-fluid py-4" style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); min-height: 100vh;">
+  <div class="container">
+    <!-- Welcome Hero Section -->
+    <div class="row mb-5">
+      <div class="col-12">
+        <div class="card zomato-hero-card">
+          <div class="card-body text-center py-5">
+            <h1 class="display-4 fw-bold mb-3" style="color: var(--quickbite-text-dark);">
+              🔧 Admin Dashboard
+            </h1>
+            <p class="lead mb-4" style="color: var(--quickbite-text-light); font-size: 1.2rem;">
+              Manage restaurants, customers, and oversee platform operations
+            </p>
+            <div class="hero-stats d-flex justify-content-center gap-4 mb-4 flex-wrap">
+              <div class="stat-item text-center">
+                <div class="stat-number fw-bold fs-2" style="color: var(--quickbite-red);">{{ restaurants.length }}</div>
+                <div class="stat-label" style="color: var(--quickbite-text-light);">Total Restaurants</div>
+              </div>
+              <div class="stat-item text-center">
+                <div class="stat-number fw-bold fs-2" style="color: var(--quickbite-red);">{{ customers.length }}</div>
+                <div class="stat-label" style="color: var(--quickbite-text-light);">Total Customers</div>
+              </div>
+              <div class="stat-item text-center">
+                <div class="stat-number fw-bold fs-2" style="color: var(--quickbite-red);">{{ pendingRestaurants }}</div>
+                <div class="stat-label" style="color: var(--quickbite-text-light);">Pending Approvals</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="row mb-4">
+      <div class="col-12">
+        <ul class="nav nav-tabs" id="adminTabs" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="restaurants-tab" data-bs-toggle="tab" data-bs-target="#restaurants" type="button" role="tab" aria-controls="restaurants" aria-selected="true">
+              🏪 Restaurants
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="customers-tab" data-bs-toggle="tab" data-bs-target="#customers" type="button" role="tab" aria-controls="customers" aria-selected="false">
+              👥 Customers
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Tab Content -->
+    <div class="tab-content" id="adminTabContent">
+      <!-- Restaurants Tab -->
+      <div class="tab-pane fade show active" id="restaurants" role="tabpanel" aria-labelledby="restaurants-tab">
+        <div class="card">
+          <div class="card-header">
+            <h5 class="mb-0">Restaurant Management</h5>
+          </div>
+          <div class="card-body">
+            <div class="table-responsive">
+              <table class="table table-striped">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Manager</th>
+                    <th>Contact</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let restaurant of restaurants">
+                    <td>{{ restaurant.restaurantId }}</td>
+                    <td>{{ restaurant.restaurantName }}</td>
+                    <td>{{ restaurant.managerName }}</td>
+                    <td>{{ restaurant.contactNumber }}</td>
+                    <td>
+                      <span class="badge" [ngClass]="{'bg-warning': restaurant.authorizationStatus === 'PENDING', 'bg-success': restaurant.authorizationStatus === 'APPROVED', 'bg-danger': restaurant.authorizationStatus === 'REJECTED'}">
+                        {{ restaurant.authorizationStatus }}
+                      </span>
+                    </td>
+                    <td>
+                      <div class="btn-group btn-group-sm" role="group">
+                        <button *ngIf="restaurant.authorizationStatus === 'PENDING'" class="btn btn-success btn-sm" (click)="approveRestaurant(restaurant.restaurantId)">
+                          ✅ Approve
+                        </button>
+                        <button *ngIf="restaurant.authorizationStatus === 'PENDING'" class="btn btn-warning btn-sm" (click)="rejectRestaurant(restaurant.restaurantId)">
+                          ❌ Reject
+                        </button>
+                        <button class="btn btn-danger btn-sm" (click)="deleteRestaurant(restaurant.restaurantId)">
+                          🗑️ Delete
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Customers Tab -->
+      <div class="tab-pane fade" id="customers" role="tabpanel" aria-labelledby="customers-tab">
+        <div class="card">
+          <div class="card-header">
+            <h5 class="mb-0">Customer Management</h5>
+          </div>
+          <div class="card-body">
+            <div class="table-responsive">
+              <table class="table table-striped">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Age</th>
+                    <th>Mobile</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let customer of customers">
+                    <td>{{ customer.customerId }}</td>
+                    <td>{{ customer.firstName }} {{ customer.lastName }}</td>
+                    <td>{{ customer.email }}</td>
+                    <td>{{ customer.age }}</td>
+                    <td>{{ customer.mobileNumber }}</td>
+                    <td>
+                      <button class="btn btn-danger btn-sm" (click)="deleteCustomer(customer.customerId)">
+                        🗑️ Delete
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Logout Button -->
+    <div class="row mt-5">
+      <div class="col-12 text-center">
+        <button class="btn btn-danger btn-lg" (click)="logout()">
+          🚪 Logout
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,53 @@
+<div class="container mt-4">
+  <h2 class="mb-4">Billing & Payment</h2>
+
+  <div *ngIf="errorMessage" class="alert alert-danger">{{ errorMessage }}</div>
+
+  <div *ngIf="loading" class="text-center">
+    <div class="spinner-border" role="status">
+      <span class="visually-hidden">Loading...</span>
+    </div>
+  </div>
+
+  <div *ngIf="bill && !loading">
+    <div class="card">
+      <div class="card-header">
+        <h5>Bill Details</h5>
+      </div>
+      <div class="card-body">
+        <p><strong>Bill ID:</strong> {{ bill.billId }}</p>
+        <p><strong>Order ID:</strong> {{ bill.orderId }}</p>
+        <p><strong>Total Amount:</strong> ${{ bill.totalAmount }}</p>
+        <p><strong>Tax:</strong> ${{ bill.tax }}</p>
+        <p><strong>Final Amount:</strong> ${{ bill.finalAmount }}</p>
+        <p><strong>Payment Status:</strong>
+          <span [class]="'badge ' + (bill.paymentStatus === 'PAID' ? 'bg-success' : 'bg-warning')">
+            {{ bill.paymentStatus }}
+          </span>
+        </p>
+        <p *ngIf="bill.paymentMethod"><strong>Payment Method:</strong> {{ bill.paymentMethod }}</p>
+      </div>
+    </div>
+
+    <div *ngIf="bill.paymentStatus !== 'PAID'" class="mt-4">
+      <h5>Select Payment Method</h5>
+      <div class="mb-3">
+        <select class="form-select" [(ngModel)]="selectedPaymentMethod" name="paymentMethod">
+          <option value="">Choose a payment method</option>
+          <option *ngFor="let option of paymentOptions" [value]="option">{{ option }}</option>
+        </select>
+      </div>
+      <button class="btn btn-success" (click)="payBill()" [disabled]="loading || !selectedPaymentMethod">
+        Pay Bill
+      </button>
+    </div>
+
+    <div *ngIf="bill.paymentStatus === 'PAID'" class="mt-4">
+      <div class="alert alert-success">
+        <h5>Payment Completed!</h5>
+        <p>Your payment has been processed successfully.</p>
+        <button class="btn btn-primary" (click)="goToDashboard()">Back to Dashboard</button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,23 +1,61 @@
-<div class="container mt-4">
-  <h2 class="mb-4">Menu Items</h2>
-  <div class="mb-3">
-    <label for="categoryFilter" class="form-label">Filter by Category:</label>
-    <input type="text" class="form-control" id="categoryFilter" placeholder="Enter category" #categoryInput (input)="filterByCategory(categoryInput.value)">
+<div class="container py-4">
+  <div class="row mb-4">
+    <div class="col-12">
+      <h1 class="fw-bold mb-3" style="color: var(--quickbite-text-dark);">🍽️ Delicious Food Items</h1>
+      <p class="text-muted mb-4">Explore our curated selection of mouth-watering dishes</p>
+    </div>
   </div>
-  <div class="row">
-    <div class="col-md-4 mb-4" *ngFor="let item of items">
-      <div class="card">
-        <div class="card-body">
-          <h5 class="card-title">{{ item.itemName }}</h5>
-          <p class="card-text">
-            <strong>Category:</strong> {{ item.category }}<br>
-            <strong>Price:</strong> ${{ item.cost }}<br>
-            <strong>Quantity:</strong> {{ item.quantity }}
-          </p>
-          <button class="btn btn-primary">Add to Cart</button>
+
+  <!-- Filters -->
+  <div class="row mb-4">
+    <div class="col-md-6">
+      <div class="search-container">
+        <input type="text" class="search-input" placeholder="Search for dishes...">
+        <button class="search-btn">
+          <i class="fas fa-search"></i>
+        </button>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <select class="form-control" style="height: 48px; border-radius: 12px;">
+        <option>All Categories</option>
+        <option>Pizza</option>
+        <option>Burger</option>
+        <option>Chinese</option>
+        <option>Indian</option>
+        <option>Desserts</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Food Items Grid -->
+  <div class="row g-4">
+    <div class="col-md-6 col-lg-4 col-xl-3" *ngFor="let item of items">
+      <div class="food-item-card">
+        <div class="food-image">
+          <div class="position-absolute top-0 end-0 m-2">
+            <span class="badge-veg">Veg</span>
+          </div>
+        </div>
+        <div class="food-content">
+          <div class="d-flex justify-content-between align-items-start mb-2">
+            <h6 class="food-name mb-0">{{ item.itemName }}</h6>
+            <span class="badge-zomato">{{ item.category }}</span>
+          </div>
+          <p class="food-price mb-2">${{ item.cost }}</p>
+          <p class="food-description mb-3">{{ item.quantity }} pieces available</p>
+          <button class="btn-zomato w-100" (click)="addToCart(item)">
+            <i class="fas fa-cart-plus me-2"></i>Add to Cart
+          </button>
         </div>
       </div>
     </div>
   </div>
-  <div *ngIf="items.length === 0" class="alert alert-info">No items found</div>
+
+  <!-- Empty State -->
+  <div *ngIf="items.length === 0" class="text-center py-5">
+    <div style="font-size: 4rem; color: var(--quickbite-text-light); margin-bottom: 1rem;">🍽️</div>
+    <h3 style="color: var(--quickbite-text-light);">No items found</h3>
+    <p style="color: var(--quickbite-text-light);">Try adjusting your search or filters</p>
+  </div>
 </div>

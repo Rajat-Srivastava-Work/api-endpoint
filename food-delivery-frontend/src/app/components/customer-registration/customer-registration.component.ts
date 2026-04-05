@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
-import { CustomerService } from '../../services/customer.service';
+import { AuthService } from '../../services/auth.service';
 import { Customer } from '../../models/customer.model';
 
 @Component({
@@ -31,18 +31,17 @@ export class CustomerRegistrationComponent {
     password: ''
   };
 
-  constructor(private customerService: CustomerService, private router: Router) { }
+  constructor(private authService: AuthService, private router: Router) { }
 
   onSubmit(): void {
-    this.customerService.createCustomer(this.customer).subscribe({
-      next: (data) => {
+    this.authService.registerCustomer(this.customer).subscribe({
+      next: () => {
         alert('Customer registered successfully! Please login to continue.');
-        console.log('Customer created:', data);
         this.router.navigate(['/customer/login']);
       },
       error: (error) => {
-        alert('Error registering customer');
-        console.error('Error:', error);
+        alert('Error registering customer. Please verify your details.');
+        console.error('Registration error:', error);
       }
     });
   }

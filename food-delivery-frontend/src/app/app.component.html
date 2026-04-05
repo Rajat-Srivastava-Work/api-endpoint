@@ -3,28 +3,43 @@
 <!-- * * * * * * * * * * is only a placeholder * * * * * * * * * * -->
 <!-- * * * * * * * * * * and can be replaced.  * * * * * * * * * * -->
 <!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+<nav class="navbar navbar-expand-lg navbar-light">
   <div class="container-fluid">
-    <a class="navbar-brand" routerLink="/" style="cursor: pointer;">🍕 Food Delivery App</a>
+    <a class="navbar-brand" routerLink="/" style="cursor: pointer;">
+      <span class="fw-bold" style="color: var(--quickbite-red); font-size: 1.5rem;">🍕 QuickBite</span>
+    </a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
+
+    <!-- Search Bar -->
+    <div class="d-flex mx-auto d-lg-none d-xl-flex" style="max-width: 400px; flex: 1;">
+      <div class="search-container w-100">
+        <input type="text" class="search-input" placeholder="Search for restaurants, cuisines, or dishes...">
+        <button class="search-btn">
+          <i class="fas fa-search"></i>
+        </button>
+      </div>
+    </div>
+
     <div class="collapse navbar-collapse" id="navbarNav">
       <ul class="navbar-nav ms-auto">
         <li class="nav-item">
           <a class="nav-link" routerLink="/">Home</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" routerLink="/customer">Customer</a>
+          <a class="nav-link" routerLink="/customer">Login</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" routerLink="/restaurant">Restaurant</a>
+          <a class="nav-link" routerLink="/admin">Admin</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" routerLink="/restaurants">Browse</a>
+          <a class="nav-link" routerLink="/restaurants">Restaurants</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" routerLink="/cart">Cart</a>
+          <a class="nav-link" routerLink="/cart">
+            <i class="fas fa-shopping-cart me-1"></i>Cart
+          </a>
         </li>
         <li class="nav-item">
           <a class="nav-link" routerLink="/orders">Orders</a>
@@ -34,9 +49,82 @@
   </div>
 </nav>
 
-<main class="main-content">
+<!-- Mobile Search Bar -->
+<div class="d-lg-none bg-white py-3 border-bottom">
+  <div class="container">
+    <div class="search-container">
+      <input type="text" class="search-input" placeholder="Search for restaurants, cuisines, or dishes...">
+      <button class="search-btn">
+        <i class="fas fa-search"></i>
+      </button>
+    </div>
+  </div>
+</div>
+
+<main class="main-content glass-morphism">
   <router-outlet></router-outlet>
 </main>
+
+<footer class="footer-zomato">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-4 mb-4">
+        <h5 class="footer-brand">🍕 QuickBite</h5>
+        <p class="mb-3">Delicious food at your doorstep. Order from your favorite restaurants and enjoy fast delivery.</p>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-facebook"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="col-md-2 mb-4">
+        <h6 class="fw-bold mb-3">Company</h6>
+        <ul class="footer-links">
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Team</a></li>
+          <li><a href="#">QuickBite Blog</a></li>
+        </ul>
+      </div>
+      <div class="col-md-2 mb-4">
+        <h6 class="fw-bold mb-3">Contact</h6>
+        <ul class="footer-links">
+          <li><a href="#">Help & Support</a></li>
+          <li><a href="#">Partner with us</a></li>
+          <li><a href="#">Ride with us</a></li>
+        </ul>
+      </div>
+      <div class="col-md-2 mb-4">
+        <h6 class="fw-bold mb-3">Legal</h6>
+        <ul class="footer-links">
+          <li><a href="#">Terms & Conditions</a></li>
+          <li><a href="#">Refund & Cancellation</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Cookie Policy</a></li>
+        </ul>
+      </div>
+      <div class="col-md-2 mb-4">
+        <h6 class="fw-bold mb-3">We deliver to:</h6>
+        <ul class="footer-links">
+          <li><a href="#">Mumbai</a></li>
+          <li><a href="#">Delhi</a></li>
+          <li><a href="#">Bangalore</a></li>
+          <li><a href="#">Pune</a></li>
+        </ul>
+      </div>
+    </div>
+    <hr class="my-4" style="border-color: rgba(255, 255, 255, 0.1);">
+    <div class="row align-items-center">
+      <div class="col-md-6">
+        <p class="mb-0">&copy; 2026 QuickBite Ltd. All rights reserved.</p>
+      </div>
+      <div class="col-md-6 text-md-end">
+        <small class="text-muted">Made with ❤️ in India</small>
+      </div>
+    </div>
+  </div>
+</footer>
 
 <!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
 <!-- * * * * * * * * * * * The content above * * * * * * * * * * * * -->

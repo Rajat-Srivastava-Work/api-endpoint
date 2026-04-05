@@ -12,6 +12,7 @@ import com.coforge.dtos.LoginDTO;
 import com.coforge.dtos.RestaurantLoginDTO;
 import com.coforge.entities.Customer;
 import com.coforge.entities.Restaurants;
+import com.coforge.repository.CustomerRepository;
 import com.coforge.services.AuthService;
 
 import jakarta.validation.Valid;
@@ -24,17 +25,22 @@ public class AuthController {
 	
 	@Autowired
 	private AuthService service;
+
+	@Autowired
+	private CustomerRepository customerRepository;
 	
 	@PostMapping("/register/customer")
 	public ResponseEntity<Object> registerCustomer(@Valid @RequestBody Customer customer) {
 		service.registerCustomer(customer);
-		return ResponseEntity.ok("Customer registered successfully");
+		return ResponseEntity.ok(Map.of("message", "Customer registered successfully"));
 	}
 
 	@PostMapping("/login/customer")
 	public ResponseEntity<Object> loginCustomer(@RequestBody LoginDTO loginDto) {
 		String token = service.loginCustomer(loginDto);
-		return ResponseEntity.ok(Map.of("token", token, "email", loginDto.getEmail()));
+		Customer customer = customerRepository.findByEmail(loginDto.getEmail());
+		long customerId = customer != null ? customer.getCustomerid() : 0;
+		return ResponseEntity.ok(Map.of("token", token, "email", loginDto.getEmail(), "customerId", customerId));
 	}
 
 	@PostMapping("/register/restaurant")

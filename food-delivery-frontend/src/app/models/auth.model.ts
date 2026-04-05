@@ -5,6 +5,6 @@ export interface LoginDTO {
 
 export interface AuthResponse {
   token: string;
-  user: any; // Could be Customer or Restaurant
-  role: string;
+  email: string;
+  customerId?: number;
 }

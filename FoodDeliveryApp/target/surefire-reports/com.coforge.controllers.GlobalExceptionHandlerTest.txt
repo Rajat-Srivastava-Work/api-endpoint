@@ -1,8 +1,8 @@
 -------------------------------------------------------------------------------
 Test set: com.coforge.controllers.GlobalExceptionHandlerTest
 -------------------------------------------------------------------------------
-Tests run: 2, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 3.301 s <<< FAILURE! -- in com.coforge.controllers.GlobalExceptionHandlerTest
-com.coforge.controllers.GlobalExceptionHandlerTest.shouldReturnNotFoundForMissingFood -- Time elapsed: 3.166 s <<< FAILURE!
+Tests run: 2, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 3.272 s <<< FAILURE! -- in com.coforge.controllers.GlobalExceptionHandlerTest
+com.coforge.controllers.GlobalExceptionHandlerTest.shouldReturnNotFoundForMissingFood -- Time elapsed: 3.147 s <<< FAILURE!
 java.lang.AssertionError: Status expected:<404> but was:<400>
 	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:62)
 	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:129)
@@ -10,7 +10,7 @@ java.lang.AssertionError: Status expected:<404> but was:<400>
 	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:212)
 	at com.coforge.controllers.GlobalExceptionHandlerTest.shouldReturnNotFoundForMissingFood(GlobalExceptionHandlerTest.java:45)
 
-com.coforge.controllers.GlobalExceptionHandlerTest.shouldReturnBadRequestForIllegalArgumentException -- Time elapsed: 0.100 s <<< FAILURE!
+com.coforge.controllers.GlobalExceptionHandlerTest.shouldReturnBadRequestForIllegalArgumentException -- Time elapsed: 0.084 s <<< FAILURE!
 java.lang.AssertionError: No value at JSON path "$.message"
 	at org.springframework.test.util.JsonPathExpectationsHelper.evaluateJsonPath(JsonPathExpectationsHelper.java:350)
 	at org.springframework.test.util.JsonPathExpectationsHelper.assertValue(JsonPathExpectationsHelper.java:148)

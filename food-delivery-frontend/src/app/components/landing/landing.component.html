@@ -1,24 +1,195 @@
-<div class="container mt-5">
-  <div class="row justify-content-center">
-    <div class="col-md-8">
-      <div class="card text-center shadow-sm">
-        <div class="card-header bg-primary text-white">
-          <h2>Welcome to Food Delivery</h2>
-          <p class="mb-0">Choose your experience</p>
-        </div>
-        <div class="card-body py-5">
-          <div class="row">
-            <div class="col-md-6 mb-3">
-              <a routerLink="/restaurant" class="btn btn-outline-primary btn-lg w-100 py-4">
-                Restaurant
-              </a>
-            </div>
-            <div class="col-md-6 mb-3">
-              <a routerLink="/customer" class="btn btn-outline-success btn-lg w-100 py-4">
-                Customer
-              </a>
+<div class="container-fluid py-5">
+  <!-- Hero Section -->
+  <div class="row justify-content-center mb-5">
+    <div class="col-lg-10">
+      <div class="text-center mb-5">
+        <h1 class="display-4 fw-bold mb-3" style="color: var(--quickbite-text-dark);">
+          Delicious food, <span style="color: var(--quickbite-red);">delivered fast</span>
+        </h1>
+        <p class="lead mb-4" style="color: var(--quickbite-text-light); font-size: 1.2rem;">
+          Order from your favorite restaurants and get it delivered in minutes
+        </p>
+
+        <!-- Search Bar -->
+        <div class="row justify-content-center mb-4">
+          <div class="col-md-8 col-lg-6">
+            <div class="search-container">
+              <input type="text" class="search-input" placeholder="Enter your delivery address">
+              <button class="search-btn">
+                <i class="fas fa-location-arrow"></i>
+              </button>
             </div>
           </div>
+        </div>
+
+        <div class="d-flex justify-content-center gap-3 flex-wrap">
+          <a routerLink="/restaurants" class="btn-zomato px-4 py-2 text-decoration-none d-inline-block">
+            <i class="fas fa-utensils me-2"></i>Order Food
+          </a>
+          <a routerLink="/restaurant-registration" class="btn-outline-zomato px-4 py-2 text-decoration-none d-inline-block">
+            <i class="fas fa-store me-2"></i>Partner with Us
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Food Categories -->
+  <div class="row mb-5">
+    <div class="col-12">
+      <h2 class="text-center mb-4 fw-bold" style="color: var(--quickbite-text-dark);">What's on your mind?</h2>
+      <div class="row g-3 justify-content-center">
+        <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+          <div class="food-category-card text-center p-3">
+            <div class="category-icon mb-2">
+              <span style="font-size: 2.5rem;">🍕</span>
+            </div>
+            <h6 class="mb-0 fw-semibold" style="color: var(--quickbite-text-dark);">Pizza</h6>
+          </div>
+        </div>
+        <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+          <div class="food-category-card text-center p-3">
+            <div class="category-icon mb-2">
+              <span style="font-size: 2.5rem;">🍔</span>
+            </div>
+            <h6 class="mb-0 fw-semibold" style="color: var(--quickbite-text-dark);">Burger</h6>
+          </div>
+        </div>
+        <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+          <div class="food-category-card text-center p-3">
+            <div class="category-icon mb-2">
+              <span style="font-size: 2.5rem;">🍜</span>
+            </div>
+            <h6 class="mb-0 fw-semibold" style="color: var(--quickbite-text-dark);">Chinese</h6>
+          </div>
+        </div>
+        <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+          <div class="food-category-card text-center p-3">
+            <div class="category-icon mb-2">
+              <span style="font-size: 2.5rem;">🍛</span>
+            </div>
+            <h6 class="mb-0 fw-semibold" style="color: var(--quickbite-text-dark);">Indian</h6>
+          </div>
+        </div>
+        <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+          <div class="food-category-card text-center p-3">
+            <div class="category-icon mb-2">
+              <span style="font-size: 2.5rem;">🥗</span>
+            </div>
+            <h6 class="mb-0 fw-semibold" style="color: var(--quickbite-text-dark);">Salad</h6>
+          </div>
+        </div>
+        <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+          <div class="food-category-card text-center p-3">
+            <div class="category-icon mb-2">
+              <span style="font-size: 2.5rem;">🍰</span>
+            </div>
+            <h6 class="mb-0 fw-semibold" style="color: var(--quickbite-text-dark);">Desserts</h6>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Featured Restaurants -->
+  <div class="row mb-5">
+    <div class="col-12">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold mb-0" style="color: var(--quickbite-text-dark);">Featured Restaurants</h2>
+        <a routerLink="/restaurants" class="text-decoration-none fw-semibold" style="color: var(--quickbite-red);">See all →</a>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4 col-xl-3">
+          <div class="restaurant-card">
+            <div class="restaurant-image">
+              <div class="position-absolute top-0 end-0 m-2">
+                <span class="badge-zomato">Promoted</span>
+              </div>
+            </div>
+            <div class="restaurant-content">
+              <div class="restaurant-name">Domino's Pizza</div>
+              <div class="restaurant-meta">
+                <div class="rating">
+                  <i class="fas fa-star"></i> 4.2
+                </div>
+                <div class="delivery-time">25-30 mins</div>
+              </div>
+              <div class="restaurant-cuisine">Pizza, Italian, Fast Food</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4 col-xl-3">
+          <div class="restaurant-card">
+            <div class="restaurant-image">
+              <div class="position-absolute top-0 end-0 m-2">
+                <span class="badge-veg">Pure Veg</span>
+              </div>
+            </div>
+            <div class="restaurant-content">
+              <div class="restaurant-name">McDonald's</div>
+              <div class="restaurant-meta">
+                <div class="rating">
+                  <i class="fas fa-star"></i> 4.1
+                </div>
+                <div class="delivery-time">20-25 mins</div>
+              </div>
+              <div class="restaurant-cuisine">Burger, Fast Food, Beverages</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4 col-xl-3">
+          <div class="restaurant-card">
+            <div class="restaurant-image"></div>
+            <div class="restaurant-content">
+              <div class="restaurant-name">KFC</div>
+              <div class="restaurant-meta">
+                <div class="rating">
+                  <i class="fas fa-star"></i> 4.0
+                </div>
+                <div class="delivery-time">30-35 mins</div>
+              </div>
+              <div class="restaurant-cuisine">Chicken, Fast Food, Burger</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4 col-xl-3">
+          <div class="restaurant-card">
+            <div class="restaurant-image">
+              <div class="position-absolute top-0 end-0 m-2">
+                <span class="badge-zomato">30% OFF</span>
+              </div>
+            </div>
+            <div class="restaurant-content">
+              <div class="restaurant-name">Subway</div>
+              <div class="restaurant-meta">
+                <div class="rating">
+                  <i class="fas fa-star"></i> 4.3
+                </div>
+                <div class="delivery-time">15-20 mins</div>
+              </div>
+              <div class="restaurant-cuisine">Sandwich, Healthy, Fast Food</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- App Download Section -->
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <div class="glass-morphism p-5 text-center">
+        <h3 class="mb-3 fw-bold" style="color: var(--quickbite-text-dark);">Get the QuickBite App</h3>
+        <p class="mb-4" style="color: var(--quickbite-text-light);">
+          Download our app for faster ordering and exclusive deals
+        </p>
+        <div class="d-flex justify-content-center gap-3 flex-wrap">
+          <button class="btn btn-dark px-4 py-2">
+            <i class="fab fa-apple me-2"></i>App Store
+          </button>
+          <button class="btn btn-dark px-4 py-2">
+            <i class="fab fa-google-play me-2"></i>Google Play
+          </button>
         </div>
       </div>
     </div>

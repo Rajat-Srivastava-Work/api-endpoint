@@ -1,31 +1,47 @@
-<div class="container mt-4">
-  <h2 class="mb-4">Shopping Cart</h2>
-  <div *ngIf="cartItems.length > 0">
-    <table class="table table-striped">
-      <thead>
-        <tr>
-          <th>Item Name</th>
-          <th>Category</th>
-          <th>Price</th>
-          <th>Quantity</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr *ngFor="let item of cartItems">
-          <td>{{ item.itemName }}</td>
-          <td>{{ item.category }}</td>
-          <td>${{ item.cost }}</td>
-          <td>{{ item.quantity }}</td>
-        </tr>
-      </tbody>
-    </table>
-    <div class="row justify-content-end">
-      <div class="col-md-4">
-        <h5>Total: ${{ getTotalPrice() }}</h5>
-        <button class="btn btn-success">Proceed to Checkout</button>
-        <button class="btn btn-danger" (click)="clearCart()">Clear Cart</button>
+  <div class="card shadow-lg border-0 glass-morphism">
+    <div class="card-header bg-warning text-dark fw-bold glass-light">
+      <h2 class="mb-0">🛒 Shopping Cart</h2>
+    </div>
+    <div class="card-body">
+      <div *ngIf="errorMessage" class="alert alert-danger shadow-sm">{{ errorMessage }}</div>
+      <div *ngIf="cartItems.length > 0">
+        <div class="table-responsive">
+          <table class="table table-dark table-striped shadow-sm">
+            <thead class="table-warning text-dark">
+              <tr>
+                <th>🍽️ Item Name</th>
+                <th>🏷️ Category</th>
+                <th>💰 Price</th>
+                <th>📦 Quantity</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let item of cartItems">
+                <td class="fw-semibold">{{ item.itemName }}</td>
+                <td><span class="badge bg-info">{{ item.category }}</span></td>
+                <td class="text-success fw-bold">${{ item.cost }}</td>
+                <td>{{ item.quantity }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="row justify-content-end mt-4">
+          <div class="col-md-4">
+            <div class="card bg-gradient text-white shadow-lg">
+              <div class="card-body text-center">
+                <h5 class="mb-3">Total: <span class="text-warning fw-bold fs-4">${{ getTotalPrice() }}</span></h5>
+                <button class="btn btn-light btn-lg w-100 fw-bold mb-2" (click)="checkout()" [disabled]="loading">🚀 Proceed to Checkout</button>
+                <button class="btn btn-outline-light w-100 fw-bold" (click)="clearCart()">🗑️ Clear Cart</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div *ngIf="orderConfirmation" class="alert alert-success mt-3 shadow-sm">
+          ✅ {{ orderConfirmation }}
+        </div>
+      </div>
+      <div *ngIf="cartItems.length === 0 && !errorMessage" class="alert alert-warning text-center shadow-sm">
+        🛒 Your cart is empty. Start adding delicious items!
       </div>
     </div>
   </div>
-  <div *ngIf="cartItems.length === 0" class="alert alert-info">Your cart is empty</div>
-</div>

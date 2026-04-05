@@ -21,6 +21,10 @@ import { RestaurantDetailsComponent } from './components/restaurant-details/rest
 import { RestaurantOrdersComponent } from './components/restaurant-orders/restaurant-orders.component';
 import { RestaurantAnalyticsComponent } from './components/restaurant-analytics/restaurant-analytics.component';
 import { RestaurantReportsComponent } from './components/restaurant-reports/restaurant-reports.component';
+import { BillingComponent } from './components/billing/billing.component';
+import { AdminSelectionComponent } from './components/admin-selection/admin-selection.component';
+import { AdminLoginComponent } from './components/admin-login/admin-login.component';
+import { AdminDashboardComponent } from './components/admin-dashboard/admin-dashboard.component';
 
 export const routes: Routes = [
   { path: '', component: LandingComponent },
@@ -44,6 +48,10 @@ export const routes: Routes = [
   { path: 'restaurants', component: RestaurantListComponent },
   { path: 'items', component: ItemsListComponent },
   { path: 'cart', component: CartComponent },
+  { path: 'billing/:orderId', component: BillingComponent },
   { path: 'orders', component: OrderHistoryComponent },
+  { path: 'admin', component: AdminSelectionComponent },
+  { path: 'admin/login', component: AdminLoginComponent },
+  { path: 'admin/dashboard', component: AdminDashboardComponent },
   { path: '**', redirectTo: '' }
 ];

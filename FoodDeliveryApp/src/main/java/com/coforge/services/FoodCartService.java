@@ -32,6 +32,7 @@ public class FoodCartService implements FoodCartServiceInterface {
 
         // Create a new Item for the cart with the fetched details
         Item cartItem = new Item();
+        cartItem.setItemId(null); // Ensure new ID is generated
         cartItem.setItemName(restaurantItem.getItemName());
         cartItem.setCategory(restaurantItem.getCategory());
         cartItem.setQuantity(cartDto.getQuantity());

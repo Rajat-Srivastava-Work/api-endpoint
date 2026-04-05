@@ -7,15 +7,19 @@ import { LoginDTO, AuthResponse } from '../models/auth.model';
   providedIn: 'root'
 })
 export class AuthService {
-  private apiUrl = 'http://localhost:8080/api/auth';
+  private apiUrl = 'http://localhost:8080/auth';
 
   constructor(private http: HttpClient) { }
 
-  login(loginDto: LoginDTO): Observable<AuthResponse> {
-    return this.http.post<AuthResponse>(`${this.apiUrl}/login`, loginDto);
+  loginCustomer(loginDto: LoginDTO): Observable<AuthResponse> {
+    return this.http.post<AuthResponse>(`${this.apiUrl}/login/customer`, loginDto);
   }
 
-  register(user: any): Observable<any> {
-    return this.http.post<any>(`${this.apiUrl}/register`, user);
+  loginAdmin(loginDto: LoginDTO): Observable<any> {
+    return this.http.post<any>(`${this.apiUrl}/login/admin`, loginDto);
+  }
+
+  registerCustomer(customer: any): Observable<any> {
+    return this.http.post<any>(`${this.apiUrl}/register/customer`, customer);
   }
 }
