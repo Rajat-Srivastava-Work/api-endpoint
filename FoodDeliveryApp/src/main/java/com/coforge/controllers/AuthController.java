@@ -1,6 +1,7 @@
 package com.coforge.controllers;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -10,10 +11,12 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.coforge.dtos.LoginDTO;
 import com.coforge.dtos.RestaurantLoginDTO;
+import com.coforge.dtos.SendOtpRequestDto;
 import com.coforge.entities.Customer;
 import com.coforge.entities.Restaurants;
 import com.coforge.repository.CustomerRepository;
 import com.coforge.services.AuthService;
+import com.coforge.services.EmailService;
 
 import jakarta.validation.Valid;
 import java.util.Map;
@@ -25,6 +28,9 @@ public class AuthController {
 	
 	@Autowired
 	private AuthService service;
+	
+	@Autowired
+	private EmailService emailService;
 
 	@Autowired
 	private CustomerRepository customerRepository;
@@ -62,5 +68,11 @@ public class AuthController {
 	public ResponseEntity<Object> loginAdmin(@RequestBody LoginDTO loginDto) {
 		String token = service.loginAdmin(loginDto);
 		return ResponseEntity.ok(Map.of("token", token, "admin", loginDto.getEmail()));
+	}
+	
+	@PostMapping("/customer/send-otp")
+	public ResponseEntity<Map<String,String>> login(@RequestBody SendOtpRequestDto otpRequestDto){
+		String otp=emailService.sendOtp(otpRequestDto.getEmail());
+		return new ResponseEntity<>(Map.of("Message","Otp Sent","otp",otp),HttpStatus.OK);
 	}
 }
