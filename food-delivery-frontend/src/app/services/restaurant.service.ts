@@ -20,6 +20,10 @@ export class RestaurantService {
     return this.http.get<RestaurantViewDto>(`${this.apiUrl}/view/${id}`);
   }
 
+  getRestaurantByEmail(email: string): Observable<RestaurantViewDto> {
+    return this.http.get<RestaurantViewDto>(`${this.apiUrl}/email/${encodeURIComponent(email)}`);
+  }
+
   getRestaurantsByCity(city: string): Observable<RestaurantViewDto[]> {
     return this.http.get<RestaurantViewDto[]>(`${this.apiUrl}/city/${city}`);
   }

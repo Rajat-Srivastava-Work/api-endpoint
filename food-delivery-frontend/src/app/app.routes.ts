@@ -12,6 +12,15 @@ import { RestaurantRegistrationComponent } from './components/restaurant-registr
 import { RestaurantLoginComponent } from './components/restaurant-login/restaurant-login.component';
 import { CustomerDashboardComponent } from './components/customer-dashboard/customer-dashboard.component';
 import { RestaurantDashboardComponent } from './components/restaurant-dashboard/restaurant-dashboard.component';
+import { RestaurantAddItemComponent } from './components/restaurant-add-item/restaurant-add-item.component';
+import { RestaurantManageItemsComponent } from './components/restaurant-manage-items/restaurant-manage-items.component';
+import { RestaurantEditItemComponent } from './components/restaurant-edit-item/restaurant-edit-item.component';
+import { RestaurantViewItemsComponent } from './components/restaurant-view-items/restaurant-view-items.component';
+import { RestaurantProfileComponent } from './components/restaurant-profile/restaurant-profile.component';
+import { RestaurantDetailsComponent } from './components/restaurant-details/restaurant-details.component';
+import { RestaurantOrdersComponent } from './components/restaurant-orders/restaurant-orders.component';
+import { RestaurantAnalyticsComponent } from './components/restaurant-analytics/restaurant-analytics.component';
+import { RestaurantReportsComponent } from './components/restaurant-reports/restaurant-reports.component';
 
 export const routes: Routes = [
   { path: '', component: LandingComponent },
@@ -23,6 +32,15 @@ export const routes: Routes = [
   { path: 'restaurant/register', component: RestaurantRegistrationComponent },
   { path: 'restaurant/login', component: RestaurantLoginComponent },
   { path: 'restaurant/dashboard', component: RestaurantDashboardComponent },
+  { path: 'restaurant/add-item', component: RestaurantAddItemComponent },
+  { path: 'restaurant/manage-items', component: RestaurantManageItemsComponent },
+  { path: 'restaurant/edit-item/:id', component: RestaurantEditItemComponent },
+  { path: 'restaurant/view-items', component: RestaurantViewItemsComponent },
+  { path: 'restaurant/profile', component: RestaurantProfileComponent },
+  { path: 'restaurant/details', component: RestaurantDetailsComponent },
+  { path: 'restaurant/orders', component: RestaurantOrdersComponent },
+  { path: 'restaurant/analytics', component: RestaurantAnalyticsComponent },
+  { path: 'restaurant/reports', component: RestaurantReportsComponent },
   { path: 'restaurants', component: RestaurantListComponent },
   { path: 'items', component: ItemsListComponent },
   { path: 'cart', component: CartComponent },

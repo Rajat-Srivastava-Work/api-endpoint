@@ -14,7 +14,8 @@ import jakarta.validation.ConstraintViolationException;
 public class GlobalExceptionHandler {
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
-    public ResponseEntity<String> handleValidationException() {
+    public ResponseEntity<String> handleValidationException(MethodArgumentNotValidException e) {
+    	System.out.println(e);
         return ResponseEntity
                 .status(HttpStatus.BAD_REQUEST)
                 .body("Validation failed");
@@ -26,21 +27,24 @@ public class GlobalExceptionHandler {
             MissingServletRequestParameterException.class,
             MethodArgumentTypeMismatchException.class
     })
-    public ResponseEntity<String> handleBadRequest() {
+    public ResponseEntity<String> handleBadRequest(Exception e) {
+    	System.out.println(e);
         return ResponseEntity
                 .status(HttpStatus.BAD_REQUEST)
                 .body("Bad request");
     }
 
     @ExceptionHandler(RuntimeException.class)
-    public ResponseEntity<String> handleRuntimeException() {
+    public ResponseEntity<String> handleRuntimeException(RuntimeException e) {
+    	System.out.println(e);
         return ResponseEntity
                 .status(HttpStatus.BAD_REQUEST)
                 .body("Something went wrong");
     }
 
     @ExceptionHandler(Exception.class)
-    public ResponseEntity<String> handleGenericException() {
+    public ResponseEntity<String> handleGenericException(Exception e) {
+    	System.out.println(e);
         return ResponseEntity
                 .status(HttpStatus.INTERNAL_SERVER_ERROR)
                 .body("Internal server error");

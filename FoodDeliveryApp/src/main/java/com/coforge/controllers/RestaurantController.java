@@ -76,7 +76,10 @@ public class RestaurantController {
     public List<Item> getItemsByName(@PathVariable String itemName) {
         return itemService.searchItemsByName(itemName);
     }
-
+    @GetMapping("/email/{email}")
+    public RestaurantViewDto getRestaurantByEmail(@PathVariable String email) {
+        return restaurantService.getRestaurantByEmail(email);
+    }
     @GetMapping("/city/{city}")
     public List<RestaurantViewDto> getRestaurantsByCity(@PathVariable String city) {
         return restaurantService.getRestaurantByCity(city);

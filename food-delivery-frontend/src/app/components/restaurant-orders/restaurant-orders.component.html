@@ -1,0 +1,144 @@
+<div class="container mt-5">
+  <div class="row">
+    <div class="col-12">
+      <div class="card shadow-sm">
+        <div class="card-header bg-success text-white d-flex justify-content-between align-items-center">
+          <h3 class="mb-0">
+            <i class="fas fa-list me-2"></i>Order Management
+          </h3>
+          <div class="d-flex gap-2">
+            <select
+              class="form-select form-select-sm"
+              [(ngModel)]="selectedStatus"
+              style="width: auto;">
+              <option value="all">All Orders</option>
+              <option *ngFor="let status of orderStatuses" [value]="status">{{ status }}</option>
+            </select>
+          </div>
+        </div>
+        <div class="card-body">
+          <!-- Error Message -->
+          <div *ngIf="errorMessage" class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="fas fa-exclamation-triangle me-2"></i>{{ errorMessage }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+          </div>
+
+          <!-- Summary Cards -->
+          <div class="row mb-4" *ngIf="!isLoading && orders.length > 0">
+            <div class="col-md-3">
+              <div class="card bg-primary text-white">
+                <div class="card-body text-center">
+                  <h5 class="card-title">{{ orders.length }}</h5>
+                  <p class="card-text">Total Orders</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="card bg-warning text-white">
+                <div class="card-body text-center">
+                  <h5 class="card-title">{{ getPendingOrdersCount() }}</h5>
+                  <p class="card-text">Pending Orders</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="card bg-success text-white">
+                <div class="card-body text-center">
+                  <h5 class="card-title">₹{{ getTotalRevenue() }}</h5>
+                  <p class="card-text">Total Revenue</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="card bg-info text-white">
+                <div class="card-body text-center">
+                  <h5 class="card-title">{{ getCompletedOrdersCount() }}</h5>
+                  <p class="card-text">Completed Orders</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Loading Spinner -->
+          <div *ngIf="isLoading" class="text-center py-4">
+            <div class="spinner-border text-primary" role="status">
+              <span class="visually-hidden">Loading...</span>
+            </div>
+            <p class="mt-2">Loading orders...</p>
+          </div>
+
+          <!-- Orders Table -->
+          <div *ngIf="!isLoading" class="table-responsive">
+            <table class="table table-striped table-hover" *ngIf="getFilteredOrders().length > 0; else noOrders">
+              <thead class="table-dark">
+                <tr>
+                  <th>Order ID</th>
+                  <th>Customer ID</th>
+                  <th>Amount</th>
+                  <th>Status</th>
+                  <th>Order Date</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let order of getFilteredOrders()">
+                  <td>#{{ order.orderId }}</td>
+                  <td>{{ order.customerId }}</td>
+                  <td>₹{{ order.totalAmount }}</td>
+                  <td>
+                    <span class="badge" [class]="getStatusBadgeClass(order.status)">
+                      {{ order.status }}
+                    </span>
+                  </td>
+                  <td>{{ order.orderDate | date:'short' }}</td>
+                  <td>
+                    <div class="btn-group btn-group-sm" role="group">
+                      <button
+                        *ngIf="order.status === orderStatus.PLACED"
+                        class="btn btn-outline-success btn-sm"
+                        (click)="updateOrderStatus(order, orderStatus.CONFIRMED)"
+                        title="Confirm Order">
+                        Confirm
+                      </button>
+                      <button
+                        *ngIf="order.status === orderStatus.CONFIRMED"
+                        class="btn btn-outline-primary btn-sm"
+                        (click)="updateOrderStatus(order, orderStatus.DELIVERED)"
+                        title="Mark as Delivered">
+                        Deliver
+                      </button>
+                      <button
+                        *ngIf="order.status !== orderStatus.DELIVERED && order.status !== orderStatus.CANCELLED"
+                        class="btn btn-outline-danger btn-sm"
+                        (click)="updateOrderStatus(order, orderStatus.CANCELLED)"
+                        title="Cancel Order">
+                        Cancel
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+
+            <ng-template #noOrders>
+              <div class="text-center py-5">
+                <i class="fas fa-shopping-cart fa-3x text-muted mb-3"></i>
+                <h5 class="text-muted">No orders found</h5>
+                <p class="text-muted">
+                  {{ selectedStatus === 'all' ? 'You haven\'t received any orders yet.' : `No orders with status "${selectedStatus}".` }}
+                </p>
+              </div>
+            </ng-template>
+          </div>
+
+          <!-- Back Button -->
+          <div class="text-center mt-4">
+            <a routerLink="/restaurant/dashboard" class="btn btn-secondary">
+              <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

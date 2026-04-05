@@ -1,4 +1,21 @@
 -------------------------------------------------------------------------------
 Test set: com.coforge.controllers.GlobalExceptionHandlerTest
 -------------------------------------------------------------------------------
-Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.291 s -- in com.coforge.controllers.GlobalExceptionHandlerTest
+Tests run: 2, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 3.301 s <<< FAILURE! -- in com.coforge.controllers.GlobalExceptionHandlerTest
+com.coforge.controllers.GlobalExceptionHandlerTest.shouldReturnNotFoundForMissingFood -- Time elapsed: 3.166 s <<< FAILURE!
+java.lang.AssertionError: Status expected:<404> but was:<400>
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:62)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:129)
+	at org.springframework.test.web.servlet.result.StatusResultMatchers.lambda$matcher$0(StatusResultMatchers.java:600)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:212)
+	at com.coforge.controllers.GlobalExceptionHandlerTest.shouldReturnNotFoundForMissingFood(GlobalExceptionHandlerTest.java:45)
+
+com.coforge.controllers.GlobalExceptionHandlerTest.shouldReturnBadRequestForIllegalArgumentException -- Time elapsed: 0.100 s <<< FAILURE!
+java.lang.AssertionError: No value at JSON path "$.message"
+	at org.springframework.test.util.JsonPathExpectationsHelper.evaluateJsonPath(JsonPathExpectationsHelper.java:350)
+	at org.springframework.test.util.JsonPathExpectationsHelper.assertValue(JsonPathExpectationsHelper.java:148)
+	at org.springframework.test.web.servlet.result.JsonPathResultMatchers.lambda$value$2(JsonPathResultMatchers.java:111)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:212)
+	at com.coforge.controllers.GlobalExceptionHandlerTest.shouldReturnBadRequestForIllegalArgumentException(GlobalExceptionHandlerTest.java:54)
+Caused by: com.jayway.jsonpath.PathNotFoundException: Expected to find an object with property ['message'] in path $ but found 'java.lang.String'. This is not a json object according to the JsonProvider: 'com.jayway.jsonpath.spi.json.JsonSmartJsonProvider'.
+

@@ -1,0 +1,121 @@
+<div class="container mt-5">
+  <div class="row">
+    <div class="col-12">
+      <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+          <h3 class="mb-0">
+            <i class="fas fa-edit me-2"></i>Manage Menu Items
+          </h3>
+          <a routerLink="/restaurant/add-item" class="btn btn-light btn-sm">
+            <i class="fas fa-plus me-1"></i>Add New Item
+          </a>
+        </div>
+        <div class="card-body">
+          <!-- Success/Error Messages -->
+          <div *ngIf="successMessage" class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="fas fa-check-circle me-2"></i>{{ successMessage }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+          </div>
+          <div *ngIf="errorMessage" class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="fas fa-exclamation-triangle me-2"></i>{{ errorMessage }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+          </div>
+
+          <!-- Filters -->
+          <div class="row mb-4">
+            <div class="col-md-6">
+              <input
+                type="text"
+                class="form-control"
+                placeholder="Search items..."
+                [(ngModel)]="searchTerm"
+                (input)="filterItems()">
+            </div>
+            <div class="col-md-4">
+              <select
+                class="form-select"
+                [(ngModel)]="selectedCategory"
+                (change)="filterItems()">
+                <option value="">All Categories</option>
+                <option *ngFor="let cat of categories.slice(1)" [value]="cat">{{ cat }}</option>
+              </select>
+            </div>
+            <div class="col-md-2">
+              <button
+                class="btn btn-outline-secondary w-100"
+                (click)="clearFilters()"
+                [disabled]="!searchTerm && !selectedCategory">
+                Clear
+              </button>
+            </div>
+          </div>
+
+          <!-- Loading Spinner -->
+          <div *ngIf="isLoading" class="text-center py-4">
+            <div class="spinner-border text-primary" role="status">
+              <span class="visually-hidden">Loading...</span>
+            </div>
+            <p class="mt-2">Loading menu items...</p>
+          </div>
+
+          <!-- Items Table -->
+          <div *ngIf="!isLoading" class="table-responsive">
+            <table class="table table-striped table-hover" *ngIf="filteredItems.length > 0; else noItems">
+              <thead class="table-dark">
+                <tr>
+                  <th>Item Name</th>
+                  <th>Category</th>
+                  <th>Quantity</th>
+                  <th>Cost (₹)</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let item of filteredItems">
+                  <td>{{ item.itemName }}</td>
+                  <td>
+                    <span class="badge bg-secondary">{{ item.category }}</span>
+                  </td>
+                  <td>{{ item.quantity }}</td>
+                  <td>₹{{ item.cost }}</td>
+                  <td>
+                    <button
+                      class="btn btn-sm btn-outline-primary me-2"
+                      (click)="editItem(item)"
+                      title="Edit Item">
+                      <i class="fas fa-edit"></i>
+                    </button>
+                    <button
+                      class="btn btn-sm btn-outline-danger"
+                      (click)="deleteItem(item)"
+                      title="Delete Item">
+                      <i class="fas fa-trash"></i>
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+
+            <ng-template #noItems>
+              <div class="text-center py-5">
+                <i class="fas fa-utensils fa-3x text-muted mb-3"></i>
+                <h5 class="text-muted">No menu items found</h5>
+                <p class="text-muted">Start by adding your first food item to the menu.</p>
+                <a routerLink="/restaurant/add-item" class="btn btn-primary">
+                  <i class="fas fa-plus-circle me-2"></i>Add First Item
+                </a>
+              </div>
+            </ng-template>
+          </div>
+
+          <!-- Back Button -->
+          <div class="text-center mt-4">
+            <a routerLink="/restaurant/dashboard" class="btn btn-secondary">
+              <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,95 @@
+<div class="container mt-5">
+  <div class="row">
+    <div class="col-12">
+      <div class="card shadow-sm">
+        <div class="card-header bg-secondary text-white">
+          <h3 class="mb-0">
+            <i class="fas fa-file-alt me-2"></i>Reports & Exports
+          </h3>
+        </div>
+        <div class="card-body">
+          <div class="alert alert-info">
+            <i class="fas fa-info-circle me-2"></i>
+            Generate detailed reports and export your restaurant data for analysis and record-keeping.
+          </div>
+
+          <!-- Report Types -->
+          <h4 class="mb-3">Available Reports</h4>
+          <div class="row">
+            <div class="col-md-6 col-lg-4 mb-3" *ngFor="let report of reportTypes">
+              <div class="card h-100" [class.border-success]="report.available" [class.border-secondary]="!report.available">
+                <div class="card-body text-center">
+                  <i [class]="report.icon" [class.fa-2x]="true" [class.text-success]="report.available" [class.text-secondary]="!report.available" style="margin-bottom: 15px;"></i>
+                  <h5 class="card-title">{{ report.title }}</h5>
+                  <p class="card-text text-muted">{{ report.description }}</p>
+                  <button
+                    class="btn btn-primary w-100"
+                    [class.disabled]="!report.available"
+                    (click)="report.available ? generateReport(report.id) : null">
+                    <i class="fas fa-download me-2"></i>
+                    {{ report.available ? 'Generate Report' : 'Coming Soon' }}
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Export Options -->
+          <h4 class="mb-3 mt-4">Data Export</h4>
+          <div class="row">
+            <div class="col-md-6">
+              <div class="card">
+                <div class="card-body">
+                  <h5 class="card-title">Export Menu Data</h5>
+                  <p class="card-text">Download your complete menu items data.</p>
+                  <div class="d-grid gap-2">
+                    <button class="btn btn-outline-primary" (click)="exportData('csv')">
+                      <i class="fas fa-file-csv me-2"></i>Export as CSV
+                    </button>
+                    <button class="btn btn-outline-success" (click)="exportData('excel')">
+                      <i class="fas fa-file-excel me-2"></i>Export as Excel
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="card">
+                <div class="card-body">
+                  <h5 class="card-title">Export Order Data</h5>
+                  <p class="card-text">Download your order history and analytics.</p>
+                  <div class="d-grid gap-2">
+                    <button class="btn btn-outline-primary" (click)="exportData('csv')">
+                      <i class="fas fa-file-csv me-2"></i>Export as CSV
+                    </button>
+                    <button class="btn btn-outline-success" (click)="exportData('pdf')">
+                      <i class="fas fa-file-pdf me-2"></i>Export as PDF
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Report History -->
+          <h4 class="mb-3 mt-4">Recent Reports</h4>
+          <div class="card">
+            <div class="card-body">
+              <div class="alert alert-light text-center">
+                <i class="fas fa-history fa-2x text-muted mb-2"></i>
+                <p class="mb-0">No reports generated yet. Generate your first report above.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Back Button -->
+          <div class="text-center mt-4">
+            <a routerLink="/restaurant/dashboard" class="btn btn-secondary">
+              <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

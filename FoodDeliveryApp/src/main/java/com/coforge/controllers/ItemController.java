@@ -16,6 +16,16 @@ public class ItemController {
     @Autowired
     private ItemService itemService;
 
+    @PostMapping
+    public Item createItem(@RequestBody Item item) {
+        return itemService.addItem(item);
+    }
+
+    @PostMapping("/restaurant/{restaurantId}")
+    public Item addItemToRestaurant(@PathVariable Long restaurantId, @RequestBody Item item) {
+        return itemService.addItemToRestaurant(restaurantId, item);
+    }
+
     @GetMapping
     public List<Item> getAllItems() {
         return itemService.getAllItems();
@@ -26,13 +36,12 @@ public class ItemController {
         return itemService.getItemById(id);
     }
 
-
-    @PutMapping("/update/{id}")
+    @PutMapping("/{id}")
     public Item updateItem(@PathVariable Integer id, @RequestBody Item item) {
         return itemService.updateItem(id, item);
     }
 
-    @DeleteMapping("/delete/{id}")
+    @DeleteMapping("/{id}")
     public String deleteItem(@PathVariable Integer id) {
         itemService.deleteItem(id);
         return "Item deleted successfully";

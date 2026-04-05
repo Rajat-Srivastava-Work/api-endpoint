@@ -104,6 +104,14 @@ public class RestaurantService {
                 .toList();
     }
 
+    public RestaurantViewDto getRestaurantByEmail(String email) {
+        Restaurants restaurant = restaurantRepository.findByRestaurantEmail(email);
+        if (restaurant == null) {
+            throw new RuntimeException("Restaurant not found with email: " + email);
+        }
+        return mapToViewDto(restaurant);
+    }
+
     private RestaurantViewDto mapToViewDto(Restaurants restaurant) {
         return new RestaurantViewDto(
                 restaurant.getRestaurantId(),

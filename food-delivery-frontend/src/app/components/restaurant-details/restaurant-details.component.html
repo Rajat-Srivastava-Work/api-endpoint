@@ -1,0 +1,125 @@
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="card shadow-sm">
+        <div class="card-header bg-info text-white d-flex justify-content-between align-items-center">
+          <h3 class="mb-0">
+            <i class="fas fa-info-circle me-2"></i>Restaurant Details
+          </h3>
+          <a routerLink="/restaurant/profile" class="btn btn-light btn-sm">
+            <i class="fas fa-edit me-1"></i>Edit Profile
+          </a>
+        </div>
+        <div class="card-body">
+          <!-- Loading -->
+          <div *ngIf="isLoading" class="text-center py-4">
+            <div class="spinner-border text-primary" role="status">
+              <span class="visually-hidden">Loading...</span>
+            </div>
+            <p class="mt-2">Loading restaurant details...</p>
+          </div>
+
+          <!-- Error Message -->
+          <div *ngIf="errorMessage" class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="fas fa-exclamation-triangle me-2"></i>{{ errorMessage }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+          </div>
+
+          <!-- Restaurant Details -->
+          <div *ngIf="!isLoading && restaurant">
+            <div class="row">
+              <div class="col-md-8">
+                <h4 class="mb-3">{{ restaurant.restaurantName }}</h4>
+
+                <div class="mb-3">
+                  <strong><i class="fas fa-user-tie me-2"></i>Manager:</strong>
+                  {{ restaurant.managerName }}
+                </div>
+
+                <div class="mb-3">
+                  <strong><i class="fas fa-phone me-2"></i>Contact:</strong>
+                  {{ restaurant.contactNumber }}
+                </div>
+
+                <div class="mb-3">
+                  <strong><i class="fas fa-envelope me-2"></i>Email:</strong>
+                  Not available
+                </div>
+
+                <div class="mb-3">
+                  <strong><i class="fas fa-check-circle me-2"></i>Status:</strong>
+                  <span class="badge ms-2" [class]="getStatusBadgeClass(restaurant.authorizationStatus)">
+                    {{ restaurant.authorizationStatus }}
+                  </span>
+                </div>
+              </div>
+
+              <div class="col-md-4">
+                <div class="card bg-light">
+                  <div class="card-body text-center">
+                    <i class="fas fa-utensils fa-3x text-primary mb-3"></i>
+                    <h5>Restaurant ID</h5>
+                    <p class="mb-0">#{{ restaurant.restaurantId }}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Address Section -->
+            <div class="mt-4">
+              <h5 class="mb-3">
+                <i class="fas fa-map-marker-alt me-2"></i>Address
+              </h5>
+              <div class="card bg-light">
+                <div class="card-body">
+                  <div class="row">
+                    <div class="col-md-6">
+                      <p class="mb-2"><strong>Area:</strong> {{ restaurant.address.area || 'Not specified' }}</p>
+                      <p class="mb-2"><strong>City:</strong> {{ restaurant.address.city || 'Not specified' }}</p>
+                    </div>
+                    <div class="col-md-6">
+                      <p class="mb-2"><strong>State:</strong> {{ restaurant.address.state || 'Not specified' }}</p>
+                      <p class="mb-2"><strong>Country:</strong> {{ restaurant.address.country || 'Not specified' }}</p>
+                      <p class="mb-0"><strong>Pincode:</strong> {{ restaurant.address.pincode || 'Not specified' }}</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Status Information -->
+            <div class="mt-4" *ngIf="restaurant.authorizationStatus === 'PENDING'">
+              <div class="alert alert-warning">
+                <i class="fas fa-clock me-2"></i>
+                <strong>Pending Approval:</strong> Your restaurant registration is pending administrator approval.
+                You can still manage your menu items, but customers won't be able to see your restaurant until it's approved.
+              </div>
+            </div>
+
+            <div class="mt-4" *ngIf="restaurant.authorizationStatus === 'REJECTED'">
+              <div class="alert alert-danger">
+                <i class="fas fa-times-circle me-2"></i>
+                <strong>Registration Rejected:</strong> Your restaurant registration has been rejected.
+                Please contact support for more information.
+              </div>
+            </div>
+
+            <div class="mt-4" *ngIf="restaurant.authorizationStatus === 'APPROVED'">
+              <div class="alert alert-success">
+                <i class="fas fa-check-circle me-2"></i>
+                <strong>Approved:</strong> Your restaurant is approved and visible to customers!
+              </div>
+            </div>
+          </div>
+
+          <!-- Back Button -->
+          <div class="text-center mt-4">
+            <a routerLink="/restaurant/dashboard" class="btn btn-secondary">
+              <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

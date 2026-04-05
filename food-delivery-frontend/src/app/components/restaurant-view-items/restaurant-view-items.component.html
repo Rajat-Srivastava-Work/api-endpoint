@@ -1,0 +1,154 @@
+<div class="container mt-5">
+  <div class="row">
+    <div class="col-12">
+      <div class="card shadow-sm">
+        <div class="card-header bg-info text-white d-flex justify-content-between align-items-center">
+          <h3 class="mb-0">
+            <i class="fas fa-eye me-2"></i>View All Menu Items
+          </h3>
+          <a routerLink="/restaurant/manage-items" class="btn btn-light btn-sm">
+            <i class="fas fa-edit me-1"></i>Manage Items
+          </a>
+        </div>
+        <div class="card-body">
+          <!-- Error Message -->
+          <div *ngIf="errorMessage" class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="fas fa-exclamation-triangle me-2"></i>{{ errorMessage }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+          </div>
+
+          <!-- Summary Cards -->
+          <div class="row mb-4" *ngIf="!isLoading && items.length > 0">
+            <div class="col-md-3">
+              <div class="card bg-primary text-white">
+                <div class="card-body text-center">
+                  <h5 class="card-title">{{ items.length }}</h5>
+                  <p class="card-text">Total Items</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="card bg-success text-white">
+                <div class="card-body text-center">
+                  <h5 class="card-title">₹{{ getTotalValue() }}</h5>
+                  <p class="card-text">Total Value</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="card bg-warning text-white">
+                <div class="card-body text-center">
+                  <h5 class="card-title">{{ getLowStockItems().length }}</h5>
+                  <p class="card-text">Low Stock (< 10)</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="card bg-secondary text-white">
+                <div class="card-body text-center">
+                  <h5 class="card-title">{{ categories.length - 1 }}</h5>
+                  <p class="card-text">Categories</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Filters -->
+          <div class="row mb-4">
+            <div class="col-md-6">
+              <input
+                type="text"
+                class="form-control"
+                placeholder="Search items..."
+                [(ngModel)]="searchTerm"
+                (input)="filterItems()">
+            </div>
+            <div class="col-md-4">
+              <select
+                class="form-select"
+                [(ngModel)]="selectedCategory"
+                (change)="filterItems()">
+                <option value="">All Categories</option>
+                <option *ngFor="let cat of categories.slice(1)" [value]="cat">{{ cat }}</option>
+              </select>
+            </div>
+            <div class="col-md-2">
+              <button
+                class="btn btn-outline-secondary w-100"
+                (click)="clearFilters()"
+                [disabled]="!searchTerm && !selectedCategory">
+                Clear
+              </button>
+            </div>
+          </div>
+
+          <!-- Loading Spinner -->
+          <div *ngIf="isLoading" class="text-center py-4">
+            <div class="spinner-border text-primary" role="status">
+              <span class="visually-hidden">Loading...</span>
+            </div>
+            <p class="mt-2">Loading menu items...</p>
+          </div>
+
+          <!-- Items Grid -->
+          <div *ngIf="!isLoading" class="row">
+            <div *ngFor="let item of filteredItems" class="col-md-6 col-lg-4 mb-4">
+              <div class="card h-100 border-primary">
+                <div class="card-body">
+                  <h5 class="card-title">{{ item.itemName }}</h5>
+                  <p class="card-text">
+                    <span class="badge bg-secondary me-2">{{ item.category }}</span>
+                  </p>
+                  <div class="row">
+                    <div class="col-6">
+                      <strong>Quantity:</strong><br>
+                      <span [class]="item.quantity < 10 ? 'text-danger' : 'text-success'">
+                        {{ item.quantity }}
+                      </span>
+                    </div>
+                    <div class="col-6">
+                      <strong>Cost:</strong><br>
+                      ₹{{ item.cost }}
+                    </div>
+                  </div>
+                </div>
+                <div class="card-footer bg-light">
+                  <small class="text-muted">
+                    Item ID: {{ item.itemId }}
+                  </small>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- No Items Message -->
+          <div *ngIf="!isLoading && filteredItems.length === 0 && items.length === 0" class="text-center py-5">
+            <i class="fas fa-utensils fa-3x text-muted mb-3"></i>
+            <h5 class="text-muted">No menu items found</h5>
+            <p class="text-muted">Your restaurant doesn't have any items in the menu yet.</p>
+            <a routerLink="/restaurant/add-item" class="btn btn-primary">
+              <i class="fas fa-plus-circle me-2"></i>Add Your First Item
+            </a>
+          </div>
+
+          <!-- No Filtered Results -->
+          <div *ngIf="!isLoading && filteredItems.length === 0 && items.length > 0" class="text-center py-5">
+            <i class="fas fa-search fa-3x text-muted mb-3"></i>
+            <h5 class="text-muted">No items match your search</h5>
+            <p class="text-muted">Try adjusting your search criteria.</p>
+            <button class="btn btn-secondary" (click)="clearFilters()">
+              <i class="fas fa-times me-2"></i>Clear Filters
+            </button>
+          </div>
+
+          <!-- Back Button -->
+          <div class="text-center mt-4">
+            <a routerLink="/restaurant/dashboard" class="btn btn-secondary">
+              <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
