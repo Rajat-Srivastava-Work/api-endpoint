@@ -8,3 +8,12 @@ export interface AuthResponse {
   email: string;
   customerId?: number;
 }
+
+export interface OtpRequest {
+  email: string;
+}
+
+export interface OtpResponse {
+  otp: string;
+  message: string;
+}

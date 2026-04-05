@@ -31,9 +31,29 @@ export class CustomerRegistrationComponent {
     password: ''
   };
 
+  showOtpForm:Boolean=false;
+  otp:string = "";
+
   constructor(private authService: AuthService, private router: Router) { }
 
   onSubmit(): void {
+    this.authService.sendOtp({email:this.customer.email}).subscribe((data)=>{
+      this.showOtpForm=true;
+      this.otp="";
+      localStorage.setItem("otp",data.otp);
+    })
+  }
+
+  signup(){
+    if(!this.otp || this.otp?.length<6){
+      alert("Please enter valid OTP");
+      return;
+    }
+    if(this.otp != localStorage.getItem("otp")){
+      alert("Incorrect OTP");
+      return;
+    }
+    localStorage.removeItem("otp");
     this.authService.registerCustomer(this.customer).subscribe({
       next: () => {
         alert('Customer registered successfully! Please login to continue.');
