@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.coforge.dtos.RestaurantViewDto;
+import com.coforge.entities.Customer;
 import com.coforge.entities.Item;
 import com.coforge.entities.Restaurants;
 import com.coforge.repository.ItemRepository;
@@ -134,4 +135,14 @@ public class RestaurantService {
 
         return normalized;
     }
+    public Restaurants updateRestaurantPasswordByEmail(String email, String newPwd) {
+		// TODO Auto-generated method stub
+		Restaurants r=restaurantRepository.findByRestaurantEmail(email);
+		if(r==null) {
+			throw new RuntimeException("Restaurant not found");
+		}
+		r.setPassword(newPwd);
+		restaurantRepository.save(r);
+		return r;
+	}
 }

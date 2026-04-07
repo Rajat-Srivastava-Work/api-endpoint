@@ -38,6 +38,9 @@ export class CustomerRegistrationComponent {
 
   onSubmit(): void {
     this.authService.sendOtp({email:this.customer.email}).subscribe((data)=>{
+      if(this.customer.age<0) {
+        alert('Customer age should be greater than 0');
+      }
       this.showOtpForm=true;
       this.otp="";
       localStorage.setItem("otp",data.otp);
@@ -48,7 +51,9 @@ export class CustomerRegistrationComponent {
     if(!this.otp || this.otp?.length<6){
       alert("Please enter valid OTP");
       return;
+      
     }
+
     if(this.otp != localStorage.getItem("otp")){
       alert("Incorrect OTP");
       return;

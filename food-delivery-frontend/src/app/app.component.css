@@ -1,8 +1,8 @@
 .main-content {
   min-height: calc(100vh - 76px); /* Adjust for navbar height */
-  background: rgba(255, 255, 255, 0.02);
-  backdrop-filter: blur(5px);
-  -webkit-backdrop-filter: blur(5px);
+  background: rgba(7, 12, 24, 0.60);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   border-radius: 0;
   border: none;
   box-shadow: none;

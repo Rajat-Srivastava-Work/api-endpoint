@@ -21,7 +21,7 @@
         <p><strong>Tax:</strong> ${{ bill.tax }}</p>
         <p><strong>Final Amount:</strong> ${{ bill.finalAmount }}</p>
         <p><strong>Payment Status:</strong>
-          <span [class]="'badge ' + (bill.paymentStatus === 'PAID' ? 'bg-success' : 'bg-warning')">
+          <span [class]="'badge ' + (bill.paymentStatus === 'PAID' ? 'bg-success' : 'bg-secondary')">
             {{ bill.paymentStatus }}
           </span>
         </p>
@@ -51,3 +51,4 @@
     </div>
   </div>
 </div>
+

@@ -70,4 +70,26 @@ public class AuthService {
         restaurant.setAuthorizationStatus("PENDING");
         return restaurantRepository.save(restaurant);
     }
+    
+	public String updateCustomerPasswordByEmail(String email, String newPwd) {
+		// TODO Auto-generated method stub
+		Customer c=customerRepository.findByEmail(email);
+		if(c==null) {
+			throw new RuntimeException("Customer not found");
+		}
+		c.setPassword(newPwd);
+		customerRepository.save(c);
+		return jwtUtil.generateToken(c.getEmail(), "CUSTOMER");
+	}
+	
+	public String updateRestaurantPasswordByEmail(String email, String newPwd) {
+		// TODO Auto-generated method stub
+		Restaurants r=restaurantRepository.findByRestaurantEmail(email);
+		if(r==null) {
+			throw new RuntimeException("Restaurant not found");
+		}
+		r.setPassword(newPwd);
+		restaurantRepository.save(r);
+		return jwtUtil.generateToken(r.getRestaurantEmail(), "RESTAURANT");
+	}
 }

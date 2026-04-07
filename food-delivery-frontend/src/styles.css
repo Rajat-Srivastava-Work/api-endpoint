@@ -1,52 +1,62 @@
 ﻿/* QuickBite Color Scheme and Theme */
 :root {
-  --quickbite-red: #cb202d;
-  --quickbite-orange: #ff7e8b;
-  --quickbite-light-red: #ff4757;
-  --quickbite-dark-red: #b8141f;
-  --quickbite-yellow: #ffc700;
-  --quickbite-green: #06c167;
-  --quickbite-gray: #f8f9fa;
-  --quickbite-dark-gray: #2d3436;
-  --quickbite-text-dark: #000000;
-  --quickbite-text-light: #2d3436;
-  --glass-bg: rgba(255, 255, 255, 0.95);
-  --glass-border: rgba(203, 32, 45, 0.1);
+  --quickbite-red: #ff4d6d;
+  --quickbite-orange: #ff7e8f;
+  --quickbite-light-red: #ff99a8;
+  --quickbite-dark-red: #d02b44;
+  --quickbite-yellow: #ffc668;
+  --quickbite-green: #18d086;
+  --quickbite-gray: #1f2937;
+  --quickbite-dark-gray: #0c1323;
+  --quickbite-text-dark: #e5ecff;
+  --quickbite-text-light: #e5ecff;
+  --quickbite-text-muted: #8fa0c1;
+  --quickbite-text-secondary: #b3b8d3;
+  --glass-bg: rgba(7, 12, 24, 0.78);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --surface-bg: rgba(15, 23, 42, 0.95);
+  --surface-bg-soft: rgba(15, 23, 42, 0.8);
+  --shadow-color: rgba(0, 0, 0, 0.45);
 }
 
 /* Global QuickBite Theme */
 body {
-  background: linear-gradient(135deg, #fff5f5 0%, #fed7d7 50%, #feb2b2 100%);
+  background: radial-gradient(circle at top left, rgba(255, 77, 109, 0.14), transparent 24%),
+              radial-gradient(circle at 80% 10%, rgba(71, 123, 255, 0.08), transparent 22%),
+              linear-gradient(180deg, #07101f 0%, #05080f 55%, #030408 100%);
   min-height: 100vh;
   position: relative;
+  color: var(--quickbite-text-light);
   font-family: 'Poppins', sans-serif;
 }
 
 body::before {
   content: '';
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
+  inset: 0;
   background:
-    radial-gradient(circle at 20% 80%, rgba(203, 32, 45, 0.08) 0%, transparent 50%),
-    radial-gradient(circle at 80% 20%, rgba(255, 126, 139, 0.08) 0%, transparent 50%),
-    radial-gradient(circle at 40% 40%, rgba(6, 193, 103, 0.08) 0%, transparent 50%);
+    radial-gradient(circle at 20% 20%, rgba(255, 77, 109, 0.12) 0%, transparent 30%),
+    radial-gradient(circle at 80% 60%, rgba(102, 126, 234, 0.1) 0%, transparent 28%);
   pointer-events: none;
   z-index: -1;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+img, svg, video {
+  max-width: 100%;
 }
 
 /* QuickBite Glass Morphism */
 .glass-morphism {
   background: var(--glass-bg);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
   border: 1px solid var(--glass-border);
-  border-radius: 16px;
-  box-shadow:
-    0 8px 32px rgba(203, 32, 45, 0.1),
-    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  border-radius: 24px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
   position: relative;
   overflow: hidden;
 }
@@ -54,45 +64,43 @@ body::before {
 .glass-morphism::before {
   content: '';
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 4px;
-  background: linear-gradient(90deg, var(--quickbite-red), var(--quickbite-orange), var(--quickbite-yellow));
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255, 77, 109, 0.18), rgba(255, 139, 158, 0.1), transparent 60%);
+  opacity: 0.65;
+  pointer-events: none;
 }
 
 /* QuickBite Card Styles */
 .card {
-  background: white;
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(203, 32, 45, 0.08);
-  border-radius: 16px;
+  background: rgba(10, 16, 30, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
   box-shadow:
-    0 4px 20px rgba(203, 32, 45, 0.08),
-    0 2px 10px rgba(0, 0, 0, 0.05);
+    0 10px 35px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.03);
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   overflow: hidden;
+  color: var(--quickbite-text-light);
 }
 
 .card:hover {
-  transform: translateY(-8px) scale(1.02);
+  transform: translateY(-6px);
   box-shadow:
-    0 20px 40px rgba(203, 32, 45, 0.15),
-    0 8px 20px rgba(0, 0, 0, 0.1);
-  border-color: var(--quickbite-red);
+    0 20px 50px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 77, 109, 0.2);
 }
 
 .card-header {
-  background: linear-gradient(135deg, var(--quickbite-red), var(--quickbite-orange));
+  background: linear-gradient(135deg, rgba(255, 77, 109, 0.95), rgba(255, 126, 139, 0.9));
   color: white;
   border-bottom: none;
-  border-radius: 16px 16px 0 0 !important;
+  border-radius: 20px 20px 0 0 !important;
   padding: 1.5rem;
 }
 
 .card-body {
-  background: white;
+  background: rgba(10, 16, 30, 0.92);
   padding: 1.5rem;
 }
 
@@ -116,7 +124,7 @@ body::before {
   left: -100%;
   width: 100%;
   height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
   transition: left 0.5s ease;
 }
 
@@ -126,14 +134,14 @@ body::before {
 
 .btn-zomato:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(203, 32, 45, 0.3);
+  box-shadow: 0 12px 30px rgba(255, 77, 109, 0.25);
   background: linear-gradient(135deg, var(--quickbite-dark-red), var(--quickbite-red));
 }
 
 .btn-outline-zomato {
   background: transparent;
-  border: 2px solid var(--quickbite-red);
-  color: var(--quickbite-red);
+  border: 2px solid rgba(255, 77, 109, 0.55);
+  color: var(--quickbite-text-light);
   font-weight: 600;
   padding: 10px 22px;
   border-radius: 25px;
@@ -141,79 +149,90 @@ body::before {
 }
 
 .btn-outline-zomato:hover {
-  background: var(--quickbite-red);
+  background: rgba(255, 77, 109, 0.14);
   color: white;
   transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(203, 32, 45, 0.2);
+  box-shadow: 0 10px 28px rgba(255, 77, 109, 0.2);
 }
 
 /* QuickBite Form Controls */
 .form-control {
-  background: white;
-  border: 2px solid #e9ecef;
-  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
   padding: 12px 16px;
   font-size: 16px;
   transition: all 0.3s ease;
+  color: var(--quickbite-text-light);
 }
 
 .form-control:focus {
-  border-color: var(--quickbite-red);
-  box-shadow: 0 0 0 3px rgba(203, 32, 45, 0.1);
-  background: white;
+  border-color: rgba(255, 77, 109, 0.8);
+  box-shadow: 0 0 0 3px rgba(255, 77, 109, 0.14);
+  background: rgba(15, 23, 42, 1);
+  outline: none;
 }
 
 .form-control::placeholder {
-  color: var(--quickbite-text-light);
+  color: var(--quickbite-text-muted);
 }
 
 /* QuickBite Navigation */
 .navbar {
-  background: white !important;
+  background: rgba(7, 12, 24, 0.94) !important;
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  border-bottom: 1px solid rgba(203, 32, 45, 0.1);
-  box-shadow: 0 2px 20px rgba(203, 32, 45, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.30);
   padding: 1rem 0;
 }
 
 .navbar-brand {
-  color: var(--quickbite-red) !important;
+  color: #fff !important;
   font-weight: 700;
   font-size: 1.5rem;
 }
 
 .navbar-nav .nav-link {
-  color: var(--quickbite-text-dark) !important;
+  color: rgba(255, 255, 255, 0.88) !important;
   font-weight: 500;
   transition: all 0.3s ease;
   padding: 0.5rem 1rem;
 }
 
 .navbar-nav .nav-link:hover {
-  color: var(--quickbite-red) !important;
+  color: var(--quickbite-orange) !important;
   transform: translateY(-1px);
 }
 
-/* QuickBite Restaurant Cards */
-.restaurant-card {
-  background: white;
-  border-radius: 16px;
-  overflow: hidden;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  border: 1px solid rgba(203, 32, 45, 0.05);
-  cursor: pointer;
+.navbar-dark .navbar-toggler-icon {
+  filter: invert(1);
 }
 
-.restaurant-card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 20px 40px rgba(203, 32, 45, 0.15);
+.restaurant-card,
+.food-item-card,
+.action-card-zomato,
+.mini-card-zomato,
+.zomato-hero-card {
+  background: rgba(10, 16, 30, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
 }
 
-.restaurant-image {
+.restaurant-card:hover,
+.food-item-card:hover,
+.action-card-zomato:hover,
+.mini-card-zomato:hover,
+.zomato-hero-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.42);
+  border-color: rgba(255, 77, 109, 0.2);
+}
+
+.restaurant-image,
+.food-image {
   height: 200px;
-  background: linear-gradient(45deg, #f8f9fa, #e9ecef);
+  background: linear-gradient(135deg, rgba(10, 16, 30, 0.95), rgba(21, 32, 52, 0.95));
   display: flex;
   align-items: center;
   justify-content: center;
@@ -221,129 +240,57 @@ body::before {
   overflow: hidden;
 }
 
-.restaurant-image::before {
+.restaurant-image::before,
+.food-image::before {
   content: '🍽️';
   font-size: 4rem;
-  opacity: 0.3;
+  opacity: 0.18;
 }
 
-.restaurant-content {
+.restaurant-content,
+.food-content {
   padding: 1.5rem;
 }
 
-.restaurant-name {
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: var(--quickbite-text-dark);
-  margin-bottom: 0.5rem;
+.restaurant-name,
+.food-name {
+  color: var(--quickbite-text-light);
 }
 
-.restaurant-meta {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  margin-bottom: 1rem;
-  font-size: 0.9rem;
-  color: var(--quickbite-text-light);
+.restaurant-meta,
+.food-description {
+  color: var(--quickbite-text-muted);
 }
 
 .rating {
   background: var(--quickbite-green);
   color: white;
-  padding: 2px 8px;
-  border-radius: 4px;
+  padding: 4px 10px;
+  border-radius: 999px;
   font-weight: 600;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 4px;
 }
 
-.delivery-time {
-  color: var(--quickbite-text-light);
-}
-
-.restaurant-cuisine {
-  color: var(--quickbite-text-light);
-  font-size: 0.85rem;
-}
-
-/* QuickBite Food Item Cards */
-.food-item-card {
-  background: white;
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-  transition: all 0.3s ease;
-  border: 1px solid rgba(203, 32, 45, 0.05);
-}
-
-.food-item-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 25px rgba(203, 32, 45, 0.1);
-}
-
-.food-image {
-  height: 150px;
-  background: linear-gradient(45deg, #f8f9fa, #e9ecef);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-}
-
-.food-image::before {
-  content: '🍕';
-  font-size: 3rem;
-  opacity: 0.4;
-}
-
-.food-content {
-  padding: 1rem;
-}
-
-.food-name {
-  font-weight: 600;
-  color: var(--quickbite-text-dark);
-  margin-bottom: 0.5rem;
-}
-
-.food-price {
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: var(--quickbite-red);
-  margin-bottom: 0.5rem;
-}
-
-.food-description {
-  color: var(--quickbite-text-light);
-  font-size: 0.9rem;
-  margin-bottom: 1rem;
-}
-
-/* QuickBite Badges and Tags */
-.badge-zomato {
-  background: var(--quickbite-red);
-  color: white;
-  border-radius: 20px;
-  padding: 4px 12px;
-  font-size: 0.75rem;
-  font-weight: 600;
-}
-
-.badge-veg {
-  background: var(--quickbite-green);
-}
-
+.delivery-time,
+.restaurant-cuisine,
+.badge-zomato,
+.badge-veg,
 .badge-non-veg {
-  background: var(--quickbite-red);
+  color: var(--quickbite-text-light);
 }
+.badge-zomato { background: var(--quickbite-red); }
+.badge-veg { background: var(--quickbite-green); }
+.badge-non-veg { background: var(--quickbite-red); }
 
 /* QuickBite Footer */
 .footer-zomato {
-  background: var(--quickbite-dark-gray);
-  color: white;
+  background: #070b16;
+  color: var(--quickbite-text-light);
   padding: 3rem 0 1rem;
   margin-top: 4rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .footer-brand {
@@ -353,23 +300,14 @@ body::before {
   margin-bottom: 1rem;
 }
 
-.footer-links {
-  list-style: none;
-  padding: 0;
-}
-
-.footer-links li {
-  margin-bottom: 0.5rem;
-}
-
 .footer-links a {
-  color: #adb5bd;
+  color: var(--quickbite-text-muted);
   text-decoration: none;
   transition: all 0.3s ease;
 }
 
 .footer-links a:hover {
-  color: var(--quickbite-red);
+  color: var(--quickbite-orange);
 }
 
 .social-links a {
@@ -380,7 +318,7 @@ body::before {
 }
 
 .social-links a:hover {
-  color: var(--quickbite-red);
+  color: var(--quickbite-orange);
   transform: translateY(-2px);
 }
 
@@ -395,14 +333,8 @@ body::before {
 }
 
 @keyframes slideInUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 .slide-in-up {
@@ -411,19 +343,9 @@ body::before {
 
 /* Responsive Design */
 @media (max-width: 768px) {
-  .restaurant-meta {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.5rem;
-  }
-
-  .search-container {
-    margin: 1rem;
-  }
-
-  .navbar-brand {
-    font-size: 1.25rem;
-  }
+  .restaurant-meta { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+  .search-container { margin: 1rem; }
+  .navbar-brand { font-size: 1.25rem; }
 }
 
 /* QuickBite Search Container */
@@ -435,22 +357,23 @@ body::before {
 .search-input {
   width: 100%;
   height: 48px;
-  border: 2px solid #e9ecef;
+  border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 12px;
   padding: 0 50px 0 16px;
   font-size: 16px;
   transition: all 0.3s ease;
-  background: white;
+  background: rgba(15, 23, 42, 0.96);
+  color: var(--quickbite-text-light);
 }
 
 .search-input:focus {
-  border-color: var(--quickbite-red);
-  box-shadow: 0 0 0 3px rgba(203, 32, 45, 0.1);
+  border-color: rgba(255, 77, 109, 0.9);
+  box-shadow: 0 0 0 3px rgba(255, 77, 109, 0.14);
   outline: none;
 }
 
 .search-input::placeholder {
-  color: var(--quickbite-text-light);
+  color: var(--quickbite-text-muted);
 }
 
 .search-btn {
@@ -461,9 +384,9 @@ body::before {
   background: var(--quickbite-red);
   color: white;
   border: none;
-  border-radius: 8px;
-  width: 32px;
-  height: 32px;
+  border-radius: 10px;
+  width: 36px;
+  height: 36px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -478,10 +401,10 @@ body::before {
 
 /* QuickBite Hero Card */
 .zomato-hero-card {
-  background: linear-gradient(135deg, white 0%, #f8f9fa 100%);
+  background: linear-gradient(135deg, rgba(10, 16, 30, 0.96), rgba(20, 34, 59, 0.96));
   border: none;
   border-radius: 20px;
-  box-shadow: 0 10px 30px rgba(203, 32, 45, 0.1);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
   overflow: hidden;
   position: relative;
 }
@@ -498,44 +421,43 @@ body::before {
 
 /* QuickBite Action Cards */
 .action-card-zomato {
-  background: white;
-  border: 1px solid rgba(203, 32, 45, 0.08);
+  background: rgba(10, 16, 30, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 16px;
-  box-shadow: 0 4px 20px rgba(203, 32, 45, 0.08);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   overflow: hidden;
 }
 
 .action-card-zomato:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 20px 40px rgba(203, 32, 45, 0.15);
-  border-color: var(--quickbite-red);
+  transform: translateY(-6px);
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.42);
+  border-color: rgba(255, 77, 109, 0.2);
 }
 
 .action-card-zomato .card-body {
   padding: 2rem 1.5rem;
 }
 
-/* QuickBite Mini Cards */
 .mini-card-zomato {
-  background: white;
-  border: 1px solid rgba(203, 32, 45, 0.05);
+  background: rgba(10, 16, 30, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 12px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.18);
   transition: all 0.3s ease;
 }
 
 .mini-card-zomato:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(203, 32, 45, 0.1);
-  border-color: var(--quickbite-red);
+  transform: translateY(-4px);
+  box-shadow: 0 16px 35px rgba(0, 0, 0, 0.35);
+  border-color: rgba(255, 77, 109, 0.2);
 }
 
 .mini-icon {
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: rgba(203, 32, 45, 0.1);
+  background: rgba(255, 77, 109, 0.12);
   display: flex;
   align-items: center;
   justify-content: center;

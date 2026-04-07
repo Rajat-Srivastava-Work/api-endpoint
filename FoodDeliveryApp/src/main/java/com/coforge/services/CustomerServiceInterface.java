@@ -11,4 +11,5 @@ public interface CustomerServiceInterface {
 	  public CustomerViewDto getCustomerById(long id);
 	  public Customer updateCustomer(Customer customer, long id);
 	  public void deleteCustomer(long id);
+	  public Customer updateCustomerPasswordByEmail(String email, String newPwd);
 }

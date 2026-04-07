@@ -16,7 +16,11 @@ public class RestaurantDto {
 	private String managerName;
 	
 	@NotBlank(message = "Contact number cannot be blank")
-	@Pattern(regexp = "^[0-9]{10}$", message = "Contact number must be 10 digits")
+	@Pattern(
+			regexp = "^[6-9][0-9]{9}$",
+			message = "Contact number must start with 6, 7, 8, or 9 and contain exactly 10 digits"
+			)
+ 
 	private String contactNumber;
 	
 	private Address address;
@@ -26,6 +30,10 @@ public class RestaurantDto {
 	private String restaurantEmail;
 	
 	@NotBlank(message = "Password cannot be blank")
+	@Pattern(
+		       regexp = "^(?=.*[A-Z])(?=.*\\d)(?=.*[@$!%*?&]).+$",
+		       message = "Password must contain at least 1 uppercase letter, 1 digit, and 1 special character"
+    )
 	private String password;
 	
 	public long getRestaurantId() {
@@ -65,6 +73,7 @@ public class RestaurantDto {
 		this.address = address;
 	}
 	public String getRestaurantEmail() {
+		
 		return restaurantEmail;
 	}
 	public void setRestaurantEmail(String restaurantEmail) {

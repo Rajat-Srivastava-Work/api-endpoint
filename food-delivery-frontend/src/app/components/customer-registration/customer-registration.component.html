@@ -21,7 +21,8 @@
             </div>
             <div class="mb-3">
               <label for="mobileNumber" class="form-label">Mobile Number</label>
-              <input type="text" class="form-control" id="mobileNumber" [(ngModel)]="customer.mobileNumber" name="mobileNumber" required>
+              <input type="text" class="form-control" id="mobileNumber" [(ngModel)]="customer.mobileNumber" name="mobileNumber"
+              pattern="^[6-9][0-9]{9}$" title="Enter valid mobile number" required>
             </div>
             <div class="mb-3">
               <label for="email" class="form-label">Email</label>
@@ -29,12 +30,13 @@
             </div>
             <div class="mb-3">
               <label for="password" class="form-label">Password</label>
-              <input type="password" class="form-control" id="password" [(ngModel)]="customer.password" name="password" required>
+              <input type="password" class="form-control" id="password" [(ngModel)]="customer.password" name="password" 
+              pattern="^(?=.*[A-Z])(?=.*\\d)(?=.*[@$!%*?&]).+$" title="Please enter a valid password" required>
             </div>
             <h5>Address</h5>
             <div class="mb-3">
               <label for="area" class="form-label">Area</label>
-              <input type="text" class="form-control" id="area" [(ngModel)]="customer.address.area" name="area">
+              <input type="text" class="form-control" id="area" [(ngModel)]="customer.address.area" name="area" required>
             </div>
             <div class="mb-3">
               <label for="city" class="form-label">City</label>
@@ -42,15 +44,16 @@
             </div>
             <div class="mb-3">
               <label for="state" class="form-label">State</label>
-              <input type="text" class="form-control" id="state" [(ngModel)]="customer.address.state" name="state">
+              <input type="text" class="form-control" id="state" [(ngModel)]="customer.address.state" name="state" required>
             </div>
             <div class="mb-3">
               <label for="country" class="form-label">Country</label>
-              <input type="text" class="form-control" id="country" [(ngModel)]="customer.address.country" name="country">
+              <input type="text" class="form-control" id="country" [(ngModel)]="customer.address.country" name="country" required>
             </div>
             <div class="mb-3">
               <label for="pincode" class="form-label">Pincode</label>
-              <input type="text" class="form-control" id="pincode" [(ngModel)]="customer.address.pincode" name="pincode">
+              <input type="text" class="form-control" id="pincode" [(ngModel)]="customer.address.pincode" name="pincode"
+              pattern="^[1-9][0-9]{5}$" title="Please enter a valid 6 digit pincode" required>
             </div>
             <button type="submit" class="btn btn-primary">Register</button>
           </form>

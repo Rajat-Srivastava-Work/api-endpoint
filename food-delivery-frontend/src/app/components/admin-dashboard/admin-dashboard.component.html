@@ -5,7 +5,7 @@
       <div class="col-12">
         <div class="card zomato-hero-card">
           <div class="card-body text-center py-5">
-            <h1 class="display-4 fw-bold mb-3" style="color: var(--quickbite-text-dark);">
+            <h1 class="display-4 fw-bold mb-3" style="color: var(--quickbite-text-light);">
               🔧 Admin Dashboard
             </h1>
             <p class="lead mb-4" style="color: var(--quickbite-text-light); font-size: 1.2rem;">
@@ -76,7 +76,7 @@
                     <td>{{ restaurant.managerName }}</td>
                     <td>{{ restaurant.contactNumber }}</td>
                     <td>
-                      <span class="badge" [ngClass]="{'bg-warning': restaurant.authorizationStatus === 'PENDING', 'bg-success': restaurant.authorizationStatus === 'APPROVED', 'bg-danger': restaurant.authorizationStatus === 'REJECTED'}">
+                      <span class="badge" [ngClass]="{'bg-secondary': restaurant.authorizationStatus === 'PENDING', 'bg-success': restaurant.authorizationStatus === 'APPROVED', 'bg-danger': restaurant.authorizationStatus === 'REJECTED'}">
                         {{ restaurant.authorizationStatus }}
                       </span>
                     </td>
@@ -151,3 +151,4 @@
     </div>
   </div>
 </div>
+

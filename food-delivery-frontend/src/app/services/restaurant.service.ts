@@ -3,6 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Restaurant, RestaurantViewDto } from '../models/restaurant.model';
 import { Item } from '../models/item.model';
+import { ForgetPasswordRequest } from '../models/auth.model';
 
 @Injectable({
   providedIn: 'root'
@@ -34,6 +35,10 @@ export class RestaurantService {
 
   loginRestaurant(loginData: { restaurantEmail: string; password: string }): Observable<any> {
     return this.http.post<any>('http://localhost:8080/auth/login/restaurant', loginData);
+  }
+  
+  resetPasswordRestaurant(data: ForgetPasswordRequest): Observable<any> {
+    return this.http.post<any>('http://localhost:8080/auth/reset-password/restaurant', data);
   }
 
   updateRestaurant(id: number, restaurant: Restaurant): Observable<Restaurant> {

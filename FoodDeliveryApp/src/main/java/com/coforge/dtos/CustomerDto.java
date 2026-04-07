@@ -20,7 +20,10 @@ public class CustomerDto {
 	private int age;
 	
 	@NotBlank(message = "Mobile number cannot be blank")
-	@Pattern(regexp = "^[0-9]{10}$", message = "Mobile number must be 10 digits")
+	@Pattern(
+			regexp = "^[6-9][0-9]{9}$",
+			message = "Phone number must start with 6, 7, 8, or 9 and contain exactly 10 digits"
+			)
 	private String mobileNumber;
 	
 	private Caddress address;
@@ -30,6 +33,10 @@ public class CustomerDto {
 	private String email;
 	
 	@NotBlank(message = "Password cannot be blank")
+	@Pattern(
+		       regexp = "^(?=.*[A-Z])(?=.*\\d)(?=.*[@$!%*?&]).+$",
+		       message = "Password must contain at least 1 uppercase letter, 1 digit, and 1 special character"
+    )
 	private String password;
 	
 	public String getFirstName() {

@@ -17,7 +17,8 @@
             </div>
             <div class="mb-3">
               <label for="contactNumber" class="form-label">Contact Number</label>
-              <input id="contactNumber" class="form-control" type="text" [(ngModel)]="restaurant.contactNumber" name="contactNumber" required>
+              <input id="contactNumber" class="form-control" type="text" [(ngModel)]="restaurant.contactNumber" name="contactNumber" 
+              pattern="^[6-9][0-9]{9}$" title="Enter a valid phone number">
             </div>
             <div class="mb-3">
               <label for="restaurantEmail" class="form-label">Email</label>
@@ -25,12 +26,13 @@
             </div>
             <div class="mb-3">
               <label for="password" class="form-label">Password</label>
-              <input id="password" class="form-control" type="password" [(ngModel)]="restaurant.password" name="password" required>
+              <input id="password" class="form-control" type="password" [(ngModel)]="restaurant.password" name="password"
+              pattern="^(?=.*[A-Z])(?=.*\\d)(?=.*[@$!%*?&]).+$" title="Enter a valid password" required>
             </div>
             <h5>Address</h5>
             <div class="mb-3">
               <label for="area" class="form-label">Area</label>
-              <input id="area" class="form-control" type="text" [(ngModel)]="restaurant.address.area" name="area">
+              <input id="area" class="form-control" type="text" [(ngModel)]="restaurant.address.area" name="area" required>
             </div>
             <div class="mb-3">
               <label for="city" class="form-label">City</label>
@@ -38,17 +40,17 @@
             </div>
             <div class="mb-3">
               <label for="state" class="form-label">State</label>
-              <input id="state" class="form-control" type="text" [(ngModel)]="restaurant.address.state" name="state">
+              <input id="state" class="form-control" type="text" [(ngModel)]="restaurant.address.state" name="state" required>
             </div>
             <div class="mb-3">
               <label for="country" class="form-label">Country</label>
-              <input id="country" class="form-control" type="text" [(ngModel)]="restaurant.address.country" name="country">
+              <input id="country" class="form-control" type="text" [(ngModel)]="restaurant.address.country" name="country" required>
             </div>
             <div class="mb-3">
               <label for="pincode" class="form-label">Pincode</label>
-              <input id="pincode" class="form-control" type="text" [(ngModel)]="restaurant.address.pincode" name="pincode">
+              <input id="pincode" class="form-control" type="text" [(ngModel)]="restaurant.address.pincode" name="pincode" required>
             </div>
-            <button type="submit" class="btn btn-primary w-100">Register</button>
+            <button type="submit" class="btn btn-danger w-100">Register</button>
           </form>
         </div>
       </div>

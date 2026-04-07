@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { LoginDTO, AuthResponse, OtpResponse, OtpRequest } from '../models/auth.model';
+import { LoginDTO, AuthResponse, OtpResponse, OtpRequest, ForgetPasswordRequest } from '../models/auth.model';
 
 @Injectable({
   providedIn: 'root'
@@ -13,6 +13,10 @@ export class AuthService {
 
   loginCustomer(loginDto: LoginDTO): Observable<AuthResponse> {
     return this.http.post<AuthResponse>(`${this.apiUrl}/login/customer`, loginDto);
+  }
+  
+  forgetPasswordCustomer(data: ForgetPasswordRequest): Observable<AuthResponse> {
+    return this.http.post<AuthResponse>(`${this.apiUrl}/forget-password/customer`, data);
   }
 
   sendOtp(otpRequest:OtpRequest): Observable<OtpResponse> {

@@ -46,7 +46,7 @@
                 </div>
               </div>
               <div class="col-md-3">
-                <div class="card bg-warning text-white">
+                <div class="card bg-secondary text-white">
                   <div class="card-body text-center">
                     <h4 class="card-title">{{ getPendingOrders() }}</h4>
                     <p class="card-text">Pending Orders</p>
@@ -82,7 +82,7 @@
                           <span class="badge"
                                 [class]="statusData.status === 'DELIVERED' ? 'bg-success' :
                                          statusData.status === 'PLACED' ? 'bg-primary' :
-                                         statusData.status === 'PENDING' ? 'bg-warning' :
+                                         statusData.status === 'PENDING' ? 'bg-secondary' :
                                          statusData.status === 'CANCELLED' ? 'bg-danger' : 'bg-secondary'">
                             {{ statusData.status }}
                           </span>
@@ -129,7 +129,7 @@
                 </div>
               </div>
               <div class="col-md-4">
-                <div class="card bg-warning text-white">
+                <div class="card bg-secondary text-white">
                   <div class="card-body text-center">
                     <h4 class="card-title">₹{{ getTotalInventoryValue() }}</h4>
                     <p class="card-text">Inventory Value</p>
@@ -176,7 +176,7 @@
                         </td>
                         <td>₹{{ item.cost }}</td>
                         <td>
-                          <span class="badge" [class]="item.quantity < 10 ? 'bg-warning' : 'bg-success'">
+                          <span class="badge" [class]="item.quantity < 10 ? 'bg-secondary' : 'bg-success'">
                             {{ item.quantity < 10 ? 'Low Stock' : 'In Stock' }}
                           </span>
                         </td>
@@ -199,3 +199,4 @@
     </div>
   </div>
 </div>
+

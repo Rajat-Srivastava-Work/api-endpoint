@@ -68,4 +68,18 @@ public class CustomerService implements CustomerServiceInterface {
         }
         customerRepository.deleteById(id);
     }
+
+	@Override
+	public Customer updateCustomerPasswordByEmail(String email, String newPwd) {
+		// TODO Auto-generated method stub
+		Customer c=customerRepository.findByEmail(email);
+		if(c==null) {
+			throw new RuntimeException("Customer not found");
+		}
+		c.setPassword(newPwd);
+		customerRepository.save(c);
+		return c;
+	}
+    
+    
 }

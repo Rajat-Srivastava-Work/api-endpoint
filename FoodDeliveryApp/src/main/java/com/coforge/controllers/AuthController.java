@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.coforge.dtos.ForgetPasswordDTO;
 import com.coforge.dtos.LoginDTO;
 import com.coforge.dtos.RestaurantLoginDTO;
 import com.coforge.dtos.SendOtpRequestDto;
@@ -16,6 +17,7 @@ import com.coforge.entities.Customer;
 import com.coforge.entities.Restaurants;
 import com.coforge.repository.CustomerRepository;
 import com.coforge.services.AuthService;
+import com.coforge.services.CustomerService;
 import com.coforge.services.EmailService;
 
 import jakarta.validation.Valid;
@@ -28,6 +30,7 @@ public class AuthController {
 	
 	@Autowired
 	private AuthService service;
+
 	
 	@Autowired
 	private EmailService emailService;
@@ -48,6 +51,16 @@ public class AuthController {
 		long customerId = customer != null ? customer.getCustomerid() : 0;
 		return ResponseEntity.ok(Map.of("token", token, "email", loginDto.getEmail(), "customerId", customerId));
 	}
+	
+	@PostMapping("/forget-password/customer")
+	public ResponseEntity<Object> forgetPasswordCustomer(@RequestBody ForgetPasswordDTO forgetPasswordDto) {
+		String token = service.updateCustomerPasswordByEmail(forgetPasswordDto.getEmail(),forgetPasswordDto.getNewPassword());
+		Customer customer = customerRepository.findByEmail(forgetPasswordDto.getEmail());
+		long customerId = customer != null ? customer.getCustomerid() : 0;
+		return ResponseEntity.ok(Map.of("token", token, "email", forgetPasswordDto.getEmail(), "customerId", customerId));
+	}
+	
+	
 
 	@PostMapping("/register/restaurant")
 	public ResponseEntity<Object> registerRestaurant(@Valid @RequestBody Restaurants restaurant) {
@@ -62,6 +75,12 @@ public class AuthController {
 	public ResponseEntity<Object> loginRestaurant(@RequestBody RestaurantLoginDTO loginDto) {
 		String token = service.loginRestaurant(loginDto);
 		return ResponseEntity.ok(Map.of("token", token, "restaurantEmail", loginDto.getRestaurantEmail()));
+	}
+
+	@PostMapping("/forget-password/restaurant")
+	public ResponseEntity<Object> forgetPasswordRestaurant(@RequestBody ForgetPasswordDTO forgetPasswordDto) {
+		String token = service.updateRestaurantPasswordByEmail(forgetPasswordDto.getEmail(),forgetPasswordDto.getNewPassword());
+		return ResponseEntity.ok(Map.of("token", token, "restaurantEmail", forgetPasswordDto.getEmail()));
 	}
 
 	@PostMapping("/login/admin")

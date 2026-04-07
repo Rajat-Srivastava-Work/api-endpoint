@@ -18,7 +18,7 @@
           <td>
             <span [ngClass]="{
               'badge bg-success': order.status === 'DELIVERED',
-              'badge bg-warning': order.status === 'PENDING',
+              'badge bg-secondary': order.status === 'PENDING',
               'badge bg-info': order.status === 'CONFIRMED',
               'badge bg-danger': order.status === 'CANCELLED'
             }">
